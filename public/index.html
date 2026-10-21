@@ -123,18 +123,15 @@
         <section id="aba-aviso" class="conteudo-aba" data-perfis="administracao">
           <div class="cabecalho-pagina"><h1>Publicar Comunicado</h1><p>O comunicado aparece no feed da turma, nos Comunicados dos responsáveis e gera notificação.</p></div>
           <div class="painel">
-            <form id="comunicadoForm" class="formulario-perfil formulario-largo">
+            <form class="formulario-perfil formulario-largo" data-envio="confirmar-formulario" data-mensagem="Comunicado publicado com sucesso!" data-limpar>
               <div class="grupo-formulario"><label>Turma:</label>
-                <select id="destinatario"><option>Turma B</option><option>Turma C</option><option>Todas as turmas</option></select></div>
-              <div class="grupo-formulario"><label for="titulo">Título:</label>
-                <input type="text" id="titulo" name="titulo" required></div>
+                <select><option>Turma B</option><option>Turma C</option><option>Todas as turmas</option></select></div>
               <div class="grupo-formulario"><label>Comunicado:</label>
-                <textarea id="mensagem" placeholder="Ex.: Não haverá aula na sexta, 10/10, por causa do conselho de classe." required></textarea></div>
+                <textarea placeholder="Ex.: Não haverá aula na sexta, 10/10, por causa do conselho de classe." required></textarea></div>
               <label class="linha-checkbox"><input type="checkbox" checked> Fixar no topo do feed da turma</label>
               <label class="linha-checkbox"><input type="checkbox" checked> Avisar também os responsáveis</label>
               <button type="submit" class="botao principal botao-alinhado-inicio">Publicar Comunicado</button>
             </form>
-            <div id="avisoSucesso" class="aviso-sucesso" role="status" style="display: none;">✓ Comunicado publicado com sucesso!</div>
           </div>
         </section>
 
@@ -173,7 +170,6 @@
 
         <section id="aba-comunicados" class="conteudo-aba" data-perfis="responsavel">
           <div class="painel"><h3 class="titulo-lateral">Mural de Comunicados Oficiais</h3><div id="lista-comunicados"></div></div>
-          <div class="painel"><h3 class="titulo-lateral">Comunicados Recentes</h3><div id="listaComunicados"></div></div>
         </section>
 
         <!-- ===== MENSAGENS (os três perfis) ===== -->
@@ -286,7 +282,6 @@
         <section id="aba-feed" class="conteudo-aba" data-perfis="aluno">
           <div class="grade-feed">
             <div>
-              <div class="painel" id="painelFixados" style="display: none;"><h3 class="titulo-lateral">📌 Comunicados fixados</h3><div id="listaFixados"></div></div>
               <div class="painel">
                 <textarea id="novo-post-texto" class="caixa-publicar" placeholder="Compartilhe algo com a comunidade CEPI..."></textarea>
                 <div class="acoes-publicar">

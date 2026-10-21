@@ -16,7 +16,6 @@ import { montarFeed, montarTurmas, montarMural, acoesFeed } from './features/fee
 import { montarFotos, acoesFotos } from './features/fotos.js';
 import { montarAgenda, montarHorarios, montarCalendario, montarLateral, acoesAgenda } from './features/agenda.js';
 import { acoesBusca } from './features/busca.js';
-import './features/anuncios.js';
 
 // Cada função abaixo recebe o nome do perfil logado e preenche uma tela
 const montadores = {
