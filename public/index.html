@@ -13,6 +13,30 @@
     <div class="caixa-login">
       <div class="marca centralizada"><span class="logo">CE</span><b>CEPI</b> Conecta</div>
       <p class="subtitulo-login">A comunidade da sua escola</p>
+          <div
+      class="painel"
+      style="margin: 16px 0; padding: 14px; text-align: left;"
+    >
+      <b>Banco de dados local (JSON)</b>
+
+      <p
+        id="status-banco"
+        class="meta"
+        aria-live="polite"
+      >
+        Pasta do banco não conectada. Conecte uma pasta
+        para carregar e salvar os dados em JSON.
+      </p>
+
+      <button
+        type="button"
+        id="conectar-banco"
+        class="botao principal"
+        style="width: 100%;"
+      >
+        Conectar pasta do banco JSON
+      </button>
+    </div>
 
       <div id="login-etapa1" class="opcoes-perfil">
         <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="aluno"><span class="icone-perfil">🎓</span><span>Sou Aluno</span></button>
@@ -33,6 +57,17 @@
         <button class="icone-topo" title="Mensagens" data-acao="ir-para" data-aba="mensagens">💬</button>
         <button class="icone-topo" title="Notificações">🔔<span class="selo">3</span></button>
       </div>
+
+      <div class="topo-acoes">
+        <button
+          type="button"
+          id="conectar-banco-app"
+          class="botao pequeno"
+        >
+          🗄️ Banco JSON
+        </button>
+      </div>
+
       <span class="etiqueta-modulo" id="modulo"></span>
     </header>
 
@@ -381,10 +416,6 @@
 
       <!-- DIREITA: painel de apoio (responsável e administração) -->
       <aside class="pilha lateral-direita" id="lateral-direita" data-perfis="responsavel administracao">
-        <div class="painel" data-perfis="administracao">
-          <h3 class="titulo-lateral">Contato da Secretaria</h3>
-          <div id="lista-contato"></div>
-        </div>
         <div class="painel">
           <h3 class="titulo-lateral">Agenda Escolar</h3>
           <div id="lista-eventos"></div>
