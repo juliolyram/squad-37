@@ -1,0 +1,73 @@
+// Conteúdo da comunidade (área do aluno) e comunicados da escola
+
+export const TURMAS = [
+  { sigla: 'TA', nome: 'Turma A', icone: '🟦', membros: 32 },
+  { sigla: 'TB', nome: 'Turma B', icone: '🟩', membros: 30 },
+  { sigla: 'TC', nome: 'Turma C', icone: '🟪', membros: 28 },
+  { sigla: 'R', nome: 'Robótica', icone: '🤖', membros: 16 },
+  { sigla: 'I', nome: 'Inglês', icone: '🇬🇧', membros: 24 },
+  { sigla: 'E', nome: 'Esportes', icone: '⚽', membros: 21 },
+  { sigla: 'OM', nome: 'Olimpíada de Matemática', icone: '🧮', membros: 18 }
+];
+
+const PROFESSORA = { nome: 'Profª Marina Alves', iniciais: 'MA' };
+const LUCAS = { nome: 'Lucas Mendes', iniciais: 'LM' };
+
+export const POSTS_FEED = [
+  {
+    autor: PROFESSORA, tempo: 'há 2 dias', tags: ['Aviso fixado', 'Matemática'], curtidas: 12,
+    texto: 'Pessoal, a prova de funções do 2º grau ficou para sexta (26/09). Deixei a lista de revisão aqui e na comunidade da turma.',
+    anexo: '📄 lista-revisao-funcoes.pdf'
+  },
+  {
+    autor: LUCAS, tempo: 'há 2 dias', tags: ['Dúvida', 'Matemática', 'classificado pela IA'], curtidas: 5,
+    texto: 'Alguém consegue explicar a questão 7 da lista? Não entendi como achar o vértice.'
+  }
+];
+
+export const POSTS_MURAL = [
+  {
+    autor: PROFESSORA, tempo: 'há 3 dias', tags: ['Aviso'], curtidas: 8,
+    texto: 'Bem-vindos ao mural! Usem este espaço para dúvidas e combinados da turma.'
+  },
+  {
+    autor: LUCAS, tempo: 'há 1 dia', tags: ['Combinado'], curtidas: 3,
+    texto: 'Galera, quem terminou os exercícios pode compartilhar as respostas aqui pra conferirmos juntos.'
+  }
+];
+
+export const ALBUNS = [
+  { nome: 'Feira de Ciências', fotos: 24, cores: ['#66BB6A', '#1B5E20'] },
+  { nome: 'English Day', fotos: 18, cores: ['#42A5F5', '#1565C0'] },
+  { nome: 'Olimpíada de Matemática', fotos: 12, cores: ['#FFA726', '#E65100'] },
+  { nome: 'Gincana 2026', fotos: 31, cores: ['#AB47BC', '#6A1B9A'] },
+  { nome: 'Formatura do 3º ano', fotos: 40, cores: ['#EF5350', '#C62828'] },
+  { nome: 'Aula de campo — Museu', fotos: 15, cores: ['#26C6DA', '#00695C'] }
+];
+
+export const NOTICIAS = [
+  { tag: 'Evento', data: '12/09', titulo: 'Feira de Ciências 2026', texto: 'Inscrições abertas até 30/09. Projetos podem ser individuais ou em duplas, com orientação de um professor.' },
+  { tag: 'Campanha', data: '08/09', titulo: 'Campanha do agasalho', texto: 'Traga agasalhos em bom estado até o fim do mês. As doações vão para instituições parceiras do bairro.' },
+  { tag: 'Conquista', data: '05/09', titulo: 'Classificados na Olimpíada de Matemática', texto: 'Nove alunos do CEPI passaram para a segunda fase. Treinos aos sábados, no laboratório 3.' }
+];
+
+export const COMUNICADOS = [
+  { titulo: 'Horário do Projeto Integrador', texto: 'Informamos que a partir do dia 28/09, as monitorias de Matemática serão estendidas até as 17:30h.', meta: 'Publicado em 20 de Setembro pela Coordenação' },
+  { titulo: 'Campanha de Vacinação na Escola', texto: 'Traga a carteira de vacinação do seu filho atualizada para a verificação anual de saúde.', meta: 'Publicado em 18 de Setembro pela Enfermagem' }
+];
+
+export const TAREFAS = [
+  { titulo: 'Lista de revisão de funções', disciplina: 'Matemática', entrega: '26/09' },
+  { titulo: 'Redação — tema livre', disciplina: 'Português', entrega: '29/09' },
+  { titulo: 'Exercícios de Física, pág. 42', disciplina: 'Física', entrega: '02/10' },
+  { titulo: 'Leitura: capítulo 5 de História', disciplina: 'História', entrega: '03/10' }
+];
+
+export const SUGESTAO = { titulo: 'Olimpíada de Matemática', detalhe: 'inscrições abertas' };
+
+export const ANIVERSARIANTES = [
+  { titulo: 'Laura Mendonça', detalhe: 'hoje' },
+  { titulo: 'Rafael Teles', detalhe: 'sexta' }
+];
+
+export const PERFIL_ALUNO = { bio: 'Estudante do 2º ano EM · apaixonado por robótica e matemática 🤖' };

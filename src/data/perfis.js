@@ -1,0 +1,23 @@
+// Perfis de acesso: usuário logado e tela inicial.
+// O menu, o topo e as colunas de cada perfil estão no public/index.html (atributo data-perfis).
+
+export const PERFIS = {
+  aluno: {
+    modulo: 'Módulo Aluno', inicial: 'feed',
+    busca: 'Buscar turmas, colegas, publicações...',
+    usuario: {
+      iniciais: 'LM', nome: 'Lucas Mendes', subtitulo: '2º ano do Ensino Médio · Turma B',
+      estatisticas: [{ valor: '142', rotulo: 'conexões' }, { valor: '27', rotulo: 'publicações', chave: 'publicacoes' }]
+    }
+  },
+  responsavel: {
+    modulo: 'Módulo Responsável', inicial: 'inicio',
+    busca: 'Buscar comunicados ou avisos da escola...',
+    usuario: { iniciais: 'RM', nome: 'Renata Mendes', subtitulo: 'Resp. por Lucas Mendes' }
+  },
+  administracao: {
+    modulo: 'Módulo Administração', inicial: 'painel',
+    busca: 'Buscar pedidos, ocorrências ou moderação...',
+    usuario: { iniciais: 'AD', nome: 'Administração CEPI', subtitulo: 'Secretaria e coordenação' }
+  }
+};
