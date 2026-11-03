@@ -1,12 +1,38 @@
-// Comunicados: mural do responsável e notícias da escola (aluno)
-// A publicação de comunicados (administração) é um formulário do index
-import { COMUNICADOS, NOTICIAS } from '../data/comunidade.js';
+// src/features/comunicados.js
+// Comunicados e notícias da escola.
+
+import {
+  COMUNICADOS as COMUNICADOS_INICIAIS,
+  NOTICIAS as NOTICIAS_INICIAIS
+} from '../data/comunidade.js';
+
+import {
+  bancoConectado,
+  lerColecao
+} from '../services/banco.js';
+
 import { listar } from '../componentes/modelos.js';
 
 export function montarComunicados() {
-  listar('lista-comunicados', 'tpl-comunicado', COMUNICADOS);
+  const comunicados = bancoConectado()
+    ? lerColecao('comunicados')
+    : COMUNICADOS_INICIAIS;
+
+  listar(
+    'lista-comunicados',
+    'tpl-comunicado',
+    comunicados
+  );
 }
 
 export function montarNoticias() {
-  listar('lista-noticias', 'tpl-noticia', NOTICIAS);
+  const noticias = bancoConectado()
+    ? lerColecao('noticias')
+    : NOTICIAS_INICIAIS;
+
+  listar(
+    'lista-noticias',
+    'tpl-noticia',
+    noticias
+  );
 }

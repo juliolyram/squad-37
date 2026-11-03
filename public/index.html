@@ -15,27 +15,6 @@
           <span class="logo">CE</span><b>CEPI</b> Conecta
         </div>
         <p class="subtitulo-login">A comunidade da sua escola</p>
-        <div
-          class="painel"
-          style="margin: 16px 0; padding: 14px; text-align: left"
-        >
-          <b>Banco de dados local (JSON)</b>
-
-          <p id="status-banco" class="meta" aria-live="polite">
-            Pasta do banco não conectada. Conecte uma pasta para carregar e
-            salvar os dados em JSON.
-          </p>
-
-          <button
-            type="button"
-            id="conectar-banco"
-            class="botao principal"
-            style="width: 100%"
-          >
-            Conectar pasta do banco JSON
-          </button>
-        </div>
-
         <div id="login-etapa1" class="opcoes-perfil">
           <button
             type="button"
@@ -94,12 +73,6 @@
           </button>
           <button class="icone-topo" title="Notificações">
             🔔<span class="selo">3</span>
-          </button>
-        </div>
-
-        <div class="topo-acoes">
-          <button type="button" id="conectar-banco-app" class="botao pequeno">
-            🗄️ Banco JSON
           </button>
         </div>
 
@@ -728,10 +701,19 @@
                     placeholder="Compartilhe algo com a comunidade CEPI..."
                   ></textarea>
                   <div class="acoes-publicar">
-                    <button type="button" class="botao pequeno">📷 Foto</button>
-                    <button type="button" class="botao pequeno">
-                      👥 Marcar turma
-                    </button>
+                    <input
+                      id="novo-post-imagem"
+                      type="file"
+                      accept="image/*"
+                      class="campo-arquivo-oculto"
+                      data-mudanca="selecionarFoto"
+                    />
+                    <button type="button" class="botao pequeno" data-acao="escolherFoto">📷 Foto</button>
+                    <details class="seletor-turmas">
+                      <summary class="botao pequeno">👥 Marcar turma</summary>
+                      <div id="seletor-turmas-post" class="opcoes-turmas-post"></div>
+                    </details>
+                    <span id="nome-imagem-selecionada" class="nome-imagem-selecionada"></span>
                     <button
                       type="button"
                       class="botao principal"
@@ -1130,6 +1112,10 @@
           <button type="button" class="botao pequeno" data-acao="comentar">
             💬 Comentar (<span class="contador-comentarios">0</span>)
           </button>
+          <span class="acoes-proprietario" data-if="podeEditar">
+            <button type="button" class="botao pequeno" data-acao="editar-post">✏️ Editar</button>
+            <button type="button" class="botao pequeno contorno-vermelho" data-acao="excluir-post">🗑️ Excluir</button>
+          </span>
         </div>
         <div class="caixa-comentarios oculto">
           <div class="lista-comentarios"></div>

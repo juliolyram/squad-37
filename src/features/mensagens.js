@@ -1,12 +1,7 @@
-// Chat: a mesma tela de mensagens serve para aluno,
-// responsável e administração.
+// src/features/mensagens.js
+// Gerenciamento das conversas e mensagens dos perfis.
 
-import { CHATS } from '../data/atendimento.js';
-import {
-  bancoConectado,
-  lerColecao,
-  substituirColecao
-} from '../services/banco.js';
+import { lerColecao, substituirColecao } from '../services/banco.js';
 
 import {
   pegar,
@@ -15,6 +10,12 @@ import {
 
 import { listar } from '../componentes/modelos.js';
 
+import {
+  sucesso,
+  erro,
+  atencao
+} from '../utils/feedback.js';
+
 const ATRASO_RESPOSTA = 1000;
 
 let conversas = [];
@@ -22,17 +23,31 @@ let conversaAtiva = 0;
 let respostaAutomatica = '';
 let perfilAtual = 'aluno';
 
-// Cria uma cópia dos dados para evitar alterar os dados de demonstração.
+// --------------------------------------------------
+// FUNÇÕES AUXILIARES
+// --------------------------------------------------
+
 function clonar(valor) {
   return JSON.parse(JSON.stringify(valor));
 }
 
-// Grava as conversas do perfil atual no arquivo JSON.
-async function salvarMensagens() {
-  if (!bancoConectado()) {
-    return;
+function gerarId() {
+  if (globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
   }
 
+  return `mensagem-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function dataAtual() {
+  return new Date().toISOString();
+}
+
+// --------------------------------------------------
+// PERSISTÊNCIA
+// --------------------------------------------------
+
+async function salvarMensagens() {
   const dados = lerColecao('mensagens');
 
   dados[perfilAtual] = {
@@ -44,58 +59,106 @@ async function salvarMensagens() {
   await substituirColecao('mensagens', dados);
 }
 
-// Exibe as mensagens da conversa selecionada.
+// --------------------------------------------------
+// EXIBIÇÃO
+// --------------------------------------------------
+
 function mostrarMensagens() {
   const conversa = conversas[conversaAtiva];
 
   if (!conversa) {
+    pegar('conversa-titulo').textContent = 'Nenhuma conversa selecionada';
+    listar('mensagens-chat', 'tpl-mensagem', []);
     return;
   }
 
-  const titulo = conversa.titulo || conversa.nome;
-
-  pegar('conversa-titulo').textContent = titulo;
+  pegar('conversa-titulo').textContent =
+    conversa.titulo || conversa.nome || 'Conversa';
 
   const caixa = pegar('mensagens-chat');
 
   listar(
     caixa,
     'tpl-mensagem',
-    conversa.mensagens
+    Array.isArray(conversa.mensagens)
+      ? conversa.mensagens
+      : []
   );
 
   caixa.scrollTop = caixa.scrollHeight;
 }
 
-// Adiciona uma mensagem e salva os dados.
+function atualizarListaConversas() {
+  const itens = [];
+
+  for (let i = 0; i < conversas.length; i++) {
+    const conversa = conversas[i];
+
+    const ultimaMensagem = conversa.mensagens?.[
+      conversa.mensagens.length - 1
+    ];
+
+    itens.push({
+      indice: i,
+      ativo: i === conversaAtiva ? 'ativo' : '',
+      iniciais: conversa.iniciais || 'CE',
+      nome: conversa.nome || 'Conversa',
+      previa: ultimaMensagem?.texto || conversa.previa || '',
+      naoLidas: conversa.naoLidas || 0
+    });
+  }
+
+  if (pegar('painel-conversas')) {
+    listar('lista-conversas', 'tpl-conversa', itens);
+  }
+}
+
+// --------------------------------------------------
+// GRAVAÇÃO DE MENSAGENS
+// --------------------------------------------------
+
 async function adicionarMensagem(conversa, tipo, texto) {
-  conversa.mensagens.push({
+  if (!Array.isArray(conversa.mensagens)) {
+    conversa.mensagens = [];
+  }
+
+  const mensagem = {
+    id: gerarId(),
     tipo,
-    texto
-  });
+    texto,
+    criadoEm: dataAtual()
+  };
+
+  conversa.mensagens.push(mensagem);
+  conversa.previa = texto;
+
+  await salvarMensagens();
 
   if (conversas[conversaAtiva] === conversa) {
     mostrarMensagens();
   }
 
-  await salvarMensagens();
+  atualizarListaConversas();
+
+  return mensagem;
 }
 
-// Monta a tela de mensagens do perfil atual.
+// --------------------------------------------------
+// MONTAGEM DA TELA
+// --------------------------------------------------
+
 export function montarMensagens(perfil) {
   perfilAtual = perfil;
 
-  // Se houver banco conectado, utiliza os dados persistidos.
-  // Caso contrário, utiliza as conversas originais de demonstração.
-  const origem = bancoConectado()
-    ? lerColecao('mensagens')
-    : CHATS;
-
-  const chat = origem[perfil] || CHATS[perfil];
+  const origem = lerColecao('mensagens');
+  const chat = origem[perfil] || {
+    conversas: [],
+    resposta: ''
+  };
 
   conversas = clonar(chat.conversas || []);
-  conversaAtiva = 0;
   respostaAutomatica = chat.resposta || '';
+  conversaAtiva = 0;
 
   const temLista = pegar('painel-conversas') !== null;
 
@@ -105,63 +168,36 @@ export function montarMensagens(perfil) {
     pegar('estrutura-conversas').classList.add('unica');
   }
 
-  if (temLista) {
-    const itens = [];
-
-    for (let i = 0; i < conversas.length; i++) {
-      const conversa = conversas[i];
-
-      itens.push({
-        indice: i,
-        ativo: i === 0 ? 'ativo' : '',
-        iniciais: conversa.iniciais,
-        nome: conversa.nome,
-        previa: conversa.previa || '',
-        naoLidas: conversa.naoLidas || 0
-      });
-    }
-
-    listar('lista-conversas', 'tpl-conversa', itens);
-  }
-
+  atualizarListaConversas();
   mostrarMensagens();
 }
+
+// --------------------------------------------------
+// AÇÕES
+// --------------------------------------------------
 
 export const acoesMensagens = {
   // Abre uma conversa.
   'abrir-conversa': async function (botao) {
     conversaAtiva = Number(botao.dataset.indice);
 
-    const botoes = pegarTodos('.botao-conversa');
-
-    for (const outroBotao of botoes) {
-      if (outroBotao === botao) {
-        outroBotao.classList.add('ativo');
-      } else {
-        outroBotao.classList.remove('ativo');
-      }
-    }
-
     const conversa = conversas[conversaAtiva];
 
-    if (!conversa) {
-      return;
+    if (!conversa) return;
+
+    for (const outroBotao of pegarTodos('.botao-conversa')) {
+      outroBotao.classList.toggle('ativo', outroBotao === botao);
     }
 
     conversa.naoLidas = 0;
 
-    const contador = botao.querySelector('.nao-lidas');
-
-    if (contador) {
-      contador.remove();
-    }
-
     mostrarMensagens();
+    atualizarListaConversas();
 
     try {
       await salvarMensagens();
-    } catch (erro) {
-      console.error('Erro ao salvar a conversa:', erro);
+    } catch (erroOriginal) {
+      erro('Não foi possível atualizar a conversa: ' + erroOriginal.message);
     }
   },
 
@@ -170,56 +206,41 @@ export const acoesMensagens = {
     const campo = formulario.querySelector('input');
     const texto = campo.value.trim();
 
-    if (texto === '') {
+    if (!texto) {
+      campo.focus();
       return;
     }
 
     const conversa = conversas[conversaAtiva];
 
     if (!conversa) {
+      atencao('Selecione uma conversa antes de enviar uma mensagem.');
       return;
     }
 
-    const mensagem = {
-      tipo: 'enviada',
-      texto
-    };
-
-    conversa.mensagens.push(mensagem);
-
-    // Atualiza a conversa visualmente.
-    mostrarMensagens();
-    campo.value = '';
-
     try {
-      // Salva a mensagem enviada no arquivo JSON.
-      await salvarMensagens();
+      await adicionarMensagem(conversa, 'enviada', texto);
 
-      // Resposta automática de demonstração, quando configurada.
+      campo.value = '';
+      sucesso('Mensagem enviada.');
+
+      // Resposta automática usada apenas nos dados demonstrativos.
       if (respostaAutomatica) {
-        setTimeout(async function () {
+        window.setTimeout(async () => {
           try {
             await adicionarMensagem(
               conversa,
               'recebida',
               respostaAutomatica
             );
-          } catch (erro) {
-            console.error(
-              'Não foi possível salvar a resposta automática:',
-              erro
-            );
+          } catch (erroOriginal) {
+            erro('Não foi possível salvar a resposta automática: ' + erroOriginal.message);
           }
         }, ATRASO_RESPOSTA);
       }
-    } catch (erro) {
-      console.error('Erro ao salvar a mensagem:', erro);
 
-      alert(
-        'A mensagem apareceu na tela, mas não foi possível ' +
-        'confirmar sua gravação no arquivo JSON. ' +
-        'Verifique se o arquivo continua conectado.'
-      );
+    } catch (erroOriginal) {
+      erro('Não foi possível enviar a mensagem: ' + erroOriginal.message);
     }
   }
 };

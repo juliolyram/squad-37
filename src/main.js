@@ -1,16 +1,11 @@
-// main.js inicia a aplicação.
-// Aqui definimos, para cada perfil, quais telas serão preenchidas
-// e juntamos as ações de todas as funcionalidades.
+// src/main.js
+// Inicialização do CEPI Conecta.
 
 import { iniciarApp } from './App.js';
 
-import {
-  conectarBanco
-} from './services/banco.js';
+import { inicializarBanco, restaurarConexaoBanco } from './services/banco.js';
 
-import {
-  acoesBasicas
-} from './componentes/basicos.js';
+import { acoesBasicas } from './componentes/basicos.js';
 
 import {
   montarPainel,
@@ -33,22 +28,15 @@ import {
   montarNoticias
 } from './features/comunicados.js';
 
-import {
-  montarOcorrencias
-} from './features/ocorrencias.js';
+import { montarOcorrencias } from './features/ocorrencias.js';
 
 import {
   montarModeracao,
   acoesModeracao
 } from './features/moderacao.js';
 
-import {
-  montarPerfil
-} from './features/perfil.js';
-
-import {
-  montarNotas
-} from './features/notas.js';
+import { montarPerfil } from './features/perfil.js';
+import { montarNotas } from './features/notas.js';
 
 import {
   montarFeed,
@@ -70,11 +58,12 @@ import {
   acoesAgenda
 } from './features/agenda.js';
 
-import {
-  acoesBusca
-} from './features/busca.js';
+import { acoesBusca } from './features/busca.js';
 
-// Telas de cada perfil.
+// --------------------------------------------------
+// TELAS POR PERFIL
+// --------------------------------------------------
+
 const montadores = {
   aluno: [
     montarFeed,
@@ -112,7 +101,10 @@ const montadores = {
   ]
 };
 
-// Reúne as ações de todas as funcionalidades.
+// --------------------------------------------------
+// AÇÕES
+// --------------------------------------------------
+
 const acoes = {};
 
 Object.assign(
@@ -127,55 +119,21 @@ Object.assign(
   acoesBusca
 );
 
-// Inicializa os controles de conexão do banco.
-const botoesBanco = [
-  document.getElementById('conectar-banco'),
-  document.getElementById('conectar-banco-app')
-].filter(Boolean);
+// --------------------------------------------------
+// INÍCIO
+// --------------------------------------------------
 
-const statusBanco =
-  document.getElementById('status-banco');
-
-for (const botaoBanco of botoesBanco) {
-  botaoBanco.addEventListener('click', async () => {
-    botaoBanco.disabled = true;
-
-    if (statusBanco) {
-      statusBanco.textContent =
-        'Selecione o arquivo JSON do banco de dados...';
-    }
-
-    try {
-      const resultado = await conectarBanco();
-      console.log('Resultado de conectarBanco():', resultado);
-      console.log('Conectando terminou sem erro.');
-
-      if (statusBanco) {
-        statusBanco.textContent =
-          `Arquivo conectado: ${resultado.arquivo}.`;
-      }
-
-      for (const botao of botoesBanco) {
-        botao.textContent = 'Arquivo JSON conectado';
-        console.log('Botões de conexão atualizados.');
-        botao.classList.remove('principal');
-        botao.disabled = false;
-      }
-    } catch (erro) {
-      if (statusBanco) {
-        statusBanco.textContent =
-          erro.name === 'AbortError'
-            ? 'Seleção cancelada. Nenhum arquivo foi conectado.'
-            : (
-                erro.message ||
-                'Não foi possível conectar o arquivo JSON.'
-              );
-      }
-
-      botaoBanco.disabled = false;
-    }
-  });
+async function iniciarAplicacao() {
+  try {
+    await inicializarBanco();
+    // Restaura silenciosamente uma conexão anterior, quando disponível.
+    // Sem conexão externa, o serviço utiliza o armazenamento local do navegador.
+    await restaurarConexaoBanco();
+    iniciarApp(montadores, acoes);
+  } catch (erroOriginal) {
+    console.error('Falha ao iniciar a aplicação:', erroOriginal);
+    iniciarApp(montadores, acoes);
+  }
 }
 
-// Inicia a aplicação.
-iniciarApp(montadores, acoes);
+iniciarAplicacao();
