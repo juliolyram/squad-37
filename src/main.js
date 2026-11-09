@@ -16,6 +16,7 @@ import { montarFeed, montarTurmas, montarMural, acoesFeed } from './features/fee
 import { montarFotos, acoesFotos } from './features/fotos.js';
 import { montarAgenda, montarHorarios, montarCalendario, montarLateral, acoesAgenda } from './features/agenda.js';
 import { acoesBusca } from './features/busca.js';
+import { montarFeedEscola, montarMinhasTurmas, montarRelatorios, montarPerfilProfessor, acoesProfessor } from './features/professor.js';
 import './features/anuncios.js';
 
 // Cada função abaixo recebe o nome do perfil logado e preenche uma tela
@@ -31,6 +32,10 @@ const montadores = {
   administracao: [
     montarPainel, montarMensagens, montarSolicitacoes, montarModeracao,
     montarOcorrencias, montarPerfil, montarLateral
+  ],
+  professor: [
+    montarFeedEscola, montarMinhasTurmas, montarMensagens, montarModeracao,
+    montarRelatorios, montarPerfilProfessor, montarLateral
   ]
 };
 
@@ -38,7 +43,7 @@ const acoes = {};
 Object.assign(
   acoes,
   acoesBasicas, acoesMensagens, acoesSolicitacoes, acoesModeracao,
-  acoesFeed, acoesFotos, acoesAgenda, acoesBusca
+  acoesFeed, acoesFotos, acoesAgenda, acoesBusca, acoesProfessor
 );
 
 iniciarApp(montadores, acoes);
