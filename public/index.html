@@ -18,6 +18,7 @@
         <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="aluno"><span class="icone-perfil">🎓</span><span>Sou Aluno</span></button>
         <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="responsavel"><span class="icone-perfil">👨‍👩‍👦</span><span>Sou Responsável</span></button>
         <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="administracao"><span class="icone-perfil">🏫</span><span>Sou da Administração</span></button>
+        <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="professor"><span class="icone-perfil">👩‍🏫</span><span>Sou Professor</span></button>
       </div>
     </div>
   </div>
@@ -64,6 +65,20 @@
             <span class="grupo-menu">Conta</span>
             <button class="link-menu" data-acao="ir-para" data-aba="perfil">👤 Perfil</button>
             <button class="link-menu" data-acao="ir-para" data-aba="config">⚙️ Configurações</button>
+            <button class="link-menu" data-acao="sair">🚪 Sair</button>
+          </nav>
+
+          <nav class="menu-navegacao" data-perfis="professor">
+            <span class="grupo-menu">Comunidade</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="feed-escola">📰 Feed da Escola</button>
+            <button class="link-menu" data-acao="ir-para" data-aba="minhas-turmas">👥 Minhas Turmas</button>
+            <button class="link-menu" data-acao="ir-para" data-aba="mensagens">💬 Mensagens</button>
+            <span class="grupo-menu">Escola</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="aviso">📢 Publicar Aviso</button>
+            <button class="link-menu" data-acao="ir-para" data-aba="moderacao">🛡️ Moderação <span class="selo" id="selo-moderacao"></span></button>
+            <button class="link-menu" data-acao="ir-para" data-aba="relatorios">📊 Relatórios</button>
+            <span class="grupo-menu">Conta</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="perfil">👤 Meu Perfil</button>
             <button class="link-menu" data-acao="sair">🚪 Sair</button>
           </nav>
 
@@ -120,7 +135,7 @@
           <div class="painel"><h3 class="titulo-lateral">Prontos para retirar (<span id="qtd-prontos"></span>)</h3><div id="lista-prontos"></div></div>
         </section>
 
-        <section id="aba-aviso" class="conteudo-aba" data-perfis="administracao">
+        <section id="aba-aviso" class="conteudo-aba" data-perfis="administracao professor">
           <div class="cabecalho-pagina"><h1>Publicar Comunicado</h1><p>O comunicado aparece no feed da turma, nos Comunicados dos responsáveis e gera notificação.</p></div>
           <div class="painel">
             <form id="comunicadoForm" class="formulario-perfil formulario-largo">
@@ -138,7 +153,7 @@
           </div>
         </section>
 
-        <section id="aba-moderacao" class="conteudo-aba" data-perfis="administracao">
+        <section id="aba-moderacao" class="conteudo-aba" data-perfis="administracao professor">
           <div class="cabecalho-pagina"><h1>Fila de Moderação</h1><p>A IA só sinaliza e oculta. Quem decide é a coordenação.</p></div>
           <div class="painel">
             <div class="filtros">
@@ -161,6 +176,35 @@
           </div>
         </section>
 
+        <!-- ===== PROFESSOR ===== -->
+        <section id="aba-feed-escola" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina"><h1>Feed da Escola</h1><p>Publicações recentes das turmas e da coordenação</p></div>
+          <div class="painel"><h3 class="titulo-lateral">Publicações Recentes</h3><div id="posts-escola"></div></div>
+        </section>
+
+        <section id="aba-minhas-turmas" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina"><h1>Minhas Turmas</h1><p>Turmas ativas em que você leciona</p></div>
+          <div class="grade-cartoes" id="lista-minhas-turmas"></div>
+        </section>
+
+        <section id="aba-turma-detalhe" class="conteudo-aba" data-perfis="professor">
+          <button type="button" class="botao voltar" data-acao="ir-para" data-aba="minhas-turmas">← Voltar às turmas</button>
+          <div class="painel cabecalho-turma">
+            <div class="icone-grande" id="turma-icone"></div>
+            <div><h2 id="turma-nome"></h2><small class="meta" id="turma-meta"></small></div>
+          </div>
+          <div class="grade-2">
+            <div class="painel"><h3 class="titulo-lateral">Alunos</h3><div id="turma-alunos"></div></div>
+            <div class="painel"><h3 class="titulo-lateral">Dúvidas da turma</h3><div id="turma-duvidas"></div></div>
+          </div>
+        </section>
+
+        <section id="aba-relatorios" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina"><h1>Relatório Semanal de Atividades</h1><p>Turmas B e C · Matemática</p></div>
+          <div class="resumo"><div class="indicadores" id="relatorio-indicadores"></div></div>
+          <div class="painel"><h3 class="titulo-lateral">Disciplinas mais comentadas (classificação por IA)</h3><div id="grafico-disciplinas"></div></div>
+        </section>
+
         <!-- ===== RESPONSÁVEL ===== -->
         <section id="aba-inicio" class="conteudo-aba" data-perfis="responsavel">
           <div class="resumo">
@@ -177,10 +221,11 @@
         </section>
 
         <!-- ===== MENSAGENS (os três perfis) ===== -->
-        <section id="aba-mensagens" class="conteudo-aba" data-perfis="aluno responsavel administracao">
+        <section id="aba-mensagens" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
           <div class="cabecalho-pagina" data-perfis="administracao"><h1>Mensagens dos Pais</h1><p>Atendimento às famílias pelo chat da escola</p></div>
+          <div class="cabecalho-pagina" data-perfis="professor"><h1>Mensagens</h1><p>Conversas diretas com alunos e responsáveis</p></div>
           <div class="estrutura-conversas" id="estrutura-conversas">
-            <div class="painel" id="painel-conversas" data-perfis="aluno administracao">
+            <div class="painel" id="painel-conversas" data-perfis="aluno administracao professor">
               <h3 class="titulo-lateral">Conversas</h3>
               <div class="lista-conversas" id="lista-conversas"></div>
             </div>
@@ -247,7 +292,7 @@
         </section>
 
         <!-- ===== PERFIL (os três perfis) ===== -->
-        <section id="aba-perfil" class="conteudo-aba" data-perfis="aluno responsavel administracao">
+        <section id="aba-perfil" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
           <div data-perfis="aluno">
             <div class="painel perfil-capa">
               <div class="capa"></div>
@@ -277,6 +322,17 @@
               <div class="grupo-formulario"><label>Nome:</label><input type="text" name="nome"></div>
               <div class="grupo-formulario"><label>E-mail de Contato:</label><input type="email" name="email"></div>
               <div class="grupo-formulario"><label>Setor:</label><input type="text" name="setor"></div>
+              <button type="submit" class="botao principal botao-alinhado-inicio">Salvar Alterações</button>
+            </form>
+          </div>
+
+          <div class="painel" data-perfis="professor">
+            <h3 class="titulo-lateral">Perfil do Docente</h3>
+            <p class="meta">Suas permissões de moderação estão ativas para o ano letivo corrente.</p>
+            <form class="formulario-perfil" data-envio="confirmar-formulario" data-mensagem="Dados do perfil atualizados com sucesso!">
+              <div class="grupo-formulario"><label>Nome:</label><input type="text" name="nome"></div>
+              <div class="grupo-formulario"><label>E-mail de Contato:</label><input type="email" name="email"></div>
+              <div class="grupo-formulario"><label>Disciplina e turmas:</label><input type="text" name="disciplina"></div>
               <button type="submit" class="botao principal botao-alinhado-inicio">Salvar Alterações</button>
             </form>
           </div>
@@ -385,7 +441,7 @@
       </main>
 
       <!-- DIREITA: painel de apoio (responsável e administração) -->
-      <aside class="pilha lateral-direita" id="lateral-direita" data-perfis="responsavel administracao">
+      <aside class="pilha lateral-direita" id="lateral-direita" data-perfis="responsavel administracao professor">
         <div class="painel" data-perfis="administracao">
           <h3 class="titulo-lateral">Contato da Secretaria</h3>
           <div id="lista-contato"></div>
@@ -425,6 +481,11 @@
     <div class="acoes" data-lista="acoes" data-modelo="tpl-moderacao-botao"></div>
   </div></template>
   <template id="tpl-moderacao-botao"><button type="button" class="botao pequeno" data-cls="estilo" data-acao="decidir-moderacao" data-atr="data-decisao:decisao" data-txt="rotulo"></button></template>
+
+  <!-- professor -->
+  <template id="tpl-publicacao"><div class="publicacao item-cartao"><div class="topo-moderacao"><b data-txt="autor"></b><span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span></div><p class="texto-post" data-txt="texto"></p><small class="meta" data-txt="detalhe"></small></div></template>
+  <template id="tpl-turma-professor"><div class="painel cartao-coluna item-cartao"><div class="icone-grande" data-txt="icone"></div><b data-txt="nome"></b><small class="meta" data-txt="detalhe"></small><button type="button" class="botao principal pequeno" data-acao="ver-turma-professor" data-atr="data-indice:indice">Ver Alunos e Dúvidas</button></div></template>
+  <template id="tpl-barra-grafico"><div class="item-grafico"><div class="rotulo-grafico"><span data-txt="rotulo"></span><span data-txt="valorTexto"></span></div><div class="trilho-grafico"><span data-cls="cor" data-sty="largura"></span></div></div></template>
 
   <!-- responsável -->
   <template id="tpl-acao"><div class="item-aviso"><div class="icone-aviso" data-txt="icone"></div><div class="texto"><b data-txt="titulo"></b><small data-txt="detalhe"></small></div><button type="button" class="botao principal pequeno" data-acao="concluir" data-atr="data-texto:sucesso" data-txt="botao"></button></div></template>
