@@ -19,5 +19,10 @@ export const PERFIS = {
     modulo: 'Módulo Administração', inicial: 'painel',
     busca: 'Buscar pedidos, ocorrências ou moderação...',
     usuario: { iniciais: 'AD', nome: 'Administração CEPI', subtitulo: 'Secretaria e coordenação' }
+  },
+  professor: {
+    modulo: 'Módulo Professor', inicial: 'feed-escola',
+    busca: 'Buscar turmas, dúvidas, publicações...',
+    usuario: { iniciais: 'MA', nome: 'Profª Marina Alves', subtitulo: 'Matemática · Turmas B e C' }
   }
 };
