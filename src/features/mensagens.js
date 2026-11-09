@@ -1,5 +1,6 @@
 // Chat: a mesma tela de mensagens serve para aluno, responsável e administração
 import { CHATS } from '../data/atendimento.js';
+import { CHAT_PROFESSOR } from '../data/professor.js';
 import { pegar, pegarTodos } from '../utils/dom.js';
 import { listar } from '../componentes/modelos.js';
 
@@ -34,7 +35,11 @@ function adicionarMensagem(conversa, tipo, texto) {
 }
 
 export function montarMensagens(perfil) {
-  const chat = CHATS[perfil];
+  // O professor tem as conversas dele em data/professor.js
+  let chat = CHATS[perfil];
+  if (perfil === 'professor') {
+    chat = CHAT_PROFESSOR;
+  }
 
   // JSON.parse(JSON.stringify(...)) faz uma cópia, assim não mexemos nos dados originais
   conversas = JSON.parse(JSON.stringify(chat.conversas));
