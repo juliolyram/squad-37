@@ -1,77 +1,166 @@
-// cas
-// Moderação: fila de itens sinalizados pela IA ou denunciados por alunos
-import { FILA_MODERACAO, RESUMO_SEMANA_MODERACAO } from '../data/atendimento.js';
-import { pegarTodos, exibir } from '../utils/dom.js';
+// src/features/moderacao.js
+// Fila de moderação e registro das decisões administrativas.
+
+import {
+  FILA_MODERACAO as FILA_INICIAL,
+  RESUMO_SEMANA_MODERACAO
+} from '../data/atendimento.js';
+
+import {
+  bancoConectado,
+  lerColecao,
+  substituirColecao
+} from '../services/banco.js';
+
+import {
+  pegarTodos,
+  exibir
+} from '../utils/dom.js';
+
 import { listar } from '../componentes/modelos.js';
 import { concluirAcao } from '../componentes/basicos.js';
 
-function contarItens(tipo) {
-  if (tipo === 'todos') {
-    return FILA_MODERACAO.length;
-  }
-  let total = 0;
-  for (const item of FILA_MODERACAO) {
-    if (item.tipo === tipo) {
-      total = total + 1;
-    }
-  }
-  return total;
+import {
+  sucesso,
+  erro
+} from '../utils/feedback.js';
+
+function obterFila() {
+  return bancoConectado()
+    ? lerColecao('filaModeracao')
+    : FILA_INICIAL;
+}
+
+function contarItens(tipo, fila) {
+  if (tipo === 'todos') return fila.length;
+
+  return fila.filter(item => item.tipo === tipo).length;
 }
 
 export function montarModeracao() {
-  // Escreve a quantidade em cada botão de filtro, ex.: "Todos (2)"
-  const filtros = pegarTodos('.filtro');
-  for (const filtro of filtros) {
-    filtro.querySelector('.contagem').textContent = contarItens(filtro.dataset.tipo);
+  const fila = obterFila();
+
+  for (const filtro of pegarTodos('.filtro')) {
+    const contador = filtro.querySelector('.contagem');
+
+    if (contador) {
+      contador.textContent = contarItens(
+        filtro.dataset.tipo,
+        fila
+      );
+    }
   }
 
-  const cartoes = [];
-  for (const item of FILA_MODERACAO) {
-    cartoes.push({
-      tipo: item.tipo,
-      etiqueta: item.etiqueta,
-      variante: item.variante,
-      origem: item.origem,
-      citacao: item.citacao,
-      detalhe: item.detalhe,
-      certeza: item.certeza,
-      certezaTexto: item.certeza + '%',
-      largura: 'width:' + item.certeza + '%',
-      acoes: item.acoes
-    });
-  }
-  listar('fila-moderacao', 'tpl-moderacao', cartoes);
+  const cartoes = fila.map(item => ({
+    tipo: item.tipo,
+    etiqueta: item.etiqueta,
+    variante: item.variante,
+    origem: item.origem,
+    citacao: item.citacao,
+    detalhe: item.detalhe,
+    certeza: item.certeza,
+    certezaTexto:
+      item.certeza !== undefined
+        ? item.certeza + '%'
+        : '',
+    largura:
+      item.certeza !== undefined
+        ? 'width:' + item.certeza + '%'
+        : '',
+    acoes: item.acoes || []
+  }));
 
-  const indicadores = [];
-  for (const numero of RESUMO_SEMANA_MODERACAO) {
-    indicadores.push({ valor: numero[0], rotulo: numero[1] });
-  }
-  listar('resumo-semana', 'tpl-indicador', indicadores);
+  listar(
+    'fila-moderacao',
+    'tpl-moderacao',
+    cartoes
+  );
+
+  const indicadores = RESUMO_SEMANA_MODERACAO.map(
+    numero => ({
+      valor: numero[0],
+      rotulo: numero[1]
+    })
+  );
+
+  listar(
+    'resumo-semana',
+    'tpl-indicador',
+    indicadores
+  );
 }
 
 export const acoesModeracao = {
-  // Botões "Manter", "Remover"...: troca os botões pelo resultado da decisão
-  'decidir-moderacao': function (botao) {
-    const grupoDeBotoes = botao.closest('.acoes');
-    concluirAcao(grupoDeBotoes, botao.dataset.decisao);
+  'decidir-moderacao': async function (botao) {
+    const cartao = botao.closest('.cartao-moderacao');
+
+    if (!cartao) return;
+
+    const decisao = botao.dataset.decisao;
+    const cartoes = Array.from(
+      pegarTodos('.cartao-moderacao')
+    );
+
+    const indice = cartoes.indexOf(cartao);
+
+    if (indice < 0) return;
+
+    const fila = obterFila();
+    const item = fila[indice];
+
+    if (!item) return;
+
+    const decisaoAnterior = item.decisao;
+
+    item.decisao = decisao;
+    item.status = 'concluido';
+    item.decisoes = Array.isArray(item.decisoes)
+      ? item.decisoes
+      : [];
+
+    item.decisoes.push({
+      decisao,
+      criadoEm: new Date().toISOString()
+    });
+
+    try {
+      if (bancoConectado()) {
+        await substituirColecao('filaModeracao', fila);
+      }
+
+      const grupo = botao.closest('.acoes');
+
+      if (grupo) {
+        concluirAcao(grupo, decisao);
+      }
+
+      sucesso('Decisão de moderação registrada.');
+
+    } catch (erroOriginal) {
+      item.decisao = decisaoAnterior;
+
+      erro(
+        'Não foi possível salvar a decisão: ' +
+        erroOriginal.message
+      );
+    }
   },
 
-  // Botões de filtro: mostra só os cartões do tipo escolhido
   'filtrar-moderacao': function (botao) {
     const tipo = botao.dataset.tipo;
 
-    const filtros = pegarTodos('.filtro');
-    for (const filtro of filtros) {
-      if (filtro === botao) {
-        filtro.classList.add('ativo');
-      } else {
-        filtro.classList.remove('ativo');
-      }
+    for (const filtro of pegarTodos('.filtro')) {
+      filtro.classList.toggle(
+        'ativo',
+        filtro === botao
+      );
     }
 
-    const cartoes = pegarTodos('.cartao-moderacao');
-    for (const cartao of cartoes) {
-      const deveAparecer = tipo === 'todos' || cartao.dataset.tipo === tipo;
+    for (const cartao of pegarTodos('.cartao-moderacao')) {
+      const deveAparecer =
+        tipo === 'todos' ||
+        cartao.dataset.tipo === tipo;
+
       exibir(cartao, deveAparecer);
     }
   }

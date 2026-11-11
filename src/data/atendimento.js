@@ -127,6 +127,5 @@ export const ACOES_RESPONSAVEL = [
 
 // Valores iniciais dos formulários de dados pessoais (campos identificados por name no HTML)
 export const FORMULARIOS_PERFIL = {
-  responsavel: { nome: 'Renata Mendes', email: 'renata.mendes@email.com', telefone: '(79) 99999-8888' },
-  administracao: { nome: 'Administração CEPI', email: 'administracao@adm.cepi.edu.br', setor: 'Secretaria e coordenação · Colégio CEPI' }
+  responsavel: { nome: 'Renata Mendes', email: 'renata.mendes@email.com', telefone: '(79) 99999-8888' }
 };

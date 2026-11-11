@@ -1,116 +1,246 @@
-// Chat: a mesma tela de mensagens serve para aluno, responsável e administração
-import { CHATS } from '../data/atendimento.js';
-import { pegar, pegarTodos } from '../utils/dom.js';
+// src/features/mensagens.js
+// Gerenciamento das conversas e mensagens dos perfis.
+
+import { lerColecao, substituirColecao } from '../services/banco.js';
+
+import {
+  pegar,
+  pegarTodos
+} from '../utils/dom.js';
+
 import { listar } from '../componentes/modelos.js';
 
-const ATRASO_RESPOSTA = 1000; // a resposta automática
+import {
+  sucesso,
+  erro,
+  atencao
+} from '../utils/feedback.js';
 
-let conversas = [];            // conversas do perfil logado (uma cópia, para podermos alterar)
-let conversaAtiva = 0;         // posição da conversa que está aberta
-let respostaAutomatica = '';   // texto da resposta automática (vazio = não responde)
+const ATRASO_RESPOSTA = 1000;
 
-// Mostra o título e as mensagens da conversa aberta
+let conversas = [];
+let conversaAtiva = 0;
+let respostaAutomatica = '';
+let perfilAtual = 'aluno';
+
+// --------------------------------------------------
+// FUNÇÕES AUXILIARES
+// --------------------------------------------------
+
+function clonar(valor) {
+  return JSON.parse(JSON.stringify(valor));
+}
+
+function gerarId() {
+  if (globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
+  }
+
+  return `mensagem-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function dataAtual() {
+  return new Date().toISOString();
+}
+
+// --------------------------------------------------
+// PERSISTÊNCIA
+// --------------------------------------------------
+
+async function salvarMensagens() {
+  const dados = lerColecao('mensagens');
+
+  dados[perfilAtual] = {
+    ...(dados[perfilAtual] || {}),
+    resposta: respostaAutomatica,
+    conversas: clonar(conversas)
+  };
+
+  await substituirColecao('mensagens', dados);
+}
+
+// --------------------------------------------------
+// EXIBIÇÃO
+// --------------------------------------------------
+
 function mostrarMensagens() {
   const conversa = conversas[conversaAtiva];
 
-  // Se a conversa não tem título próprio, usa o nome
-  let titulo = conversa.titulo;
-  if (!titulo) {
-    titulo = conversa.nome;
+  if (!conversa) {
+    pegar('conversa-titulo').textContent = 'Nenhuma conversa selecionada';
+    listar('mensagens-chat', 'tpl-mensagem', []);
+    return;
   }
-  pegar('conversa-titulo').textContent = titulo;
+
+  pegar('conversa-titulo').textContent =
+    conversa.titulo || conversa.nome || 'Conversa';
 
   const caixa = pegar('mensagens-chat');
-  listar(caixa, 'tpl-mensagem', conversa.mensagens);
+
+  listar(
+    caixa,
+    'tpl-mensagem',
+    Array.isArray(conversa.mensagens)
+      ? conversa.mensagens
+      : []
+  );
+
   caixa.scrollTop = caixa.scrollHeight;
 }
 
-// Guarda uma mensagem nova na conversa e atualiza a tela se ela estiver aberta
-function adicionarMensagem(conversa, tipo, texto) {
-  conversa.mensagens.push({ tipo: tipo, texto: texto });
-  if (conversas[conversaAtiva] === conversa) {
-    mostrarMensagens();
+function atualizarListaConversas() {
+  const itens = [];
+
+  for (let i = 0; i < conversas.length; i++) {
+    const conversa = conversas[i];
+
+    const ultimaMensagem = conversa.mensagens?.[
+      conversa.mensagens.length - 1
+    ];
+
+    itens.push({
+      indice: i,
+      ativo: i === conversaAtiva ? 'ativo' : '',
+      iniciais: conversa.iniciais || 'CE',
+      nome: conversa.nome || 'Conversa',
+      previa: ultimaMensagem?.texto || conversa.previa || '',
+      naoLidas: conversa.naoLidas || 0
+    });
+  }
+
+  if (pegar('painel-conversas')) {
+    listar('lista-conversas', 'tpl-conversa', itens);
   }
 }
 
+// --------------------------------------------------
+// GRAVAÇÃO DE MENSAGENS
+// --------------------------------------------------
+
+async function adicionarMensagem(conversa, tipo, texto) {
+  if (!Array.isArray(conversa.mensagens)) {
+    conversa.mensagens = [];
+  }
+
+  const mensagem = {
+    id: gerarId(),
+    tipo,
+    texto,
+    criadoEm: dataAtual()
+  };
+
+  conversa.mensagens.push(mensagem);
+  conversa.previa = texto;
+
+  await salvarMensagens();
+
+  if (conversas[conversaAtiva] === conversa) {
+    mostrarMensagens();
+  }
+
+  atualizarListaConversas();
+
+  return mensagem;
+}
+
+// --------------------------------------------------
+// MONTAGEM DA TELA
+// --------------------------------------------------
+
 export function montarMensagens(perfil) {
-  const chat = CHATS[perfil];
+  perfilAtual = perfil;
 
-  // JSON.parse(JSON.stringify(...)) faz uma cópia, assim não mexemos nos dados originais
-  conversas = JSON.parse(JSON.stringify(chat.conversas));
+  const origem = lerColecao('mensagens');
+  const chat = origem[perfil] || {
+    conversas: [],
+    resposta: ''
+  };
+
+  conversas = clonar(chat.conversas || []);
+  respostaAutomatica = chat.resposta || '';
   conversaAtiva = 0;
-  respostaAutomatica = chat.resposta;
 
-  // O responsável tem uma só conversa, então a lista de conversas não existe no HTML dele
   const temLista = pegar('painel-conversas') !== null;
+
   if (temLista) {
     pegar('estrutura-conversas').classList.remove('unica');
   } else {
     pegar('estrutura-conversas').classList.add('unica');
   }
 
-  if (temLista) {
-    const itens = [];
-    for (let i = 0; i < conversas.length; i++) {
-      const conversa = conversas[i];
-      let ativo = '';
-      if (i === 0) {
-        ativo = 'ativo'; // a primeira conversa começa selecionada
-      }
-      itens.push({
-        indice: i,
-        ativo: ativo,
-        iniciais: conversa.iniciais,
-        nome: conversa.nome,
-        previa: conversa.previa,
-        naoLidas: conversa.naoLidas
-      });
-    }
-    listar('lista-conversas', 'tpl-conversa', itens);
-  }
-
+  atualizarListaConversas();
   mostrarMensagens();
 }
 
+// --------------------------------------------------
+// AÇÕES
+// --------------------------------------------------
+
 export const acoesMensagens = {
-  'abrir-conversa': function (botao) {
+  // Abre uma conversa.
+  'abrir-conversa': async function (botao) {
     conversaAtiva = Number(botao.dataset.indice);
 
-    const botoes = pegarTodos('.botao-conversa');
-    for (const outroBotao of botoes) {
-      if (outroBotao === botao) {
-        outroBotao.classList.add('ativo');
-      } else {
-        outroBotao.classList.remove('ativo');
-      }
+    const conversa = conversas[conversaAtiva];
+
+    if (!conversa) return;
+
+    for (const outroBotao of pegarTodos('.botao-conversa')) {
+      outroBotao.classList.toggle('ativo', outroBotao === botao);
     }
 
-    // Ao abrir, a conversa deixa de ter mensagens não lidas
-    conversas[conversaAtiva].naoLidas = 0;
-    const contador = botao.querySelector('.nao-lidas');
-    if (contador) {
-      contador.remove();
-    }
+    conversa.naoLidas = 0;
 
     mostrarMensagens();
+    atualizarListaConversas();
+
+    try {
+      await salvarMensagens();
+    } catch (erroOriginal) {
+      erro('Não foi possível atualizar a conversa: ' + erroOriginal.message);
+    }
   },
 
-  'enviar-mensagem': function (formulario) {
+  // Envia uma mensagem.
+  'enviar-mensagem': async function (formulario) {
     const campo = formulario.querySelector('input');
     const texto = campo.value.trim();
-    if (texto === '') {
+
+    if (!texto) {
+      campo.focus();
       return;
     }
 
     const conversa = conversas[conversaAtiva];
-    adicionarMensagem(conversa, 'enviada', texto);
-    campo.value = '';
 
-    // Resposta automática de mentirinha (só nos perfis que têm uma)
-    if (respostaAutomatica) {
-      setTimeout(function () {
-        adicionarMensagem(conversa, 'recebida', respostaAutomatica);
-      }, ATRASO_RESPOSTA);
+    if (!conversa) {
+      atencao('Selecione uma conversa antes de enviar uma mensagem.');
+      return;
+    }
+
+    try {
+      await adicionarMensagem(conversa, 'enviada', texto);
+
+      campo.value = '';
+      sucesso('Mensagem enviada.');
+
+      // Resposta automática usada apenas nos dados demonstrativos.
+      if (respostaAutomatica) {
+        window.setTimeout(async () => {
+          try {
+            await adicionarMensagem(
+              conversa,
+              'recebida',
+              respostaAutomatica
+            );
+          } catch (erroOriginal) {
+            erro('Não foi possível salvar a resposta automática: ' + erroOriginal.message);
+          }
+        }, ATRASO_RESPOSTA);
+      }
+
+    } catch (erroOriginal) {
+      erro('Não foi possível enviar a mensagem: ' + erroOriginal.message);
     }
   }
 };
