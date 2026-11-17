@@ -1,1413 +1,1106 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CEPI Conecta</title>
-    <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="../src/assets/style.css" />
-  </head>
-  <body>
-    <!-- LOGIN: escolha do perfil -->
-    <div id="login" class="tela-login">
-      <div class="caixa-login">
-        <div class="marca centralizada">
-          <span class="logo">CE</span><b>CEPI</b> Conecta
-        </div>
-        <p class="subtitulo-login">A comunidade da sua escola</p>
-        <div id="login-etapa1" class="opcoes-perfil">
-          <button
-            type="button"
-            class="botao opcao-perfil"
-            data-acao="escolher-perfil"
-            data-perfil="aluno"
-          >
-            <span class="icone-perfil">🎓</span><span>Sou Aluno</span>
-          </button>
-          <button
-            type="button"
-            class="botao opcao-perfil"
-            data-acao="escolher-perfil"
-            data-perfil="responsavel"
-          >
-            <span class="icone-perfil">👨‍👩‍👦</span><span>Sou Responsável</span>
-          </button>
-          <button
-            type="button"
-            class="botao opcao-perfil"
-            data-acao="escolher-perfil"
-            data-perfil="administracao"
-          >
-            <span class="icone-perfil">🏫</span
-            ><span>Sou da Administração</span>
-          </button>
-          <button
-            type="button"
-            class="botao opcao-perfil"
-            data-acao="escolher-perfil"
-            data-perfil="professor"
-          >
-            <span class="icone-perfil">👩‍🏫</span><span>Sou Professor</span>
-          </button>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEPI Expansão</title>
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="../src/assets/style.css" />
+</head>
+<body>
+  <!-- LOGIN: escolha do perfil -->
+  <div id="login" class="tela-login">
+    <div class="caixa-login">
+      <div class="marca centralizada">
+        <span class="logo">CE</span><b>CEPI</b> Expansão
+      </div>
+      <p class="subtitulo-login">A comunidade da sua escola</p>
+      <div id="login-etapa1" class="opcoes-perfil">
+        <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="aluno">
+          <span class="icone-perfil">🎓</span><span>Sou Aluno</span>
+        </button>
+        <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="responsavel">
+          <span class="icone-perfil">👨‍👩‍👦</span><span>Sou Responsável</span>
+        </button>
+        <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="administracao">
+          <span class="icone-perfil">🏫</span><span>Sou da Administração</span>
+        </button>
+        <button type="button" class="botao opcao-perfil" data-acao="escolher-perfil" data-perfil="professor">
+          <span class="icone-perfil">👩‍🏫</span><span>Sou Professor</span>
+        </button>
       </div>
     </div>
+  </div>
 
-    <div id="app" class="oculto">
-      <header class="barra-superior">
-        <button
-          class="botao-menu-mobile"
-          data-acao="alternar-menu"
-          aria-label="Abrir Menu"
-        >
-          ☰
+  <div id="app" class="oculto">
+    <header class="barra-superior">
+      <button class="botao-menu-mobile" data-acao="alternar-menu" aria-label="Abrir Menu">
+        ☰
+      </button>
+      <div class="marca"><span class="logo">CE</span><b>CEPI</b> Expansão</div>
+      <div class="caixa-busca">
+        <input type="search" id="busca-global" data-entrada="filtrar-conteudo" />
+      </div>
+      <div class="topo-acoes" data-perfis="aluno">
+        <button class="icone-topo" title="Mensagens" data-acao="ir-para" data-aba="mensagens">
+          💬
         </button>
-        <div class="marca"><span class="logo">CE</span><b>CEPI</b> Conecta</div>
-        <div class="caixa-busca">
-          <input
-            type="search"
-            id="busca-global"
-            data-entrada="filtrar-conteudo"
-          />
-        </div>
-        <div class="topo-acoes" data-perfis="aluno">
-          <button
-            class="icone-topo"
-            title="Mensagens"
-            data-acao="ir-para"
-            data-aba="mensagens"
-          >
-            💬
-          </button>
-          <button class="icone-topo" title="Notificações">
-            🔔<span class="selo">3</span>
-          </button>
-        </div>
+        <button class="icone-topo" title="Notificações">
+          🔔<span class="selo">3</span>
+        </button>
+      </div>
 
-        <span class="etiqueta-modulo" id="modulo"></span>
-      </header>
+      <span class="etiqueta-modulo" id="modulo"></span>
+    </header>
 
-      <div class="estrutura" id="estrutura">
-        <!-- ESQUERDA: usuário e menu de cada perfil -->
-        <aside class="pilha lateral-esquerda" id="menu-lateral">
-          <div class="painel">
-            <div class="info-usuario">
-              <span class="avatar-usuario" id="usuario-iniciais"></span>
-              <div>
-                <b id="usuario-nome"></b><small id="usuario-subtitulo"></small>
-              </div>
+    <div class="estrutura" id="estrutura">
+      <!-- ESQUERDA: usuário e menu de cada perfil -->
+      <aside class="pilha lateral-esquerda" id="menu-lateral">
+        <div class="painel">
+          <div class="info-usuario">
+            <span class="avatar-usuario" id="usuario-iniciais"></span>
+            <div>
+              <b id="usuario-nome"></b><small id="usuario-subtitulo"></small>
             </div>
-            <div
-              class="estatisticas"
-              id="usuario-estatisticas"
-              data-perfis="aluno"
-            ></div>
-
-            <nav class="menu-navegacao" data-perfis="aluno">
-              <span class="grupo-menu">Comunidade</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="feed">
-                🏠 Feed
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="turmas">
-                👥 Turmas
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="mensagens"
-              >
-                💬 Mensagens
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="fotos">
-                📷 Fotos
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="noticias">
-                📰 Notícias da escola
-              </button>
-              <span class="grupo-menu">Escola</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="agenda">
-                🗓️ Agenda <span class="selo" id="selo-pendencias"></span>
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="notas">
-                📊 Notas
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="horarios">
-                ⏰ Horários
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="calendario"
-              >
-                📅 Calendário
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="ocorrencias"
-              >
-                ⚠️ Ocorrências
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="secretaria"
-              >
-                🏫 Secretaria
-              </button>
-              <span class="grupo-menu">Conta</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="perfil">
-                👤 Perfil
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="config">
-                ⚙️ Configurações
-              </button>
-              <button class="link-menu" data-acao="sair">🚪 Sair</button>
-            </nav>
-
-            <nav class="menu-navegacao" data-perfis="professor">
-              <span class="grupo-menu">Comunidade</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="feed-escola">
-                📰 Feed da Escola
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="minhas-turmas">
-                👥 Minhas Turmas
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="mensagens">
-                💬 Mensagens
-              </button>
-              <span class="grupo-menu">Escola</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="aviso">
-                📢 Publicar Aviso
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="moderacao">
-                🛡️ Moderação <span class="selo" id="selo-moderacao"></span>
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="relatorios">
-                📊 Relatórios
-              </button>
-              <span class="grupo-menu">Conta</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="perfil">
-                👤 Meu Perfil
-              </button>
-              <button class="link-menu" data-acao="sair">🚪 Sair</button>
-            </nav>
-
-            <nav class="menu-navegacao" data-perfis="responsavel">
-              <button class="link-menu" data-acao="ir-para" data-aba="inicio">
-                🏠 Início (Resumo)
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="comunicados"
-              >
-                📣 Comunicados
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="mensagens"
-              >
-                💬 Mensagens com a Escola
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="notas">
-                📊 Notas e Frequência
-              </button>
-              <button class="link-menu" data-acao="ir-para" data-aba="perfil">
-                👤 Meu Perfil
-              </button>
-              <button class="link-menu" data-acao="sair">🚪 Sair</button>
-            </nav>
-
-            <nav class="menu-navegacao" data-perfis="administracao">
-              <span class="grupo-menu">Atendimento</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="painel">
-                🏠 Painel
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="mensagens"
-              >
-                💬 Mensagens dos Pais
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="solicitacoes"
-              >
-                📄 Pedidos da Secretaria
-              </button>
-              <span class="grupo-menu">Escola</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="aviso">
-                📣 Publicar Comunicado
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="ocorrencias"
-              >
-                ⚠️ Ocorrências
-              </button>
-              <button
-                class="link-menu"
-                data-acao="ir-para"
-                data-aba="moderacao"
-              >
-                🛡️ Moderação
-              </button>
-              <span class="grupo-menu">Conta</span>
-              <button class="link-menu" data-acao="ir-para" data-aba="perfil">
-                👤 Meu Perfil
-              </button>
-              <button class="link-menu" data-acao="sair">🚪 Sair</button>
-            </nav>
           </div>
-        </aside>
+          <div class="estatisticas" id="usuario-estatisticas" data-perfis="aluno"></div>
 
-        <main id="conteudo">
-          <!-- ===== ADMINISTRAÇÃO ===== -->
-          <section
-            id="aba-painel"
-            class="conteudo-aba"
-            data-perfis="administracao"
-          >
-            <div class="resumo">
-              <h2>📋 Painel da Administração · Visão Geral</h2>
-              <p>
-                Atendimento às famílias, secretaria e moderação. Clique em um
-                indicador para abrir a tela correspondente.
-              </p>
-              <div class="indicadores">
-                <div
-                  class="indicador-clicavel"
-                  data-acao="ir-para"
-                  data-aba="mensagens"
-                >
-                  <b id="ind-nao-lidas"></b><small>mensagem não lida</small>
-                </div>
-                <div
-                  class="indicador-clicavel"
-                  data-acao="ir-para"
-                  data-aba="solicitacoes"
-                >
-                  <b id="ind-em-analise"></b><small>pedidos em análise</small>
-                </div>
-                <div
-                  class="indicador-clicavel"
-                  data-acao="ir-para"
-                  data-aba="moderacao"
-                >
-                  <b id="ind-moderacao"></b><small>itens na moderação</small>
-                </div>
-                <div
-                  class="indicador-clicavel"
-                  data-acao="ir-para"
-                  data-aba="ocorrencias"
-                >
-                  <b id="ind-sem-ciencia"></b
-                  ><small>ocorrências sem ciência</small>
-                </div>
-              </div>
-            </div>
-            <div class="grade-2">
-              <div class="painel">
-                <h3 class="titulo-lateral">Mensagens dos Responsáveis</h3>
-                <div id="painel-mensagens"></div>
-              </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Pedidos da Secretaria</h3>
-                <div id="painel-pedidos"></div>
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="aba-solicitacoes"
-            class="conteudo-aba"
-            data-perfis="administracao"
-          >
-            <div class="cabecalho-pagina">
-              <h1>Pedidos da Secretaria</h1>
-              <p>Documentos pedidos pelas famílias e pelos alunos</p>
-            </div>
-            <div class="painel">
-              <h3 class="titulo-lateral">
-                Em análise (<span id="qtd-analise"></span>)
-              </h3>
-              <div id="lista-analise"></div>
-            </div>
-            <div class="painel">
-              <h3 class="titulo-lateral">
-                Prontos para retirar (<span id="qtd-prontos"></span>)
-              </h3>
-              <div id="lista-prontos"></div>
-            </div>
-          </section>
-
-          <section
-            id="aba-aviso"
-            class="conteudo-aba"
-            data-perfis="administracao professor"
-          >
-            <div class="cabecalho-pagina">
-              <h1>Publicar Comunicado</h1>
-              <p>
-                O comunicado aparece no feed da turma, nos Comunicados dos
-                responsáveis e gera notificação.
-              </p>
-            </div>
-            <div class="painel">
-              <form
-                class="formulario-perfil formulario-largo"
-                data-envio="confirmar-formulario"
-                data-mensagem="Comunicado publicado com sucesso!"
-                data-limpar
-              >
-                <div class="grupo-formulario">
-                  <label>Turma:</label>
-                  <select>
-                    <option>Turma B</option>
-                    <option>Turma C</option>
-                    <option>Todas as turmas</option>
-                  </select>
-                </div>
-                <div class="grupo-formulario">
-                  <label>Comunicado:</label>
-                  <textarea
-                    placeholder="Ex.: Não haverá aula na sexta, 10/10, por causa do conselho de classe."
-                    required
-                  ></textarea>
-                </div>
-                <label class="linha-checkbox"
-                  ><input type="checkbox" checked /> Fixar no topo do feed da
-                  turma</label
-                >
-                <label class="linha-checkbox"
-                  ><input type="checkbox" checked /> Avisar também os
-                  responsáveis</label
-                >
-                <button
-                  type="submit"
-                  class="botao principal botao-alinhado-inicio"
-                >
-                  Publicar Comunicado
-                </button>
-              </form>
-            </div>
-          </section>
-
-          <section
-            id="aba-moderacao"
-            class="conteudo-aba"
-            data-perfis="administracao professor"
-          >
-            <div class="cabecalho-pagina">
-              <h1>Fila de Moderação</h1>
-              <p>A IA só sinaliza e oculta. Quem decide é a coordenação.</p>
-            </div>
-            <div class="painel">
-              <div class="filtros">
-                <button
-                  type="button"
-                  class="botao filtro ativo"
-                  data-acao="filtrar-moderacao"
-                  data-tipo="todos"
-                >
-                  Todos (<span class="contagem"></span>)
-                </button>
-                <button
-                  type="button"
-                  class="botao filtro"
-                  data-acao="filtrar-moderacao"
-                  data-tipo="comentario"
-                >
-                  Ofensivo (<span class="contagem"></span>)
-                </button>
-                <button
-                  type="button"
-                  class="botao filtro"
-                  data-acao="filtrar-moderacao"
-                  data-tipo="post"
-                >
-                  Revisão pedida (<span class="contagem"></span>)
-                </button>
-                <button
-                  type="button"
-                  class="botao filtro"
-                  data-acao="filtrar-moderacao"
-                  data-tipo="denuncia"
-                >
-                  Denúncias (<span class="contagem"></span>)
-                </button>
-              </div>
-              <div id="fila-moderacao"></div>
-            </div>
-            <div class="grade-2">
-              <div class="painel">
-                <h3 class="titulo-lateral">Esta Semana</h3>
-                <div class="resumo sem-margem">
-                  <div class="indicadores" id="resumo-semana"></div>
-                </div>
-              </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Como a IA age aqui</h3>
-                <ul class="regras">
-                  <li>
-                    A IA só sinaliza e oculta. Quem decide é a coordenação.
-                  </li>
-                  <li>Casos de bullying podem ir direto para a coordenação.</li>
-                  <li>Toda decisão fica registrada para melhorar o filtro.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===== PROFESSOR ===== -->
-          <section id="aba-feed-escola" class="conteudo-aba" data-perfis="professor">
-            <div class="cabecalho-pagina">
-              <h1>Feed da Escola</h1>
-              <p>Publicações recentes das turmas e da coordenação</p>
-            </div>
-            <div class="painel">
-              <h3 class="titulo-lateral">Publicações Recentes</h3>
-              <div id="posts-escola"></div>
-            </div>
-          </section>
-
-          <section id="aba-minhas-turmas" class="conteudo-aba" data-perfis="professor">
-            <div class="cabecalho-pagina">
-              <h1>Minhas Turmas</h1>
-              <p>Turmas ativas em que você leciona</p>
-            </div>
-            <div class="grade-cartoes" id="lista-minhas-turmas"></div>
-          </section>
-
-          <section id="aba-turma-detalhe" class="conteudo-aba" data-perfis="professor">
-            <button type="button" class="botao voltar" data-acao="ir-para" data-aba="minhas-turmas">
-              ← Voltar às turmas
+          <nav class="menu-navegacao" data-perfis="aluno">
+            <span class="grupo-menu">Comunidade</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="feed">
+              Feed
             </button>
-            <div class="painel cabecalho-turma">
-              <div class="icone-grande" id="turma-icone"></div>
-              <div>
-                <h2 id="turma-nome"></h2>
-                <small class="meta" id="turma-meta"></small>
-              </div>
-            </div>
-            <div class="grade-2">
-              <div class="painel">
-                <h3 class="titulo-lateral">Alunos</h3>
-                <div id="turma-alunos"></div>
-              </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Dúvidas da turma</h3>
-                <div id="turma-duvidas"></div>
-              </div>
-            </div>
-          </section>
+            <button class="link-menu" data-acao="ir-para" data-aba="turmas">
+              Turmas
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="mensagens">
+              Mensagens
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="fotos">
+              Fotos
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="noticias">
+              Notícias da escola
+            </button>
+            <span class="grupo-menu">Escola</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="agenda">
+              Agenda <span class="selo" id="selo-pendencias"></span>
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="notas">
+              Notas
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="horarios">
+              Horários
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="calendario">
+              Calendário
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="ocorrencias">
+              Ocorrências
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="secretaria">
+              Secretaria
+            </button>
+            <span class="grupo-menu">Conta</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="perfil">
+              Perfil
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="config">
+              Configurações
+            </button>
+            <button class="link-menu" data-acao="sair">Sair</button>
+          </nav>
 
-          <section id="aba-relatorios" class="conteudo-aba" data-perfis="professor">
-            <div class="cabecalho-pagina">
-              <h1>Relatório Semanal de Atividades</h1>
-              <p>Turmas B e C · Matemática</p>
+          <nav class="menu-navegacao" data-perfis="professor">
+            <span class="grupo-menu">Comunidade</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="feed-escola">
+              Feed da Escola
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="minhas-turmas">
+              Minhas Turmas
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="mensagens">
+              Mensagens
+            </button>
+            <span class="grupo-menu">Escola</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="aviso">
+              Publicar Aviso
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="moderacao">
+              Moderação <span class="selo" id="selo-moderacao"></span>
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="relatorios">
+              Relatórios
+            </button>
+            <span class="grupo-menu">Conta</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="perfil">
+              Meu Perfil
+            </button>
+            <button class="link-menu" data-acao="sair">Sair</button>
+          </nav>
+
+          <nav class="menu-navegacao" data-perfis="responsavel">
+            <button class="link-menu" data-acao="ir-para" data-aba="inicio">
+              Início (Resumo)
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="comunicados">
+              Comunicados
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="mensagens">
+              Mensagens com a Escola
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="notas">
+              Notas e Frequência
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="perfil">
+              Meu Perfil
+            </button>
+            <button class="link-menu" data-acao="sair">Sair</button>
+          </nav>
+
+          <nav class="menu-navegacao" data-perfis="administracao">
+            <span class="grupo-menu">Atendimento</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="painel">
+              Painel
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="mensagens">
+              Mensagens dos Pais
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="solicitacoes">
+              Pedidos da Secretaria
+            </button>
+            <span class="grupo-menu">Escola</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="aviso">
+              Publicar Comunicado
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="ocorrencias">
+              Ocorrências
+            </button>
+            <button class="link-menu" data-acao="ir-para" data-aba="moderacao">
+              Moderação
+            </button>
+            <span class="grupo-menu">Conta</span>
+            <button class="link-menu" data-acao="ir-para" data-aba="perfil">
+              Meu Perfil
+            </button>
+            <button class="link-menu" data-acao="sair">Sair</button>
+          </nav>
+        </div>
+      </aside>
+
+      <main id="conteudo">
+        <!-- ===== ADMINISTRAÇÃO ===== -->
+        <section id="aba-painel" class="conteudo-aba" data-perfis="administracao">
+          <div class="resumo">
+            <h2>📋 Painel da Administração · Visão Geral</h2>
+            <p>
+              Atendimento às famílias, secretaria e moderação. Clique em um
+              indicador para abrir a tela correspondente.
+            </p>
+            <div class="indicadores">
+              <div class="indicador-clicavel" data-acao="ir-para" data-aba="mensagens">
+                <b id="ind-nao-lidas"></b><small>mensagem não lida</small>
+              </div>
+              <div class="indicador-clicavel" data-acao="ir-para" data-aba="solicitacoes">
+                <b id="ind-em-analise"></b><small>pedidos em análise</small>
+              </div>
+              <div class="indicador-clicavel" data-acao="ir-para" data-aba="moderacao">
+                <b id="ind-moderacao"></b><small>itens na moderação</small>
+              </div>
+              <div class="indicador-clicavel" data-acao="ir-para" data-aba="ocorrencias">
+                <b id="ind-sem-ciencia"></b><small>ocorrências sem ciência</small>
+              </div>
             </div>
-            <div class="resumo">
-              <div class="indicadores" id="relatorio-indicadores"></div>
+          </div>
+          <div class="grade-2">
+            <div class="painel">
+              <h3 class="titulo-lateral">Mensagens dos Responsáveis</h3>
+              <div id="painel-mensagens"></div>
             </div>
             <div class="painel">
-              <h3 class="titulo-lateral">Disciplinas mais comentadas (classificação por IA)</h3>
-              <div id="grafico-disciplinas"></div>
+              <h3 class="titulo-lateral">Pedidos da Secretaria</h3>
+              <div id="painel-pedidos"></div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <!-- ===== RESPONSÁVEL ===== -->
-          <section
-            id="aba-inicio"
-            class="conteudo-aba"
-            data-perfis="responsavel"
-          >
-            <div class="resumo">
-              <h2 id="resumo-titulo"></h2>
-              <p id="resumo-texto"></p>
-              <div class="indicadores" id="resumo-indicadores"></div>
+        <section id="aba-solicitacoes" class="conteudo-aba" data-perfis="administracao">
+          <div class="cabecalho-pagina">
+            <h1>Pedidos da Secretaria</h1>
+            <p>Documentos pedidos pelas famílias e pelos alunos</p>
+          </div>
+          <div class="painel">
+            <h3 class="titulo-lateral">
+              Em análise (<span id="qtd-analise"></span>)
+            </h3>
+            <div id="lista-analise"></div>
+          </div>
+          <div class="painel">
+            <h3 class="titulo-lateral">
+              Prontos para retirar (<span id="qtd-prontos"></span>)
+            </h3>
+            <div id="lista-prontos"></div>
+          </div>
+        </section>
+
+        <section id="aba-aviso" class="conteudo-aba" data-perfis="administracao professor">
+          <div class="cabecalho-pagina">
+            <h1>Publicar Comunicado</h1>
+            <p>
+              O comunicado aparece no feed da turma, nos Comunicados dos
+              responsáveis e gera notificação.
+            </p>
+          </div>
+          <div class="painel">
+            <form class="formulario-perfil formulario-largo" data-envio="confirmar-formulario"
+              data-mensagem="Comunicado publicado com sucesso!" data-limpar>
+              <div class="grupo-formulario">
+                <label>Turma:</label>
+                <select>
+                  <option>Turma B</option>
+                  <option>Turma C</option>
+                  <option>Todas as turmas</option>
+                </select>
+              </div>
+              <div class="grupo-formulario">
+                <label>Comunicado:</label>
+                <textarea placeholder="Ex.: Não haverá aula na sexta, 10/10, por causa do conselho de classe."
+                  required></textarea>
+              </div>
+              <label class="linha-checkbox"><input type="checkbox" checked /> Fixar no topo do feed da
+                turma</label>
+              <label class="linha-checkbox"><input type="checkbox" checked /> Avisar também os
+                responsáveis</label>
+              <button type="submit" class="botao principal botao-alinhado-inicio">
+                Publicar Comunicado
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section id="aba-moderacao" class="conteudo-aba" data-perfis="administracao professor">
+          <div class="cabecalho-pagina">
+            <h1>Fila de Moderação</h1>
+            <p>A IA só sinaliza e oculta. Quem decide é a coordenação.</p>
+          </div>
+          <div class="painel">
+            <div class="filtros">
+              <button type="button" class="botao filtro ativo" data-acao="filtrar-moderacao" data-tipo="todos">
+                Todos (<span class="contagem"></span>)
+              </button>
+              <button type="button" class="botao filtro" data-acao="filtrar-moderacao" data-tipo="comentario">
+                Ofensivo (<span class="contagem"></span>)
+              </button>
+              <button type="button" class="botao filtro" data-acao="filtrar-moderacao" data-tipo="post">
+                Revisão pedida (<span class="contagem"></span>)
+              </button>
+              <button type="button" class="botao filtro" data-acao="filtrar-moderacao" data-tipo="denuncia">
+                Denúncias (<span class="contagem"></span>)
+              </button>
+            </div>
+            <div id="fila-moderacao"></div>
+          </div>
+          <div class="grade-2">
+            <div class="painel">
+              <h3 class="titulo-lateral">Esta Semana</h3>
+              <div class="resumo sem-margem">
+                <div class="indicadores" id="resumo-semana"></div>
+              </div>
             </div>
             <div class="painel">
-              <h3 class="titulo-lateral">Ações Necessárias</h3>
-              <div id="lista-acoes"></div>
+              <h3 class="titulo-lateral">Como a IA age aqui</h3>
+              <ul class="regras">
+                <li>
+                  A IA só sinaliza e oculta. Quem decide é a coordenação.
+                </li>
+                <li>Casos de bullying podem ir direto para a coordenação.</li>
+                <li>Toda decisão fica registrada para melhorar o filtro.</li>
+              </ul>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section
-            id="aba-comunicados"
-            class="conteudo-aba"
-            data-perfis="responsavel"
-          >
+        <!-- ===== PROFESSOR ===== -->
+        <section id="aba-feed-escola" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina">
+            <h1>Feed da Escola</h1>
+            <p>Publicações recentes das turmas e da coordenação</p>
+          </div>
+          <div class="painel">
+            <h3 class="titulo-lateral">Publicações Recentes</h3>
+            <div id="posts-escola"></div>
+          </div>
+        </section>
+
+        <section id="aba-minhas-turmas" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina">
+            <h1>Minhas Turmas</h1>
+            <p>Turmas ativas em que você leciona</p>
+          </div>
+          <div class="grade-cartoes" id="lista-minhas-turmas"></div>
+        </section>
+
+        <section id="aba-turma-detalhe" class="conteudo-aba" data-perfis="professor">
+          <button type="button" class="botao voltar" data-acao="ir-para" data-aba="minhas-turmas">
+            ← Voltar às turmas
+          </button>
+          <div class="painel cabecalho-turma">
+            <div class="icone-grande" id="turma-icone"></div>
+            <div>
+              <h2 id="turma-nome"></h2>
+              <small class="meta" id="turma-meta"></small>
+            </div>
+          </div>
+          <div class="grade-2">
             <div class="painel">
-              <h3 class="titulo-lateral">Mural de Comunicados Oficiais</h3>
-              <div id="lista-comunicados"></div>
+              <h3 class="titulo-lateral">Alunos</h3>
+              <div id="turma-alunos"></div>
             </div>
-          </section>
+            <div class="painel">
+              <h3 class="titulo-lateral">Dúvidas da turma</h3>
+              <div id="turma-duvidas"></div>
+            </div>
+          </div>
+        </section>
 
-          <!-- ===== MENSAGENS (os três perfis) ===== -->
-          <section
-            id="aba-mensagens"
-            class="conteudo-aba"
-            data-perfis="aluno responsavel administracao professor"
-          >
-            <div class="cabecalho-pagina" data-perfis="administracao">
-              <h1>Mensagens dos Pais</h1>
-              <p>Atendimento às famílias pelo chat da escola</p>
-            </div>
-            <div class="cabecalho-pagina" data-perfis="professor">
-              <h1>Mensagens</h1>
-              <p>Conversas diretas com alunos e responsáveis</p>
-            </div>
-            <div class="estrutura-conversas" id="estrutura-conversas">
-              <div
-                class="painel"
-                id="painel-conversas"
-                data-perfis="aluno administracao professor"
-              >
-                <h3 class="titulo-lateral">Conversas</h3>
-                <div class="lista-conversas" id="lista-conversas"></div>
-              </div>
-              <div class="painel">
-                <h3 class="titulo-lateral" id="conversa-titulo"></h3>
-                <div class="caixa-chat">
-                  <div class="mensagens-chat" id="mensagens-chat"></div>
-                  <form class="entrada-chat" data-envio="enviar-mensagem">
-                    <input
-                      type="text"
-                      placeholder="Digite uma mensagem..."
-                      required
-                    />
-                    <button type="submit" class="botao principal pequeno">
-                      Enviar
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </section>
+        <section id="aba-relatorios" class="conteudo-aba" data-perfis="professor">
+          <div class="cabecalho-pagina">
+            <h1>Relatório Semanal de Atividades</h1>
+            <p>Turmas B e C · Matemática</p>
+          </div>
+          <div class="resumo">
+            <div class="indicadores" id="relatorio-indicadores"></div>
+          </div>
+          <div class="painel">
+            <h3 class="titulo-lateral">Disciplinas mais comentadas (classificação por IA)</h3>
+            <div id="grafico-disciplinas"></div>
+          </div>
+        </section>
 
-          <!-- ===== OCORRÊNCIAS (aluno e administração) ===== -->
-          <section
-            id="aba-ocorrencias"
-            class="conteudo-aba"
-            data-perfis="aluno administracao"
-          >
-            <div data-perfis="administracao">
-              <div class="cabecalho-pagina">
-                <h1>Ocorrências</h1>
-                <p>
-                  Registros da Turma B. O responsável do aluno é avisado na
-                  hora.
-                </p>
-              </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Registrar Ocorrência</h3>
-                <form
-                  class="formulario-perfil formulario-largo"
-                  data-envio="confirmar-formulario"
-                  data-mensagem="Ocorrência registrada! O responsável foi avisado."
-                  data-limpar
-                >
-                  <div class="grupo-formulario">
-                    <label>Aluno:</label>
-                    <select>
-                      <option>Lucas Mendes · Turma B</option>
-                      <option>Ana Beatriz · Turma B</option>
-                      <option>Pedro Santos · Turma B</option>
-                    </select>
-                  </div>
-                  <div class="grupo-formulario">
-                    <label>Tipo:</label>
-                    <select>
-                      <option>Elogio</option>
-                      <option>Atraso</option>
-                      <option>Falta de material</option>
-                      <option>Advertência</option>
-                    </select>
-                  </div>
-                  <div class="grupo-formulario">
-                    <label>Descrição:</label>
-                    <textarea
-                      placeholder="Ex.: Participou bem da correção da lista."
-                      required
-                    ></textarea>
-                  </div>
-                  <button
-                    type="submit"
-                    class="botao principal botao-alinhado-inicio"
-                  >
-                    Registrar
+        <!-- ===== RESPONSÁVEL ===== -->
+        <section id="aba-inicio" class="conteudo-aba" data-perfis="responsavel">
+          <div class="resumo">
+            <h2 id="resumo-titulo"></h2>
+            <p id="resumo-texto"></p>
+            <div class="indicadores" id="resumo-indicadores"></div>
+          </div>
+          <div class="painel">
+            <h3 class="titulo-lateral">Ações Necessárias</h3>
+            <div id="lista-acoes"></div>
+          </div>
+        </section>
+
+        <section id="aba-comunicados" class="conteudo-aba" data-perfis="responsavel">
+          <div class="painel">
+            <h3 class="titulo-lateral">Mural de Comunicados Oficiais</h3>
+            <div id="lista-comunicados"></div>
+          </div>
+        </section>
+
+        <!-- ===== MENSAGENS (os três perfis) ===== -->
+        <section id="aba-mensagens" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
+          <div class="cabecalho-pagina" data-perfis="administracao">
+            <h1>Mensagens dos Pais</h1>
+            <p>Atendimento às famílias pelo chat da escola</p>
+          </div>
+          <div class="cabecalho-pagina" data-perfis="professor">
+            <h1>Mensagens</h1>
+            <p>Conversas diretas com alunos e responsáveis</p>
+          </div>
+          <div class="estrutura-conversas" id="estrutura-conversas">
+            <div class="painel" id="painel-conversas" data-perfis="aluno administracao professor">
+              <h3 class="titulo-lateral">Conversas</h3>
+              <div class="lista-conversas" id="lista-conversas"></div>
+            </div>
+            <div class="painel">
+              <h3 class="titulo-lateral" id="conversa-titulo"></h3>
+              <div class="caixa-chat">
+                <div class="mensagens-chat" id="mensagens-chat"></div>
+                <form class="entrada-chat" data-envio="enviar-mensagem">
+                  <input type="text" placeholder="Digite uma mensagem..." required />
+                  <button type="submit" class="botao principal pequeno">
+                    Enviar
                   </button>
                 </form>
               </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Registros Recentes</h3>
-                <div id="lista-ocorrencias-turma"></div>
-              </div>
             </div>
-            <div data-perfis="aluno">
-              <div class="cabecalho-pagina"><h1>Ocorrências</h1></div>
-              <div id="lista-ocorrencias-aluno"></div>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <!-- ===== NOTAS (aluno e responsável) ===== -->
-          <section
-            id="aba-notas"
-            class="conteudo-aba"
-            data-perfis="aluno responsavel"
-          >
-            <div data-perfis="aluno">
-              <div class="cabecalho-pagina"><h1>Notas</h1></div>
-              <div class="painel">
-                <div class="numeros">
-                  <div>
-                    <span>Média geral</span><b id="nota-media-geral"></b>
-                  </div>
-                  <div>
-                    <span>Disciplinas</span><b id="nota-disciplinas"></b>
-                  </div>
-                  <div>
-                    <span>Em recuperação</span><b id="nota-recuperacao"></b>
-                  </div>
+        <!-- ===== OCORRÊNCIAS (aluno e administração) ===== -->
+        <section id="aba-ocorrencias" class="conteudo-aba" data-perfis="aluno administracao">
+          <div data-perfis="administracao">
+            <div class="cabecalho-pagina">
+              <h1>Ocorrências</h1>
+              <p>
+                Registros da Turma B. O responsável do aluno é avisado na
+                hora.
+              </p>
+            </div>
+            <div class="painel">
+              <h3 class="titulo-lateral">Registrar Ocorrência</h3>
+              <form class="formulario-perfil formulario-largo" data-envio="confirmar-formulario"
+                data-mensagem="Ocorrência registrada! O responsável foi avisado." data-limpar>
+                <div class="grupo-formulario">
+                  <label>Aluno:</label>
+                  <select>
+                    <option>Lucas Mendes · Turma B</option>
+                    <option>Ana Beatriz · Turma B</option>
+                    <option>Pedro Santos · Turma B</option>
+                  </select>
                 </div>
-              </div>
-              <div class="painel">
-                <div class="tabela-rolavel">
-                  <table class="tabela">
-                    <thead>
-                      <tr>
-                        <th>Disciplina</th>
-                        <th>1º Bim</th>
-                        <th>2º Bim</th>
-                        <th>3º Bim</th>
-                        <th>4º Bim</th>
-                        <th>Média</th>
-                        <th>Situação</th>
-                      </tr>
-                    </thead>
-                    <tbody id="notas-aluno"></tbody>
-                  </table>
+                <div class="grupo-formulario">
+                  <label>Tipo:</label>
+                  <select>
+                    <option>Elogio</option>
+                    <option>Atraso</option>
+                    <option>Falta de material</option>
+                    <option>Advertência</option>
+                  </select>
+                </div>
+                <div class="grupo-formulario">
+                  <label>Descrição:</label>
+                  <textarea placeholder="Ex.: Participou bem da correção da lista." required></textarea>
+                </div>
+                <button type="submit" class="botao principal botao-alinhado-inicio">
+                  Registrar
+                </button>
+              </form>
+            </div>
+            <div class="painel">
+              <h3 class="titulo-lateral">Registros Recentes</h3>
+              <div id="lista-ocorrencias-turma"></div>
+            </div>
+          </div>
+          <div data-perfis="aluno">
+            <div class="cabecalho-pagina">
+              <h1>Ocorrências</h1>
+            </div>
+            <div id="lista-ocorrencias-aluno"></div>
+          </div>
+        </section>
+
+        <!-- ===== NOTAS (aluno e responsável) ===== -->
+        <section id="aba-notas" class="conteudo-aba" data-perfis="aluno responsavel">
+          <div data-perfis="aluno">
+            <div class="cabecalho-pagina">
+              <h1>Notas</h1>
+            </div>
+            <div class="painel">
+              <div class="numeros">
+                <div>
+                  <span>Média geral</span><b id="nota-media-geral"></b>
+                </div>
+                <div>
+                  <span>Disciplinas</span><b id="nota-disciplinas"></b>
+                </div>
+                <div>
+                  <span>Em recuperação</span><b id="nota-recuperacao"></b>
                 </div>
               </div>
             </div>
-            <div class="painel" data-perfis="responsavel">
-              <h3 class="titulo-lateral">Boletim do Aluno: Lucas Mendes</h3>
+            <div class="painel">
               <div class="tabela-rolavel">
                 <table class="tabela">
                   <thead>
                     <tr>
                       <th>Disciplina</th>
-                      <th>Média 1º Tri</th>
-                      <th>Média 2º Tri</th>
-                      <th>Frequência</th>
-                      <th>Status</th>
+                      <th>1º Bim</th>
+                      <th>2º Bim</th>
+                      <th>3º Bim</th>
+                      <th>4º Bim</th>
+                      <th>Média</th>
+                      <th>Situação</th>
                     </tr>
                   </thead>
-                  <tbody id="notas-responsavel"></tbody>
+                  <tbody id="notas-aluno"></tbody>
                 </table>
               </div>
             </div>
-          </section>
+          </div>
+          <div class="painel" data-perfis="responsavel">
+            <h3 class="titulo-lateral">Boletim do Aluno: Lucas Mendes</h3>
+            <div class="tabela-rolavel">
+              <table class="tabela">
+                <thead>
+                  <tr>
+                    <th>Disciplina</th>
+                    <th>Média 1º Tri</th>
+                    <th>Média 2º Tri</th>
+                    <th>Frequência</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="notas-responsavel"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-          <!-- ===== PERFIL (os três perfis) ===== -->
-          <section
-            id="aba-perfil"
-            class="conteudo-aba"
-            data-perfis="aluno responsavel administracao professor"
-          >
-            <div data-perfis="aluno">
-              <div class="painel perfil-capa">
-                <div class="capa"></div>
-                <span class="avatar-usuario grande" id="perfil-iniciais"></span>
-                <h2 id="perfil-nome"></h2>
-                <div class="subtitulo-perfil" id="perfil-subtitulo"></div>
-                <p class="bio" id="perfil-bio"></p>
-                <div class="estatisticas" id="perfil-estatisticas"></div>
+        <!-- ===== PERFIL (os três perfis) ===== -->
+        <section id="aba-perfil" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
+          <div data-perfis="aluno">
+            <div class="painel perfil-capa">
+              <div class="capa"></div>
+              <span class="avatar-usuario grande" id="perfil-iniciais"></span>
+              <h2 id="perfil-nome"></h2>
+              <div class="subtitulo-perfil" id="perfil-subtitulo"></div>
+              <p class="bio" id="perfil-bio"></p>
+              <div class="estatisticas" id="perfil-estatisticas"></div>
+            </div>
+            <h3 class="titulo-secao">Publicações</h3>
+            <div id="minhas-publicacoes"></div>
+          </div>
+
+          <div class="painel" data-perfis="responsavel">
+            <h3 class="titulo-lateral">Dados do Responsável</h3>
+            <form class="formulario-perfil" data-envio="confirmar-formulario"
+              data-mensagem="Dados do perfil atualizados com sucesso!">
+              <div class="grupo-formulario">
+                <label>Nome Completo:</label><input type="text" name="nome" />
               </div>
-              <h3 class="titulo-secao">Publicações</h3>
-              <div id="minhas-publicacoes"></div>
-            </div>
-
-            <div class="painel" data-perfis="responsavel">
-              <h3 class="titulo-lateral">Dados do Responsável</h3>
-              <form
-                class="formulario-perfil"
-                data-envio="confirmar-formulario"
-                data-mensagem="Dados do perfil atualizados com sucesso!"
-              >
-                <div class="grupo-formulario">
-                  <label>Nome Completo:</label><input type="text" name="nome" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>E-mail de Contato:</label
-                  ><input type="email" name="email" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>Telefone:</label><input type="text" name="telefone" />
-                </div>
-                <button
-                  type="submit"
-                  class="botao principal botao-alinhado-inicio"
-                >
-                  Salvar Alterações
-                </button>
-              </form>
-            </div>
-
-            <div class="painel" data-perfis="administracao">
-              <h3 class="titulo-lateral">Dados da Administração</h3>
-              <form
-                class="formulario-perfil"
-                data-envio="confirmar-formulario"
-                data-mensagem="Dados do perfil atualizados com sucesso!"
-              >
-                <div class="grupo-formulario">
-                  <label>Nome:</label><input type="text" name="nome" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>E-mail de Contato:</label
-                  ><input type="email" name="email" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>Setor:</label><input type="text" name="setor" />
-                </div>
-                <button
-                  type="submit"
-                  class="botao principal botao-alinhado-inicio"
-                >
-                  Salvar Alterações
-                </button>
-              </form>
-            </div>
-
-            <div class="painel" data-perfis="professor">
-              <h3 class="titulo-lateral">Perfil do Docente</h3>
-              <p class="meta">
-                Suas permissões de moderação estão ativas para o ano letivo
-                corrente.
-              </p>
-              <form
-                class="formulario-perfil"
-                data-envio="confirmar-formulario"
-                data-mensagem="Dados do perfil atualizados com sucesso!"
-              >
-                <div class="grupo-formulario">
-                  <label>Nome:</label><input type="text" name="nome" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>E-mail de Contato:</label
-                  ><input type="email" name="email" />
-                </div>
-                <div class="grupo-formulario">
-                  <label>Disciplina e turmas:</label
-                  ><input type="text" name="disciplina" />
-                </div>
-                <button
-                  type="submit"
-                  class="botao principal botao-alinhado-inicio"
-                >
-                  Salvar Alterações
-                </button>
-              </form>
-            </div>
-          </section>
-
-          <!-- ===== ALUNO ===== -->
-          <section id="aba-feed" class="conteudo-aba" data-perfis="aluno">
-            <div class="grade-feed">
-              <div>
-                <div class="painel">
-                  <textarea
-                    id="novo-post-texto"
-                    class="caixa-publicar"
-                    placeholder="Compartilhe algo com a comunidade CEPI..."
-                  ></textarea>
-                  <div class="acoes-publicar">
-                    <input
-                      id="novo-post-imagem"
-                      type="file"
-                      accept="image/*"
-                      class="campo-arquivo-oculto"
-                      data-mudanca="selecionarFoto"
-                    />
-                    <button type="button" class="botao pequeno" data-acao="escolherFoto">📷 Foto</button>
-                    <details class="seletor-turmas">
-                      <summary class="botao pequeno">👥 Marcar turma</summary>
-                      <div id="seletor-turmas-post" class="opcoes-turmas-post"></div>
-                    </details>
-                    <span id="nome-imagem-selecionada" class="nome-imagem-selecionada"></span>
-                    <button
-                      type="button"
-                      class="botao principal"
-                      data-acao="publicar"
-                    >
-                      Publicar
-                    </button>
-                  </div>
-                </div>
-                <div class="atalhos" id="lista-atalhos"></div>
-                <div id="posts-novos"></div>
-                <div id="posts-feed"></div>
+              <div class="grupo-formulario">
+                <label>E-mail de Contato:</label><input type="email" name="email" />
               </div>
-              <aside class="widgets">
-                <div class="painel">
-                  <h3 class="titulo-lateral">Para entregar</h3>
-                  <div id="widget-entregar"></div>
-                  <span
-                    class="link-widget"
-                    data-acao="ir-para"
-                    data-aba="agenda"
-                    >Abrir agenda →</span
-                  >
-                </div>
-                <div class="painel">
-                  <h3 class="titulo-lateral">Próximos eventos</h3>
-                  <div id="widget-eventos"></div>
-                </div>
-                <div class="painel">
-                  <h3 class="titulo-lateral">Sugerido para você</h3>
-                  <div id="widget-sugestao"></div>
-                  <button
-                    type="button"
-                    class="botao"
-                    data-acao="concluir"
-                    data-texto="Inscrito"
-                  >
-                    Participar
+              <div class="grupo-formulario">
+                <label>Telefone:</label><input type="text" name="telefone" />
+              </div>
+              <button type="submit" class="botao principal botao-alinhado-inicio">
+                Salvar Alterações
+              </button>
+            </form>
+          </div>
+
+          <div class="painel" data-perfis="administracao">
+            <h3 class="titulo-lateral">Dados da Administração</h3>
+            <form class="formulario-perfil" data-envio="confirmar-formulario"
+              data-mensagem="Dados do perfil atualizados com sucesso!">
+              <div class="grupo-formulario">
+                <label>Nome:</label><input type="text" name="nome" />
+              </div>
+              <div class="grupo-formulario">
+                <label>E-mail de Contato:</label><input type="email" name="email" />
+              </div>
+              <div class="grupo-formulario">
+                <label>Setor:</label><input type="text" name="setor" />
+              </div>
+              <button type="submit" class="botao principal botao-alinhado-inicio">
+                Salvar Alterações
+              </button>
+            </form>
+          </div>
+
+          <div class="painel" data-perfis="professor">
+            <h3 class="titulo-lateral">Perfil do Docente</h3>
+            <p class="meta">
+              Suas permissões de moderação estão ativas para o ano letivo
+              corrente.
+            </p>
+            <form class="formulario-perfil" data-envio="confirmar-formulario"
+              data-mensagem="Dados do perfil atualizados com sucesso!">
+              <div class="grupo-formulario">
+                <label>Nome:</label><input type="text" name="nome" />
+              </div>
+              <div class="grupo-formulario">
+                <label>E-mail de Contato:</label><input type="email" name="email" />
+              </div>
+              <div class="grupo-formulario">
+                <label>Disciplina e turmas:</label><input type="text" name="disciplina" />
+              </div>
+              <button type="submit" class="botao principal botao-alinhado-inicio">
+                Salvar Alterações
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===== ALUNO ===== -->
+        <section id="aba-feed" class="conteudo-aba" data-perfis="aluno">
+          <div class="grade-feed">
+            <div>
+              <div class="painel">
+                <textarea id="novo-post-texto" class="caixa-publicar"
+                  placeholder="Compartilhe algo com a comunidade CEPI..."></textarea>
+                <div class="acoes-publicar">
+                  <input id="novo-post-imagem" type="file" accept="image/*" class="campo-arquivo-oculto"
+                    data-mudanca="selecionarFoto" />
+                  <button type="button" class="botao pequeno" data-acao="escolherFoto">Foto</button>
+                  <details class="seletor-turmas">
+                    <summary class="botao pequeno">Marcar turma</summary>
+                    <div id="seletor-turmas-post" class="opcoes-turmas-post"></div>
+                  </details>
+                  <span id="nome-imagem-selecionada" class="nome-imagem-selecionada"></span>
+                  <button type="button" class="botao principal" data-acao="publicar">
+                    Publicar
                   </button>
                 </div>
-                <div class="painel">
-                  <h3 class="titulo-lateral">Aniversariantes da semana</h3>
-                  <div id="widget-aniversariantes"></div>
-                </div>
-              </aside>
-            </div>
-          </section>
-
-          <section id="aba-turmas" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Turmas</h1></div>
-            <div class="grade-cartoes" id="lista-turmas"></div>
-          </section>
-
-          <section id="aba-mural" class="conteudo-aba" data-perfis="aluno">
-            <button
-              type="button"
-              class="botao voltar"
-              data-acao="ir-para"
-              data-aba="turmas"
-            >
-              ← Voltar às turmas
-            </button>
-            <div class="painel cabecalho-turma">
-              <div class="icone-grande" id="mural-icone"></div>
-              <div>
-                <h2 id="mural-nome"></h2>
-                <small class="meta" id="mural-meta"></small>
               </div>
+              <div class="atalhos" id="lista-atalhos"></div>
+              <div id="posts-novos"></div>
+              <div id="posts-feed"></div>
             </div>
-            <div id="posts-mural"></div>
-          </section>
-
-          <section id="aba-fotos" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Fotos</h1></div>
-            <div class="grade-cartoes" id="lista-albuns"></div>
-          </section>
-
-          <section id="aba-album" class="conteudo-aba" data-perfis="aluno">
-            <button
-              type="button"
-              class="botao voltar"
-              data-acao="ir-para"
-              data-aba="fotos"
-            >
-              ← Voltar aos álbuns
-            </button>
-            <div class="painel">
-              <div class="faixa-foto grande" id="album-faixa"></div>
-              <h2 class="subtitulo" id="album-nome"></h2>
-              <p id="album-meta"></p>
-            </div>
-          </section>
-
-          <section id="aba-noticias" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Notícias da escola</h1></div>
-            <div id="lista-noticias"></div>
-          </section>
-
-          <section id="aba-agenda" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Agenda</h1></div>
-            <div class="painel" id="lista-agenda"></div>
-          </section>
-
-          <section id="aba-horarios" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina">
-              <h1>Horários — 2º ano · Turma B (manhã)</h1>
-            </div>
-            <div class="painel">
-              <div class="tabela-rolavel">
-                <table class="tabela">
-                  <thead>
-                    <tr>
-                      <th>Horário</th>
-                      <th>Segunda</th>
-                      <th>Terça</th>
-                      <th>Quarta</th>
-                      <th>Quinta</th>
-                      <th>Sexta</th>
-                    </tr>
-                  </thead>
-                  <tbody id="grade-horarios"></tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-
-          <section id="aba-calendario" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina">
-              <h1>Calendário — <span id="calendario-titulo"></span></h1>
-            </div>
-            <div class="grade-calendario">
+            <aside class="widgets">
               <div class="painel">
-                <div class="dias-semana">
-                  <span>Dom</span><span>Seg</span><span>Ter</span
-                  ><span>Qua</span><span>Qui</span><span>Sex</span
-                  ><span>Sáb</span>
-                </div>
-                <div class="calendario" id="grade-calendario"></div>
+                <h3 class="titulo-lateral">Para entregar</h3>
+                <div id="widget-entregar"></div>
+                <span class="link-widget" data-acao="ir-para" data-aba="agenda">Abrir agenda →</span>
               </div>
               <div class="painel">
-                <h3 class="titulo-lateral">Eventos do mês</h3>
-                <div id="eventos-mes"></div>
+                <h3 class="titulo-lateral">Próximos eventos</h3>
+                <div id="widget-eventos"></div>
               </div>
-            </div>
-          </section>
-
-          <section id="aba-secretaria" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Secretaria</h1></div>
-            <div class="grade-cartoes" id="lista-documentos"></div>
-          </section>
-
-          <section id="aba-config" class="conteudo-aba" data-perfis="aluno">
-            <div class="cabecalho-pagina"><h1>Configurações</h1></div>
-            <div class="painel">
-              <label class="linha-checkbox"
-                ><input type="checkbox" checked /> Notificar novas publicações
-                das turmas</label
-              >
-              <label class="linha-checkbox"
-                ><input type="checkbox" checked /> Notificar prazos de
-                entrega</label
-              >
-              <label class="linha-checkbox"
-                ><input type="checkbox" checked /> Notificar mensagens de
-                professores</label
-              >
-              <label class="linha-checkbox"
-                ><input type="checkbox" /> Receber novidades da escola</label
-              >
-            </div>
-            <div class="painel">
-              <button
-                type="button"
-                class="botao contorno-vermelho"
-                data-acao="sair"
-              >
-                Sair da conta
-              </button>
-            </div>
-          </section>
-        </main>
-
-        <!-- DIREITA: painel de apoio (responsável e administração) -->
-        <aside
-          class="pilha lateral-direita"
-          id="lateral-direita"
-          data-perfis="responsavel administracao professor"
-        >
-          <div class="painel">
-            <h3 class="titulo-lateral">Agenda Escolar</h3>
-            <div id="lista-eventos"></div>
+              <div class="painel">
+                <h3 class="titulo-lateral">Sugerido para você</h3>
+                <div id="widget-sugestao"></div>
+                <button type="button" class="botao" data-acao="concluir" data-texto="Inscrito">
+                  Participar
+                </button>
+              </div>
+              <div class="painel">
+                <h3 class="titulo-lateral">Aniversariantes da semana</h3>
+                <div id="widget-aniversariantes"></div>
+              </div>
+            </aside>
           </div>
-        </aside>
+        </section>
+
+        <section id="aba-turmas" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Turmas</h1>
+          </div>
+          <div class="grade-cartoes" id="lista-turmas"></div>
+        </section>
+
+        <section id="aba-mural" class="conteudo-aba" data-perfis="aluno">
+          <button type="button" class="botao voltar" data-acao="ir-para" data-aba="turmas">
+            ← Voltar às turmas
+          </button>
+          <div class="painel cabecalho-turma">
+            <div class="icone-grande" id="mural-icone"></div>
+            <div>
+              <h2 id="mural-nome"></h2>
+              <small class="meta" id="mural-meta"></small>
+            </div>
+          </div>
+          <div id="posts-mural"></div>
+        </section>
+
+        <section id="aba-fotos" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Fotos</h1>
+          </div>
+          <div class="grade-cartoes" id="lista-albuns"></div>
+        </section>
+
+        <section id="aba-album" class="conteudo-aba" data-perfis="aluno">
+          <button type="button" class="botao voltar" data-acao="ir-para" data-aba="fotos">
+            ← Voltar aos álbuns
+          </button>
+          <div class="painel">
+            <div class="faixa-foto grande" id="album-faixa"></div>
+            <h2 class="subtitulo" id="album-nome"></h2>
+            <p id="album-meta"></p>
+          </div>
+        </section>
+
+        <section id="aba-noticias" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Notícias da escola</h1>
+          </div>
+          <div id="lista-noticias"></div>
+        </section>
+
+        <section id="aba-agenda" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Agenda</h1>
+          </div>
+          <div class="painel" id="lista-agenda"></div>
+        </section>
+
+        <section id="aba-horarios" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Horários — 2º ano · Turma B (manhã)</h1>
+          </div>
+          <div class="painel">
+            <div class="tabela-rolavel">
+              <table class="tabela">
+                <thead>
+                  <tr>
+                    <th>Horário</th>
+                    <th>Segunda</th>
+                    <th>Terça</th>
+                    <th>Quarta</th>
+                    <th>Quinta</th>
+                    <th>Sexta</th>
+                  </tr>
+                </thead>
+                <tbody id="grade-horarios"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="aba-calendario" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Calendário — <span id="calendario-titulo"></span></h1>
+          </div>
+          <div class="grade-calendario">
+            <div class="painel">
+              <div class="dias-semana">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="calendario" id="grade-calendario"></div>
+            </div>
+            <div class="painel">
+              <h3 class="titulo-lateral">Eventos do mês</h3>
+              <div id="eventos-mes"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="aba-secretaria" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Secretaria</h1>
+          </div>
+          <div class="grade-cartoes" id="lista-documentos"></div>
+        </section>
+
+        <section id="aba-config" class="conteudo-aba" data-perfis="aluno">
+          <div class="cabecalho-pagina">
+            <h1>Configurações</h1>
+          </div>
+          <div class="painel">
+            <label class="linha-checkbox"><input type="checkbox" checked /> Notificar novas publicações
+              das turmas</label>
+            <label class="linha-checkbox"><input type="checkbox" checked /> Notificar prazos de
+              entrega</label>
+            <label class="linha-checkbox"><input type="checkbox" checked /> Notificar mensagens de
+              professores</label>
+            <label class="linha-checkbox"><input type="checkbox" /> Receber novidades da escola</label>
+          </div>
+          <div class="painel">
+            <button type="button" class="botao contorno-vermelho" data-acao="sair">
+              Sair da conta
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- DIREITA: painel de apoio (responsável e administração) -->
+      <aside class="pilha lateral-direita" id="lateral-direita" data-perfis="responsavel administracao professor">
+        <div class="painel">
+          <h3 class="titulo-lateral">Agenda Escolar</h3>
+          <div id="lista-eventos"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- (preenchidos por src/componentes/modelos.js) -->
+
+  <!-- compartilhados -->
+  <template id="tpl-indicador">
+    <div><b data-txt="valor"></b><small data-txt="rotulo"></small></div>
+  </template>
+  <template id="tpl-estatistica"><span><b data-txt="valor" data-atr="data-contador:chave"></b>
+      <span data-txt="rotulo"></span></span></template>
+  <template id="tpl-mini">
+    <div class="item-mini" data-cls="classe">
+      <span data-if="icone" data-txt="icone"></span>
+      <div>
+        <b data-txt="titulo"></b><span data-txt="detalhe"></span>
       </div>
     </div>
+  </template>
+  <template id="tpl-evento">
+    <div class="evento">
+      <span class="caixa-data"><span class="dia" data-txt="dia"></span><span class="mes" data-txt="mes"></span></span>
+      <div>
+        <h4 data-txt="titulo"></h4>
+        <p data-txt="detalhe"></p>
+      </div>
+    </div>
+  </template>
+  <template id="tpl-linha-info">
+    <div class="linha-info">
+      <b data-txt="rotulo"></b><span data-txt="valor"></span>
+    </div>
+  </template>
 
-    <!-- (preenchidos por src/componentes/modelos.js) -->
+  <!-- chat -->
+  <template id="tpl-conversa"><button type="button" class="botao-conversa" data-cls="ativo" data-acao="abrir-conversa"
+      data-atr="data-indice:indice">
+      <span class="avatar-conversa" data-txt="iniciais"></span><span class="texto"><b data-txt="nome"></b><small
+          data-if="previa" data-txt="previa"></small></span><span class="nao-lidas" data-if="naoLidas"
+        data-txt="naoLidas"></span></button></template>
+  <template id="tpl-mensagem">
+    <div class="mensagem" data-cls="tipo" data-txt="texto"></div>
+  </template>
 
-    <!-- compartilhados -->
-    <template id="tpl-indicador"
-      ><div><b data-txt="valor"></b><small data-txt="rotulo"></small></div
-    ></template>
-    <template id="tpl-estatistica"
-      ><span
-        ><b data-txt="valor" data-atr="data-contador:chave"></b>
-        <span data-txt="rotulo"></span></span
-    ></template>
-    <template id="tpl-mini"
-      ><div class="item-mini" data-cls="classe">
-        <span data-if="icone" data-txt="icone"></span>
+  <!-- administração -->
+  <template id="tpl-resumo-mensagem">
+    <div class="item-aviso">
+      <div class="icone-aviso">💬</div>
+      <div class="texto">
+        <b data-txt="nome"></b><small data-txt="previa"></small>
+      </div>
+      <button type="button" class="botao pequeno" data-cls="destaque" data-acao="ir-para" data-aba="mensagens">
+        Abrir
+      </button>
+    </div>
+  </template>
+  <template id="tpl-resumo-pedido">
+    <div class="item-aviso">
+      <div class="icone-aviso">📄</div>
+      <div class="texto">
+        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
+      </div>
+      <span class="etiqueta atencao">Em análise</span>
+    </div>
+  </template>
+  <template id="tpl-pedido-analise">
+    <div class="item-aviso">
+      <div class="icone-aviso">📄</div>
+      <div class="texto">
+        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
+      </div>
+      <span class="etiqueta atencao">Em análise</span><button type="button" class="botao principal pequeno"
+        data-acao="marcar-pronto">
+        Marcar como pronto
+      </button>
+    </div>
+  </template>
+  <template id="tpl-pedido-pronto">
+    <div class="item-aviso">
+      <div class="icone-aviso">✅</div>
+      <div class="texto">
+        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
+      </div>
+      <span class="etiqueta sucesso">Pronto para retirar</span>
+    </div>
+  </template>
+  <template id="tpl-ocorrencia-turma">
+    <div class="ocorrencia item-cartao">
+      <span class="etiqueta" data-cls="variante" data-txt="tipo"></span>
+      <div class="texto">
+        <b data-txt="aluno"></b> · <span data-txt="texto"></span><small data-txt="detalhe"></small>
+      </div>
+      <span class="etiqueta" data-cls="varianteCiencia" data-txt="ciencia"></span>
+    </div>
+  </template>
+  <template id="tpl-moderacao">
+    <div class="cartao-moderacao item-cartao" data-atr="data-tipo:tipo">
+      <div class="topo-moderacao">
+        <span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span><small data-txt="origem"></small>
+      </div>
+      <div class="citacao">
+        <span data-txt="citacao"></span><small data-txt="detalhe"></small>
+      </div>
+      <div class="certeza" data-if="certeza">
+        Certeza da IA
+        <span class="barra"><span data-sty="largura"></span></span>
+        <span data-txt="certezaTexto"></span>
+      </div>
+      <div class="acoes" data-lista="acoes" data-modelo="tpl-moderacao-botao"></div>
+    </div>
+  </template>
+  <template id="tpl-moderacao-botao"><button type="button" class="botao pequeno" data-cls="estilo"
+      data-acao="decidir-moderacao" data-atr="data-decisao:decisao" data-txt="rotulo"></button></template>
+
+  <!-- professor -->
+  <template id="tpl-publicacao">
+    <div class="publicacao item-cartao">
+      <div class="topo-moderacao">
+        <b data-txt="autor"></b><span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span>
+      </div>
+      <p class="texto-post" data-txt="texto"></p>
+      <small class="meta" data-txt="detalhe"></small>
+    </div>
+  </template>
+  <template id="tpl-turma-professor">
+    <div class="painel cartao-coluna item-cartao">
+      <div class="icone-grande" data-txt="icone"></div>
+      <b data-txt="nome"></b><small class="meta" data-txt="detalhe"></small><button type="button"
+        class="botao principal pequeno" data-acao="ver-turma-professor" data-atr="data-indice:indice">
+        Ver Alunos e Dúvidas
+      </button>
+    </div>
+  </template>
+  <template id="tpl-barra-grafico">
+    <div class="item-grafico">
+      <div class="rotulo-grafico">
+        <span data-txt="rotulo"></span><span data-txt="valorTexto"></span>
+      </div>
+      <div class="trilho-grafico">
+        <span data-cls="cor" data-sty="largura"></span>
+      </div>
+    </div>
+  </template>
+
+  <!-- responsável -->
+  <template id="tpl-acao">
+    <div class="item-aviso">
+      <div class="icone-aviso" data-txt="icone"></div>
+      <div class="texto">
+        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
+      </div>
+      <button type="button" class="botao principal pequeno" data-acao="concluir" data-atr="data-texto:sucesso"
+        data-txt="botao"></button>
+    </div>
+  </template>
+  <template id="tpl-comunicado">
+    <div class="item-cartao comunicado">
+      <b data-txt="titulo"></b>
+      <p data-txt="texto"></p>
+      <small data-txt="meta"></small>
+    </div>
+  </template>
+  <template id="tpl-linha-boletim">
+    <tr>
+      <td data-txt="disciplina"></td>
+      <td data-txt="m1"></td>
+      <td data-txt="m2"></td>
+      <td data-txt="frequencia"></td>
+      <td>
+        <span class="etiqueta" data-cls="variante" data-txt="situacao"></span>
+      </td>
+    </tr>
+  </template>
+
+  <!-- aluno -->
+  <template id="tpl-post">
+    <div class="painel post">
+      <div class="topo-post">
+        <div class="avatar-conversa" data-txt="iniciais"></div>
+        <div><b data-txt="autor"></b><small data-txt="tempo"></small></div>
+      </div>
+      <div class="tags" data-lista="tags" data-modelo="tpl-tag"></div>
+      <p class="texto-post" data-txt="texto"></p>
+      <div class="anexo" data-if="anexo" data-txt="anexo"></div>
+      <div class="acoes-post">
+        <button type="button" class="botao pequeno" data-acao="curtir">
+          ❤️ Curtir (<span data-txt="curtidas"></span>)
+        </button>
+        <button type="button" class="botao pequeno" data-acao="comentar">
+          Comentar (<span class="contador-comentarios">0</span>)
+        </button>
+        <span class="acoes-proprietario" data-if="podeEditar">
+          <button type="button" class="botao pequeno" data-acao="editar-post">✏️ Editar</button>
+          <button type="button" class="botao pequeno contorno-vermelho" data-acao="excluir-post">🗑️ Excluir</button>
+        </span>
+      </div>
+      <div class="caixa-comentarios oculto">
+        <div class="lista-comentarios"></div>
+        <div class="entrada-comentario">
+          <input type="text" placeholder="Escreva um comentário..." />
+          <button type="button" class="botao principal pequeno" data-acao="enviar-comentario">
+            Enviar
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template id="tpl-tag"><span class="tag" data-txt="texto"></span></template>
+  <template id="tpl-comentario">
+    <div class="comentario">
+      <b data-txt="autor"></b> <span data-txt="texto"></span>
+    </div>
+  </template>
+  <template id="tpl-atalho-turma">
+    <div class="atalho-item" data-acao="abrir-turma" data-atr="title:nome,data-indice:indice">
+      <div class="atalho" data-cls="azul" data-txt="sigla"></div>
+      <span class="atalho-nome" data-txt="nome"></span>
+    </div>
+  </template>
+  <template id="tpl-cartao-turma">
+    <div class="painel cartao-coluna">
+      <div class="icone-grande" data-txt="icone"></div>
+      <b data-txt="nome"></b><small class="meta" data-txt="membros"></small><button type="button" class="botao"
+        data-acao="abrir-turma" data-atr="data-indice:indice">
+        Abrir turma
+      </button>
+    </div>
+  </template>
+  <template id="tpl-cartao-album">
+    <div class="painel cartao-album" data-acao="ver-album" data-atr="data-indice:indice">
+      <div class="faixa-foto" data-sty="fundo"></div>
+      <div class="corpo-album">
+        <b data-txt="nome"></b><small class="meta" data-txt="fotos"></small>
+      </div>
+    </div>
+  </template>
+  <template id="tpl-noticia">
+    <div class="painel">
+      <div class="tags">
+        <span class="tag" data-txt="tag"></span><small class="meta" data-txt="data"></small>
+      </div>
+      <h3 class="subtitulo" data-txt="titulo"></h3>
+      <p data-txt="texto"></p>
+    </div>
+  </template>
+  <template id="tpl-tarefa">
+    <div class="tarefa">
+      <label><input type="checkbox" data-mudanca="alternar-tarefa" />
         <div>
           <b data-txt="titulo"></b><span data-txt="detalhe"></span>
-        </div></div
-    ></template>
-    <template id="tpl-evento"
-      ><div class="evento">
-        <span class="caixa-data"
-          ><span class="dia" data-txt="dia"></span
-          ><span class="mes" data-txt="mes"></span
-        ></span>
-        <div>
-          <h4 data-txt="titulo"></h4>
-          <p data-txt="detalhe"></p>
-        </div></div
-    ></template>
-    <template id="tpl-linha-info"
-      ><div class="linha-info">
-        <b data-txt="rotulo"></b><span data-txt="valor"></span></div
-    ></template>
+        </div>
+      </label><span class="pendente">Pendente</span>
+    </div>
+  </template>
+  <template id="tpl-linha-nota">
+    <tr>
+      <td><b data-txt="disciplina"></b></td>
+      <td data-txt="n0"></td>
+      <td data-txt="n1"></td>
+      <td data-txt="n2"></td>
+      <td data-txt="n3"></td>
+      <td><b data-txt="media"></b></td>
+      <td>
+        <span class="etiqueta" data-cls="variante" data-txt="situacao"></span>
+      </td>
+    </tr>
+  </template>
+  <template id="tpl-linha-horario">
+    <tr>
+      <td><b data-txt="horario"></b></td>
+      <td>
+        <div class="celula-disciplina" data-sty="e0" data-txt="d0"></div>
+      </td>
+      <td>
+        <div class="celula-disciplina" data-sty="e1" data-txt="d1"></div>
+      </td>
+      <td>
+        <div class="celula-disciplina" data-sty="e2" data-txt="d2"></div>
+      </td>
+      <td>
+        <div class="celula-disciplina" data-sty="e3" data-txt="d3"></div>
+      </td>
+      <td>
+        <div class="celula-disciplina" data-sty="e4" data-txt="d4"></div>
+      </td>
+    </tr>
+  </template>
+  <template id="tpl-dia-calendario">
+    <div class="dia-calendario" data-cls="evento">
+      <span data-txt="dia"></span><i data-if="evento">•</i>
+    </div>
+  </template>
+  <template id="tpl-ocorrencia-aluno">
+    <div class="ocorrencia-aluno" data-cls="variante">
+      <b data-txt="tipo"></b><small data-txt="data"></small>
+      <div data-txt="texto"></div>
+    </div>
+  </template>
+  <template id="tpl-documento">
+    <div class="painel cartao-coluna">
+      <div class="icone-grande">📄</div>
+      <b data-txt="nome"></b><button type="button" class="botao" data-acao="concluir"
+        data-texto="Solicitado — em análise">
+        Solicitar
+      </button>
+    </div>
+  </template>
 
-    <!-- chat -->
-    <template id="tpl-conversa"
-      ><button
-        type="button"
-        class="botao-conversa"
-        data-cls="ativo"
-        data-acao="abrir-conversa"
-        data-atr="data-indice:indice"
-      >
-        <span class="avatar-conversa" data-txt="iniciais"></span
-        ><span class="texto"
-          ><b data-txt="nome"></b
-          ><small data-if="previa" data-txt="previa"></small></span
-        ><span
-          class="nao-lidas"
-          data-if="naoLidas"
-          data-txt="naoLidas"
-        ></span></button
-    ></template>
-    <template id="tpl-mensagem"
-      ><div class="mensagem" data-cls="tipo" data-txt="texto"></div
-    ></template>
-
-    <!-- administração -->
-    <template id="tpl-resumo-mensagem"
-      ><div class="item-aviso">
-        <div class="icone-aviso">💬</div>
-        <div class="texto">
-          <b data-txt="nome"></b><small data-txt="previa"></small>
-        </div>
-        <button
-          type="button"
-          class="botao pequeno"
-          data-cls="destaque"
-          data-acao="ir-para"
-          data-aba="mensagens"
-        >
-          Abrir
-        </button>
-      </div></template
-    >
-    <template id="tpl-resumo-pedido"
-      ><div class="item-aviso">
-        <div class="icone-aviso">📄</div>
-        <div class="texto">
-          <b data-txt="titulo"></b><small data-txt="detalhe"></small>
-        </div>
-        <span class="etiqueta atencao">Em análise</span>
-      </div></template
-    >
-    <template id="tpl-pedido-analise"
-      ><div class="item-aviso">
-        <div class="icone-aviso">📄</div>
-        <div class="texto">
-          <b data-txt="titulo"></b><small data-txt="detalhe"></small>
-        </div>
-        <span class="etiqueta atencao">Em análise</span
-        ><button
-          type="button"
-          class="botao principal pequeno"
-          data-acao="marcar-pronto"
-        >
-          Marcar como pronto
-        </button>
-      </div></template
-    >
-    <template id="tpl-pedido-pronto"
-      ><div class="item-aviso">
-        <div class="icone-aviso">✅</div>
-        <div class="texto">
-          <b data-txt="titulo"></b><small data-txt="detalhe"></small>
-        </div>
-        <span class="etiqueta sucesso">Pronto para retirar</span>
-      </div></template
-    >
-    <template id="tpl-ocorrencia-turma"
-      ><div class="ocorrencia item-cartao">
-        <span class="etiqueta" data-cls="variante" data-txt="tipo"></span>
-        <div class="texto">
-          <b data-txt="aluno"></b> · <span data-txt="texto"></span
-          ><small data-txt="detalhe"></small>
-        </div>
-        <span
-          class="etiqueta"
-          data-cls="varianteCiencia"
-          data-txt="ciencia"
-        ></span></div
-    ></template>
-    <template id="tpl-moderacao"
-      ><div class="cartao-moderacao item-cartao" data-atr="data-tipo:tipo">
-        <div class="topo-moderacao">
-          <span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span
-          ><small data-txt="origem"></small>
-        </div>
-        <div class="citacao">
-          <span data-txt="citacao"></span><small data-txt="detalhe"></small>
-        </div>
-        <div class="certeza" data-if="certeza">
-          Certeza da IA
-          <span class="barra"><span data-sty="largura"></span></span>
-          <span data-txt="certezaTexto"></span>
-        </div>
-        <div
-          class="acoes"
-          data-lista="acoes"
-          data-modelo="tpl-moderacao-botao"
-        ></div></div
-    ></template>
-    <template id="tpl-moderacao-botao"
-      ><button
-        type="button"
-        class="botao pequeno"
-        data-cls="estilo"
-        data-acao="decidir-moderacao"
-        data-atr="data-decisao:decisao"
-        data-txt="rotulo"
-      ></button
-    ></template>
-
-    <!-- professor -->
-    <template id="tpl-publicacao"
-      ><div class="publicacao item-cartao">
-        <div class="topo-moderacao">
-          <b data-txt="autor"></b
-          ><span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span>
-        </div>
-        <p class="texto-post" data-txt="texto"></p>
-        <small class="meta" data-txt="detalhe"></small></div
-    ></template>
-    <template id="tpl-turma-professor"
-      ><div class="painel cartao-coluna item-cartao">
-        <div class="icone-grande" data-txt="icone"></div>
-        <b data-txt="nome"></b><small class="meta" data-txt="detalhe"></small
-        ><button
-          type="button"
-          class="botao principal pequeno"
-          data-acao="ver-turma-professor"
-          data-atr="data-indice:indice"
-        >
-          Ver Alunos e Dúvidas
-        </button>
-      </div></template
-    >
-    <template id="tpl-barra-grafico"
-      ><div class="item-grafico">
-        <div class="rotulo-grafico">
-          <span data-txt="rotulo"></span><span data-txt="valorTexto"></span>
-        </div>
-        <div class="trilho-grafico">
-          <span data-cls="cor" data-sty="largura"></span>
-        </div></div
-    ></template>
-
-    <!-- responsável -->
-    <template id="tpl-acao"
-      ><div class="item-aviso">
-        <div class="icone-aviso" data-txt="icone"></div>
-        <div class="texto">
-          <b data-txt="titulo"></b><small data-txt="detalhe"></small>
-        </div>
-        <button
-          type="button"
-          class="botao principal pequeno"
-          data-acao="concluir"
-          data-atr="data-texto:sucesso"
-          data-txt="botao"
-        ></button></div
-    ></template>
-    <template id="tpl-comunicado"
-      ><div class="item-cartao comunicado">
-        <b data-txt="titulo"></b>
-        <p data-txt="texto"></p>
-        <small data-txt="meta"></small></div
-    ></template>
-    <template id="tpl-linha-boletim"
-      ><tr>
-        <td data-txt="disciplina"></td>
-        <td data-txt="m1"></td>
-        <td data-txt="m2"></td>
-        <td data-txt="frequencia"></td>
-        <td>
-          <span class="etiqueta" data-cls="variante" data-txt="situacao"></span>
-        </td></tr
-    ></template>
-
-    <!-- aluno -->
-    <template id="tpl-post"
-      ><div class="painel post">
-        <div class="topo-post">
-          <div class="avatar-conversa" data-txt="iniciais"></div>
-          <div><b data-txt="autor"></b><small data-txt="tempo"></small></div>
-        </div>
-        <div class="tags" data-lista="tags" data-modelo="tpl-tag"></div>
-        <p class="texto-post" data-txt="texto"></p>
-        <div class="anexo" data-if="anexo" data-txt="anexo"></div>
-        <div class="acoes-post">
-          <button type="button" class="botao pequeno" data-acao="curtir">
-            ❤️ Curtir (<span data-txt="curtidas"></span>)
-          </button>
-          <button type="button" class="botao pequeno" data-acao="comentar">
-            💬 Comentar (<span class="contador-comentarios">0</span>)
-          </button>
-          <span class="acoes-proprietario" data-if="podeEditar">
-            <button type="button" class="botao pequeno" data-acao="editar-post">✏️ Editar</button>
-            <button type="button" class="botao pequeno contorno-vermelho" data-acao="excluir-post">🗑️ Excluir</button>
-          </span>
-        </div>
-        <div class="caixa-comentarios oculto">
-          <div class="lista-comentarios"></div>
-          <div class="entrada-comentario">
-            <input type="text" placeholder="Escreva um comentário..." />
-            <button
-              type="button"
-              class="botao principal pequeno"
-              data-acao="enviar-comentario"
-            >
-              Enviar
-            </button>
-          </div>
-        </div>
-      </div></template
-    >
-    <template id="tpl-tag"><span class="tag" data-txt="texto"></span></template>
-    <template id="tpl-comentario"
-      ><div class="comentario">
-        <b data-txt="autor"></b> <span data-txt="texto"></span></div
-    ></template>
-    <template id="tpl-atalho-turma"
-      ><div
-        class="atalho-item"
-        data-acao="abrir-turma"
-        data-atr="title:nome,data-indice:indice"
-      >
-        <div class="atalho" data-cls="azul" data-txt="sigla"></div>
-        <span class="atalho-nome" data-txt="nome"></span></div
-    ></template>
-    <template id="tpl-cartao-turma"
-      ><div class="painel cartao-coluna">
-        <div class="icone-grande" data-txt="icone"></div>
-        <b data-txt="nome"></b><small class="meta" data-txt="membros"></small
-        ><button
-          type="button"
-          class="botao"
-          data-acao="abrir-turma"
-          data-atr="data-indice:indice"
-        >
-          Abrir turma
-        </button>
-      </div></template
-    >
-    <template id="tpl-cartao-album"
-      ><div
-        class="painel cartao-album"
-        data-acao="ver-album"
-        data-atr="data-indice:indice"
-      >
-        <div class="faixa-foto" data-sty="fundo"></div>
-        <div class="corpo-album">
-          <b data-txt="nome"></b><small class="meta" data-txt="fotos"></small>
-        </div></div
-    ></template>
-    <template id="tpl-noticia"
-      ><div class="painel">
-        <div class="tags">
-          <span class="tag" data-txt="tag"></span
-          ><small class="meta" data-txt="data"></small>
-        </div>
-        <h3 class="subtitulo" data-txt="titulo"></h3>
-        <p data-txt="texto"></p></div
-    ></template>
-    <template id="tpl-tarefa"
-      ><div class="tarefa">
-        <label
-          ><input type="checkbox" data-mudanca="alternar-tarefa" />
-          <div>
-            <b data-txt="titulo"></b
-            ><span data-txt="detalhe"></span></div></label
-        ><span class="pendente">Pendente</span>
-      </div></template
-    >
-    <template id="tpl-linha-nota"
-      ><tr>
-        <td><b data-txt="disciplina"></b></td>
-        <td data-txt="n0"></td>
-        <td data-txt="n1"></td>
-        <td data-txt="n2"></td>
-        <td data-txt="n3"></td>
-        <td><b data-txt="media"></b></td>
-        <td>
-          <span class="etiqueta" data-cls="variante" data-txt="situacao"></span>
-        </td></tr
-    ></template>
-    <template id="tpl-linha-horario"
-      ><tr>
-        <td><b data-txt="horario"></b></td>
-        <td>
-          <div class="celula-disciplina" data-sty="e0" data-txt="d0"></div>
-        </td>
-        <td>
-          <div class="celula-disciplina" data-sty="e1" data-txt="d1"></div>
-        </td>
-        <td>
-          <div class="celula-disciplina" data-sty="e2" data-txt="d2"></div>
-        </td>
-        <td>
-          <div class="celula-disciplina" data-sty="e3" data-txt="d3"></div>
-        </td>
-        <td>
-          <div class="celula-disciplina" data-sty="e4" data-txt="d4"></div>
-        </td></tr
-    ></template>
-    <template id="tpl-dia-calendario"
-      ><div class="dia-calendario" data-cls="evento">
-        <span data-txt="dia"></span><i data-if="evento">•</i>
-      </div></template
-    >
-    <template id="tpl-ocorrencia-aluno"
-      ><div class="ocorrencia-aluno" data-cls="variante">
-        <b data-txt="tipo"></b><small data-txt="data"></small>
-        <div data-txt="texto"></div></div
-    ></template>
-    <template id="tpl-documento"
-      ><div class="painel cartao-coluna">
-        <div class="icone-grande">📄</div>
-        <b data-txt="nome"></b
-        ><button
-          type="button"
-          class="botao"
-          data-acao="concluir"
-          data-texto="Solicitado — em análise"
-        >
-          Solicitar
-        </button>
-      </div></template
-    >
-
-    <script type="module" src="../src/main.js"></script>
-  </body>
+  <script type="module" src="../src/main.js"></script>
+</body>
 </html>

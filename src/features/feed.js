@@ -109,13 +109,13 @@ export function montarFeed() {
   listar('widget-entregar', 'tpl-mini', tarefas);
 
   const eventos = lerColecao('eventos').map(evento => ({
-    icone: '📅', titulo: evento.titulo,
+    icone: '', titulo: evento.titulo,
     detalhe: `${evento.dia || ''} ${evento.mes || ''}`.trim()
   }));
   listar('widget-eventos', 'tpl-mini', eventos);
   listar('widget-sugestao', 'tpl-mini', [SUGESTAO]);
   listar('widget-aniversariantes', 'tpl-mini', ANIVERSARIANTES.map(pessoa => ({
-    icone: '🎂', titulo: pessoa.titulo, detalhe: pessoa.detalhe
+    icone: '', titulo: pessoa.titulo, detalhe: pessoa.detalhe
   })));
 }
 
