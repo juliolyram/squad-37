@@ -60,6 +60,14 @@ import {
 
 import { acoesBusca } from './features/busca.js';
 
+import {
+  montarFeedEscola,
+  montarMinhasTurmas,
+  montarRelatorios,
+  montarPerfilProfessor,
+  acoesProfessor
+} from './features/professor.js';
+
 // --------------------------------------------------
 // TELAS POR PERFIL
 // --------------------------------------------------
@@ -98,6 +106,16 @@ const montadores = {
     montarOcorrencias,
     montarPerfil,
     montarLateral
+  ],
+
+  professor: [
+    montarFeedEscola,
+    montarMinhasTurmas,
+    montarMensagens,
+    montarModeracao,
+    montarRelatorios,
+    montarPerfilProfessor,
+    montarLateral
   ]
 };
 
@@ -116,7 +134,8 @@ Object.assign(
   acoesFeed,
   acoesFotos,
   acoesAgenda,
-  acoesBusca
+  acoesBusca,
+  acoesProfessor
 );
 
 // --------------------------------------------------

@@ -7,12 +7,18 @@ import {
 } from '../data/atendimento.js';
 
 import {
+  FILA_MODERACAO_PROFESSOR,
+  RESUMO_SEMANA_MODERACAO_PROFESSOR
+} from '../data/professor.js';
+
+import {
   bancoConectado,
   lerColecao,
   substituirColecao
 } from '../services/banco.js';
 
 import {
+  pegar,
   pegarTodos,
   exibir
 } from '../utils/dom.js';
@@ -25,10 +31,43 @@ import {
   erro
 } from '../utils/feedback.js';
 
+// O professor modera a fila das turmas dele (coleção própria);
+// a administração modera a fila geral.
+let perfilAtual = 'administracao';
+
+function nomeColecao() {
+  return perfilAtual === 'professor'
+    ? 'filaModeracaoProfessor'
+    : 'filaModeracao';
+}
+
 function obterFila() {
+  if (perfilAtual === 'professor') {
+    const salva = bancoConectado()
+      ? lerColecao('filaModeracaoProfessor')
+      : [];
+
+    return Array.isArray(salva) && salva.length > 0
+      ? salva
+      : JSON.parse(JSON.stringify(FILA_MODERACAO_PROFESSOR));
+  }
+
   return bancoConectado()
     ? lerColecao('filaModeracao')
     : FILA_INICIAL;
+}
+
+// O número ao lado de "Moderação" no menu (só existe no menu do professor):
+// conta os cartões que ainda têm botões de decisão.
+function atualizarSelo() {
+  const selo = pegar('selo-moderacao');
+
+  if (!selo) return;
+
+  const pendentes = pegarTodos('#fila-moderacao .acoes').length;
+
+  selo.textContent = pendentes;
+  exibir(selo, pendentes > 0);
 }
 
 function contarItens(tipo, fila) {
@@ -37,7 +76,9 @@ function contarItens(tipo, fila) {
   return fila.filter(item => item.tipo === tipo).length;
 }
 
-export function montarModeracao() {
+export function montarModeracao(perfil) {
+  perfilAtual = perfil === 'professor' ? 'professor' : 'administracao';
+
   const fila = obterFila();
 
   for (const filtro of pegarTodos('.filtro')) {
@@ -76,7 +117,22 @@ export function montarModeracao() {
     cartoes
   );
 
-  const indicadores = RESUMO_SEMANA_MODERACAO.map(
+  // Itens já decididos aparecem como concluídos (e não com os botões de novo).
+  const cartoesNaTela = pegarTodos('#fila-moderacao .cartao-moderacao');
+
+  fila.forEach((item, indice) => {
+    const grupo = cartoesNaTela[indice]?.querySelector('.acoes');
+
+    if (item.decisao && grupo) {
+      concluirAcao(grupo, item.decisao);
+    }
+  });
+
+  const resumo = perfilAtual === 'professor'
+    ? RESUMO_SEMANA_MODERACAO_PROFESSOR
+    : RESUMO_SEMANA_MODERACAO;
+
+  const indicadores = resumo.map(
     numero => ({
       valor: numero[0],
       rotulo: numero[1]
@@ -88,6 +144,8 @@ export function montarModeracao() {
     'tpl-indicador',
     indicadores
   );
+
+  atualizarSelo();
 }
 
 export const acoesModeracao = {
@@ -125,7 +183,7 @@ export const acoesModeracao = {
 
     try {
       if (bancoConectado()) {
-        await substituirColecao('filaModeracao', fila);
+        await substituirColecao(nomeColecao(), fila);
       }
 
       const grupo = botao.closest('.acoes');
@@ -133,6 +191,8 @@ export const acoesModeracao = {
       if (grupo) {
         concluirAcao(grupo, decisao);
       }
+
+      atualizarSelo();
 
       sucesso('Decisão de moderação registrada.');
 

@@ -10,6 +10,8 @@ import {
 
 import { listar } from '../componentes/modelos.js';
 
+import { CHAT_PROFESSOR } from '../data/professor.js';
+
 import {
   sucesso,
   erro,
@@ -151,7 +153,14 @@ export function montarMensagens(perfil) {
   perfilAtual = perfil;
 
   const origem = lerColecao('mensagens');
-  const chat = origem[perfil] || {
+  // O professor ainda não tem conversas salvas no banco: usa as iniciais.
+  let chat = origem[perfil];
+
+  if (!chat && perfil === 'professor') {
+    chat = CHAT_PROFESSOR;
+  }
+
+  chat = chat || {
     conversas: [],
     resposta: ''
   };

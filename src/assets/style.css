@@ -737,3 +737,14 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
   .acoes-post { gap: 6px; }
   .acoes-post > .botao { flex: 1 1 auto; }
 }
+
+/* Professor: publicações e gráfico de barras do relatório */
+.publicacao { padding: 14px 0; border-bottom: 1px solid var(--borda); }
+.publicacao:last-child { border-bottom: none; }
+.publicacao .texto-post { margin: 6px 0; font-size: 14px; }
+.item-grafico { margin-bottom: 12px; }
+.rotulo-grafico { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 13px; font-weight: bold; }
+.trilho-grafico { height: 10px; background: #E6ECE7; border-radius: 50px; overflow: hidden; }
+.trilho-grafico span { display: block; height: 100%; background: var(--verde); border-radius: 50px; }
+.trilho-grafico span.azul { background: var(--azul); }
+.trilho-grafico span.ouro { background: #F2B33D; }
