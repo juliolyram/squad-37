@@ -49,15 +49,16 @@ export const TURMAS_PROFESSOR = [
   }
 ];
 
+// O professor conversa apenas com a coordenação e com os responsáveis (não com alunos).
 export const CHAT_PROFESSOR = {
   resposta: 'Obrigado, professora! 👍',
   conversas: [
     {
-      iniciais: 'LM', nome: 'Lucas Mendes', titulo: 'Lucas Mendes · Turma B',
-      previa: 'Você: Oi, Lucas! Pode trazer a lista...',
+      iniciais: 'CO', nome: 'Coordenação', titulo: 'Coordenação · Coordenação Pedagógica',
+      previa: 'Você: Bom dia! Tudo certo, lanço as notas...',
       mensagens: [
-        { tipo: 'recebida', texto: 'Professora, sobre a lista de exercícios de sexta, pode entregar em dupla?' },
-        { tipo: 'enviada', texto: 'Oi, Lucas! Pode trazer a lista na sexta que a gente corrige junto.' }
+        { tipo: 'recebida', texto: 'Bom dia, professora! Lembrete: o fechamento das notas do bimestre é na próxima sexta.' },
+        { tipo: 'enviada', texto: 'Bom dia! Tudo certo, lanço as notas até quinta.' }
       ]
     },
     {

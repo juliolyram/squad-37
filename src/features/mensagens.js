@@ -145,6 +145,35 @@ async function adicionarMensagem(conversa, tipo, texto) {
   return mensagem;
 }
 
+// O professor só conversa com responsáveis e com a coordenação.
+// Também limpa conversas de alunos que já estavam salvas no banco.
+function conversaPermitidaAoProfessor(conversa) {
+  const titulo = conversa.titulo || '';
+
+  return titulo.includes('Responsável') || titulo.includes('Coordenação');
+}
+
+function ajustarChatDoProfessor(chat) {
+  const conversasPermitidas = (chat.conversas || []).filter(
+    conversaPermitidaAoProfessor
+  );
+
+  for (const padrao of CHAT_PROFESSOR.conversas) {
+    const jaExiste = conversasPermitidas.some(
+      conversa => conversa.nome === padrao.nome
+    );
+
+    if (!jaExiste) {
+      conversasPermitidas.push(clonar(padrao));
+    }
+  }
+
+  return {
+    ...chat,
+    conversas: conversasPermitidas
+  };
+}
+
 // --------------------------------------------------
 // MONTAGEM DA TELA
 // --------------------------------------------------
@@ -164,6 +193,10 @@ export function montarMensagens(perfil) {
     conversas: [],
     resposta: ''
   };
+
+  if (perfil === 'professor') {
+    chat = ajustarChatDoProfessor(chat);
+  }
 
   conversas = clonar(chat.conversas || []);
   respostaAutomatica = chat.resposta || '';
