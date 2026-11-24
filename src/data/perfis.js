@@ -4,7 +4,7 @@
 export const PERFIS = {
   aluno: {
     modulo: 'Módulo Aluno', inicial: 'feed',
-    busca: 'Buscar turmas, colegas, publicações...',
+    busca: 'Buscar publicações, turmas ou notícias da escola...',
     usuario: {
       iniciais: 'LM', nome: 'Lucas Mendes', subtitulo: '2º ano do Ensino Médio · Turma B',
       estatisticas: [{ valor: '142', rotulo: 'conexões' }, { valor: '27', rotulo: 'publicações', chave: 'publicacoes' }]
