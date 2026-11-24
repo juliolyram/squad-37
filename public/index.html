@@ -969,7 +969,7 @@
 
   <!-- aluno -->
   <template id="tpl-post">
-    <div class="painel post">
+    <div class="painel post item-cartao">
       <div class="topo-post">
         <div class="avatar-conversa" data-txt="iniciais"></div>
         <div><b data-txt="autor"></b><small data-txt="tempo"></small></div>
@@ -1013,7 +1013,7 @@
     </div>
   </template>
   <template id="tpl-cartao-turma">
-    <div class="painel cartao-coluna">
+    <div class="painel cartao-coluna item-cartao">
       <div class="icone-grande" data-txt="icone"></div>
       <b data-txt="nome"></b><small class="meta" data-txt="membros"></small><button type="button" class="botao"
         data-acao="abrir-turma" data-atr="data-indice:indice">
@@ -1022,7 +1022,7 @@
     </div>
   </template>
   <template id="tpl-cartao-album">
-    <div class="painel cartao-album" data-acao="ver-album" data-atr="data-indice:indice">
+    <div class="painel cartao-album item-cartao" data-acao="ver-album" data-atr="data-indice:indice">
       <div class="faixa-foto" data-sty="fundo"></div>
       <div class="corpo-album">
         <b data-txt="nome"></b><small class="meta" data-txt="fotos"></small>
@@ -1030,7 +1030,7 @@
     </div>
   </template>
   <template id="tpl-noticia">
-    <div class="painel">
+    <div class="painel item-cartao">
       <div class="tags">
         <span class="tag" data-txt="tag"></span><small class="meta" data-txt="data"></small>
       </div>
@@ -1039,7 +1039,7 @@
     </div>
   </template>
   <template id="tpl-tarefa">
-    <div class="tarefa">
+    <div class="tarefa item-cartao">
       <label><input type="checkbox" data-mudanca="alternar-tarefa" />
         <div>
           <b data-txt="titulo"></b><span data-txt="detalhe"></span>
@@ -1086,13 +1086,13 @@
     </div>
   </template>
   <template id="tpl-ocorrencia-aluno">
-    <div class="ocorrencia-aluno" data-cls="variante">
+    <div class="ocorrencia-aluno item-cartao" data-cls="variante">
       <b data-txt="tipo"></b><small data-txt="data"></small>
       <div data-txt="texto"></div>
     </div>
   </template>
   <template id="tpl-documento">
-    <div class="painel cartao-coluna">
+    <div class="painel cartao-coluna item-cartao">
       <div class="icone-grande">📄</div>
       <b data-txt="nome"></b><button type="button" class="botao" data-acao="concluir"
         data-texto="Solicitado — em análise">
