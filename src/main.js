@@ -35,7 +35,10 @@ import {
   acoesModeracao
 } from './features/moderacao.js';
 
-import { montarPerfil } from './features/perfil.js';
+import {
+  montarPerfil,
+  acoesPerfil
+} from './features/perfil.js';
 import { montarNotas } from './features/notas.js';
 
 import {
@@ -132,6 +135,7 @@ Object.assign(
   acoesSolicitacoes,
   acoesModeracao,
   acoesFeed,
+  acoesPerfil,
   acoesFotos,
   acoesAgenda,
   acoesBusca,

@@ -108,6 +108,16 @@ export const RELATORIO_SEMANAL = {
   ]
 };
 
+// Publicações da semana em cada comunidade (exemplo). A soma é 42, o mesmo número do
+// indicador "publicações nesta semana". Os nomes são iguais aos de TURMAS (data/comunidade.js)
+export const PARTICIPACAO_COMUNIDADES = [
+  { nome: 'Turma B', publicacoes: 18, cor: '' },
+  { nome: 'Turma C', publicacoes: 11, cor: 'azul' },
+  { nome: 'Robótica', publicacoes: 6, cor: 'ouro' },
+  { nome: 'Inglês', publicacoes: 4, cor: '' },
+  { nome: 'Olimpíada de Matemática', publicacoes: 3, cor: 'azul' }
+];
+
 // Valores iniciais do formulário de perfil (campos identificados por name no HTML)
 export const FORMULARIO_PROFESSOR = {
   nome: 'Profª Marina Alves',

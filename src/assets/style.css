@@ -748,3 +748,28 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 .trilho-grafico span { display: block; height: 100%; background: var(--verde); border-radius: 50px; }
 .trilho-grafico span.azul { background: var(--azul); }
 .trilho-grafico span.ouro { background: #F2B33D; }
+
+/* Salvar publicação, abas do perfil, respostas aos comentários e histórico da moderação */
+.acoes-post > .botao.salvo { border-color: var(--verde); background: var(--verde-claro); color: var(--verde-escuro); }
+
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.aba { padding: 6px 14px; border: 1px solid var(--borda); border-radius: 50px; background: white; font-size: 13px; font-weight: bold; cursor: pointer; }
+.aba:hover { background: var(--fundo); }
+.aba.ativo { background: #17231B; color: white; }
+.painel-aba > .meta { margin-bottom: 16px; }
+.item-mini > .etiqueta { margin-left: auto; }
+.campo-privacidade { margin: 10px 0; }
+.nota-card { margin-bottom: 12px; }
+.grade-2 + .painel { margin-top: 20px; }
+
+.comentario { flex-direction: column; align-items: stretch; }
+.linha-comentario { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.linha-comentario .texto-comentario { min-width: 0; overflow-wrap: anywhere; }
+.comentario .etiqueta { margin-left: 4px; }
+.comentario small { display: block; margin-top: 2px; font-size: 12px; }
+.botao-link { padding: 2px 0; border: none; background: none; color: var(--verde); font-size: 12px; font-weight: bold; cursor: pointer; }
+.respostas { margin: 6px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--borda); }
+.respostas:empty { display: none; }
+.comentario.resposta { background: white; border: 1px solid var(--borda); }
+.entrada-resposta { display: flex; gap: 8px; margin: 6px 0; }
+.entrada-resposta input { flex: 1; min-width: 0; padding: 6px 12px; border: 1px solid var(--borda); border-radius: 20px; outline: none; }

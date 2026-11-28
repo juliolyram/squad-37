@@ -70,4 +70,32 @@ export const ANIVERSARIANTES = [
   { titulo: 'Rafael Teles', detalhe: 'sexta' }
 ];
 
-export const PERFIL_ALUNO = { bio: 'Estudante do 2º ano EM · apaixonado por robótica e matemática 🤖' };
+export const PERFIL_ALUNO = {
+  bio: 'Estudante do 2º ano EM · apaixonado por robótica e matemática 🤖',
+  // Turmas em que o aluno participa (nomes iguais aos de TURMAS)
+  turmas: ['Turma B', 'Robótica', 'Inglês', 'Olimpíada de Matemática']
+};
+
+// Valores iniciais das preferências do aluno (a tela Perfil guarda as mudanças no banco)
+export const PREFERENCIAS_ALUNO = {
+  privacidade: {
+    responsavelNotas: true, responsavelOcorrencias: true, responsavelPublicacoes: false,
+    mensagens: 'colegas',   // todos, colegas ou professores
+    sugestoesIA: true
+  },
+  notificacoes: { publicacoes: true, prazos: true, professores: true, novidades: false }
+};
+
+// Comentários que já existem nos posts. "paiId" é o id do comentário respondido (null = comentário solto).
+// "moderacaoId" liga o comentário a um item da fila de moderação: enquanto ninguém decidir,
+// ele fica "em revisão" e só o autor vê
+export const COMENTARIOS_INICIAIS = [
+  { id: 'comentario-inicial-1', postId: 'post-inicial-2', paiId: null, autorId: 'aluno-laura-mendonca', autor: 'Laura Mendonça', texto: 'Também fiquei com dúvida nessa, alguém sabe?', criadoEm: '2026-09-24T10:00:00.000Z' },
+  { id: 'comentario-inicial-2', postId: 'post-inicial-2', paiId: 'comentario-inicial-1', autorId: 'aluno-pedro-santos', autor: 'Pedro Santos', texto: 'cala a boca, ninguém perguntou tua opinião', criadoEm: '2026-09-24T10:05:00.000Z', moderacaoId: 'mod-adm-1' }
+];
+
+// Palavras que fazem a verificação de texto sinalizar um comentário como ofensivo (sem acento)
+export const PALAVRAS_OFENSIVAS = [
+  'burro', 'burra', 'idiota', 'imbecil', 'estupido', 'estupida', 'babaca', 'otario',
+  'vagabundo', 'lixo', 'cala a boca'
+];
