@@ -1,22 +1,33 @@
-// Ações usadas por vários botões e formulários
+// src/componentes/basicos.js
+// Ações compartilhadas por diferentes funcionalidades.
 
-// Troca um botão (ou um grupo de botões) por um aviso como "✓ Presença Confirmada"
-export function concluirAcao(alvo, texto) {
+import { sucesso } from '../utils/feedback.js';
+
+// Substitui um botão por uma confirmação visual.
+export function concluirAcao(alvo, texto = 'Concluído') {
+  if (!alvo || !alvo.parentNode) return;
+
   const aviso = document.createElement('span');
   aviso.className = 'concluido';
   aviso.textContent = '✓ ' + texto;
+
   alvo.parentNode.replaceChild(aviso, alvo);
 }
 
 export const acoesBasicas = {
-  // Botões de confirmação (presença, autorização, inscrição, solicitação, etc)
-  // O texto do aviso vem do atributo data-texto do botão
   concluir: function (botao) {
-    concluirAcao(botao, botao.dataset.texto);
+    concluirAcao(
+      botao,
+      botao.dataset.texto || 'Concluído'
+    );
   },
 
   'confirmar-formulario': function (formulario) {
-    alert(formulario.dataset.mensagem);
+    const mensagem =
+      formulario.dataset.mensagem || 'Solicitação registrada.';
+
+    sucesso(mensagem);
+
     if (formulario.hasAttribute('data-limpar')) {
       formulario.reset();
     }

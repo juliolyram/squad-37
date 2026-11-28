@@ -1,32 +1,55 @@
-// Ocorrências: histórico da turma (administração)
-import { OCORRENCIAS_TURMA, OCORRENCIAS_ALUNO } from '../data/atendimento.js';
+// src/features/ocorrencias.js
+// Ocorrências da turma e do aluno.
+
+import {
+  OCORRENCIAS_TURMA,
+  OCORRENCIAS_ALUNO
+} from '../data/atendimento.js';
+
+import {
+  bancoConectado,
+  lerColecao
+} from '../services/banco.js';
+
 import { listar } from '../componentes/modelos.js';
 
 export function montarOcorrencias(perfil) {
   if (perfil === 'aluno') {
-    listar('lista-ocorrencias-aluno', 'tpl-ocorrencia-aluno', OCORRENCIAS_ALUNO);
+    const ocorrencias = bancoConectado()
+      ? lerColecao('ocorrenciasAluno')
+      : OCORRENCIAS_ALUNO;
+
+    listar(
+      'lista-ocorrencias-aluno',
+      'tpl-ocorrencia-aluno',
+      ocorrencias
+    );
+
     return;
   }
 
-  // A administração vê as ocorrências da turma
-  const itens = [];
-  for (const ocorrencia of OCORRENCIAS_TURMA) {
-    let ciencia = 'Aguardando ciência';
-    let varianteCiencia = 'atencao';
-    if (ocorrencia.ciente) {
-      ciencia = 'Ciente';
-      varianteCiencia = 'sucesso';
-    }
+  const ocorrencias = bancoConectado()
+    ? lerColecao('ocorrenciasTurma')
+    : OCORRENCIAS_TURMA;
 
-    itens.push({
-      tipo: ocorrencia.tipo,
-      variante: ocorrencia.variante,
-      aluno: ocorrencia.aluno,
-      texto: ocorrencia.texto,
-      detalhe: ocorrencia.data + ' · ' + ocorrencia.autor,
-      ciencia: ciencia,
-      varianteCiencia: varianteCiencia
-    });
-  }
-  listar('lista-ocorrencias-turma', 'tpl-ocorrencia-turma', itens);
+  const itens = ocorrencias.map(ocorrencia => ({
+    tipo: ocorrencia.tipo,
+    variante: ocorrencia.variante,
+    aluno: ocorrencia.aluno,
+    texto: ocorrencia.texto,
+    detalhe:
+      `${ocorrencia.data || ''} · ${ocorrencia.autor || ''}`,
+    ciencia: ocorrencia.ciente
+      ? 'Ciente'
+      : 'Aguardando ciência',
+    varianteCiencia: ocorrencia.ciente
+      ? 'sucesso'
+      : 'atencao'
+  }));
+
+  listar(
+    'lista-ocorrencias-turma',
+    'tpl-ocorrencia-turma',
+    itens
+  );
 }

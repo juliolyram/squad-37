@@ -1,14 +1,20 @@
 // Conteúdo da comunidade (área do aluno) e comunicados da escola
 
+// tipo "turma": comunidade restrita (só entra quem é da turma).
+// tipo "aberta": clubes, esportes e olimpíadas, qualquer aluno pode entrar e sair.
 export const TURMAS = [
-  { sigla: 'TA', nome: 'Turma A', icone: '🟦', membros: 32 },
-  { sigla: 'TB', nome: 'Turma B', icone: '🟩', membros: 30 },
-  { sigla: 'TC', nome: 'Turma C', icone: '🟪', membros: 28 },
-  { sigla: 'R', nome: 'Robótica', icone: '🤖', membros: 16 },
-  { sigla: 'I', nome: 'Inglês', icone: '🇬🇧', membros: 24 },
-  { sigla: 'E', nome: 'Esportes', icone: '⚽', membros: 21 },
-  { sigla: 'OM', nome: 'Olimpíada de Matemática', icone: '🧮', membros: 18 }
+  { sigla: 'TA', nome: 'Turma A', icone: 'TA', membros: 32, tipo: 'turma' },
+  { sigla: 'TB', nome: 'Turma B', icone: 'TB', membros: 30, tipo: 'turma' },
+  { sigla: 'TC', nome: 'Turma C', icone: 'TC', membros: 28, tipo: 'turma' },
+  { sigla: 'R', nome: 'Robótica', icone: 'R', membros: 16, tipo: 'aberta' },
+  { sigla: 'I', nome: 'Inglês', icone: 'I', membros: 24, tipo: 'aberta' },
+  { sigla: 'E', nome: 'Esportes', icone: 'E', membros: 21, tipo: 'aberta' },
+  { sigla: 'OM', nome: 'Olimpíada de Matemática', icone: 'OM', membros: 18, tipo: 'aberta' }
 ];
+
+// Comunidades em que o Lucas já está no começo (a Turma B é a dele).
+export const MEMBROS_INICIAIS = ['TB', 'R'];
+export const TURMA_DO_ALUNO = 'TB';
 
 const PROFESSORA = { nome: 'Profª Marina Alves', iniciais: 'MA' };
 const LUCAS = { nome: 'Lucas Mendes', iniciais: 'LM' };
@@ -17,7 +23,7 @@ export const POSTS_FEED = [
   {
     autor: PROFESSORA, tempo: 'há 2 dias', tags: ['Aviso fixado', 'Matemática'], curtidas: 12,
     texto: 'Pessoal, a prova de funções do 2º grau ficou para sexta (26/09). Deixei a lista de revisão aqui e na comunidade da turma.',
-    anexo: '📄 lista-revisao-funcoes.pdf'
+    anexo: 'lista-revisao-funcoes.pdf'
   },
   {
     autor: LUCAS, tempo: 'há 2 dias', tags: ['Dúvida', 'Matemática', 'classificado pela IA'], curtidas: 5,
@@ -63,11 +69,37 @@ export const TAREFAS = [
   { titulo: 'Leitura: capítulo 5 de História', disciplina: 'História', entrega: '03/10' }
 ];
 
-export const SUGESTAO = { titulo: 'Olimpíada de Matemática', detalhe: 'inscrições abertas' };
+export const SUGESTAO = { sigla: 'OM', titulo: 'Olimpíada de Matemática', detalhe: 'inscrições abertas' };
 
 export const ANIVERSARIANTES = [
   { titulo: 'Laura Mendonça', detalhe: 'hoje' },
   { titulo: 'Rafael Teles', detalhe: 'sexta' }
 ];
 
-export const PERFIL_ALUNO = { bio: 'Estudante do 2º ano EM · apaixonado por robótica e matemática 🤖' };
+export const PERFIL_ALUNO = {
+  bio: 'Estudante do 2º ano EM · apaixonado por robótica e matemática'
+};
+
+// Valores iniciais das preferências do aluno (a tela Perfil guarda as mudanças no banco)
+export const PREFERENCIAS_ALUNO = {
+  privacidade: {
+    responsavelNotas: true, responsavelOcorrencias: true, responsavelPublicacoes: false,
+    mensagens: 'colegas',   // todos ou colegas
+    sugestoesIA: true
+  },
+  notificacoes: { publicacoes: true, prazos: true, novidades: false }
+};
+
+// Comentários que já existem nos posts. "paiId" é o id do comentário respondido (null = comentário solto).
+// "moderacaoId" liga o comentário a um item da fila de moderação: enquanto ninguém decidir,
+// ele fica "em revisão" e só o autor vê
+export const COMENTARIOS_INICIAIS = [
+  { id: 'comentario-inicial-1', postId: 'post-inicial-2', paiId: null, autorId: 'aluno-laura-mendonca', autor: 'Laura Mendonça', texto: 'Também fiquei com dúvida nessa, alguém sabe?', criadoEm: '2026-09-24T10:00:00.000Z' },
+  { id: 'comentario-inicial-2', postId: 'post-inicial-2', paiId: 'comentario-inicial-1', autorId: 'aluno-pedro-santos', autor: 'Pedro Santos', texto: 'cala a boca, ninguém perguntou tua opinião', criadoEm: '2026-09-24T10:05:00.000Z', moderacaoId: 'mod-adm-1' }
+];
+
+// Palavras que fazem a verificação de texto sinalizar um comentário como ofensivo (sem acento)
+export const PALAVRAS_OFENSIVAS = [
+  'burro', 'burra', 'idiota', 'imbecil', 'estupido', 'estupida', 'babaca', 'otario',
+  'vagabundo', 'lixo', 'cala a boca'
+];

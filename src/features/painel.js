@@ -1,60 +1,125 @@
-// Telas iniciais: Painel da Administração e Início do Responsável
-import { CHATS, PEDIDOS, FILA_MODERACAO, OCORRENCIAS_TURMA, RESUMO_SEMANAL, ACOES_RESPONSAVEL } from '../data/atendimento.js';
+// src/features/painel.js
+// Painel da administração e início do responsável.
+
+import {
+  CHATS,
+  PEDIDOS,
+  FILA_MODERACAO,
+  OCORRENCIAS_TURMA,
+  RESUMO_SEMANAL,
+  ACOES_RESPONSAVEL
+} from '../data/atendimento.js';
+
+import {
+  bancoConectado,
+  lerColecao
+} from '../services/banco.js';
+
 import { pegar } from '../utils/dom.js';
+
 import { listar } from '../componentes/modelos.js';
+
 import { descreverPedido } from '../utils/formatacao.js';
 
+function obterMensagens() {
+  return bancoConectado()
+    ? lerColecao('mensagens')
+    : CHATS;
+}
+
+function obterSolicitacoes() {
+  return bancoConectado()
+    ? lerColecao('solicitacoes')
+    : PEDIDOS;
+}
+
+function obterModeracao() {
+  return bancoConectado()
+    ? lerColecao('filaModeracao')
+    : FILA_MODERACAO;
+}
+
+function obterOcorrencias() {
+  return bancoConectado()
+    ? lerColecao('ocorrenciasTurma')
+    : OCORRENCIAS_TURMA;
+}
+
 export function montarPainel() {
-  const conversas = CHATS.administracao.conversas;
+  const mensagens = obterMensagens();
+  const pedidos = obterSolicitacoes();
+  const moderacao = obterModeracao();
+  const ocorrencias = obterOcorrencias();
 
-  let totalNaoLidas = 0;
-  for (const conversa of conversas) {
-    if (conversa.naoLidas) {
-      totalNaoLidas = totalNaoLidas + conversa.naoLidas;
-    }
-  }
+  const conversas =
+    mensagens.administracao?.conversas || [];
 
-  // Conta as ocorrências que ainda não tiveram "ciência" do responsável
-  let semCiencia = 0;
-  for (const ocorrencia of OCORRENCIAS_TURMA) {
-    if (!ocorrencia.ciente) {
-      semCiencia = semCiencia + 1;
-    }
-  }
+  const emAnalise = pedidos.emAnalise || [];
 
-  pegar('ind-nao-lidas').textContent = totalNaoLidas;
-  pegar('ind-em-analise').textContent = PEDIDOS.emAnalise.length;
-  pegar('ind-moderacao').textContent = FILA_MODERACAO.length;
+  const naoLidas = conversas.reduce(
+    (total, conversa) =>
+      total + Number(conversa.naoLidas || 0),
+    0
+  );
+
+  const semCiencia = ocorrencias.filter(
+    ocorrencia => !ocorrencia.ciente
+  ).length;
+
+  pegar('ind-nao-lidas').textContent = naoLidas;
+  pegar('ind-em-analise').textContent = emAnalise.length;
+  pegar('ind-moderacao').textContent = moderacao.length;
   pegar('ind-sem-ciencia').textContent = semCiencia;
 
-  // Lista com as 2 primeiras conversas (o primeiro botão "Abrir" é verde)
-  const mensagens = [];
-  for (let i = 0; i < conversas.length && i < 2; i++) {
-    let destaque = '';
-    if (i === 0) {
-      destaque = 'principal';
-    }
-    mensagens.push({ nome: conversas[i].nome, previa: conversas[i].previa, destaque: destaque });
-  }
-  listar('painel-mensagens', 'tpl-resumo-mensagem', mensagens);
+  const resumosMensagens = conversas.slice(0, 2).map(
+    (conversa, indice) => ({
+      nome: conversa.nome,
+      previa: conversa.previa || '',
+      destaque: indice === 0 ? 'principal' : ''
+    })
+  );
 
-  const pedidos = [];
-  for (const pedido of PEDIDOS.emAnalise) {
-    pedidos.push({ titulo: pedido.titulo, detalhe: descreverPedido(pedido, false) });
-  }
-  listar('painel-pedidos', 'tpl-resumo-pedido', pedidos);
+  listar(
+    'painel-mensagens',
+    'tpl-resumo-mensagem',
+    resumosMensagens
+  );
+
+  const resumosPedidos = emAnalise.map(pedido => ({
+    titulo: pedido.titulo,
+    detalhe: descreverPedido(pedido, false)
+  }));
+
+  listar(
+    'painel-pedidos',
+    'tpl-resumo-pedido',
+    resumosPedidos
+  );
 }
 
 export function montarInicio() {
-  pegar('resumo-titulo').textContent = RESUMO_SEMANAL.titulo;
-  pegar('resumo-texto').textContent = RESUMO_SEMANAL.texto;
+  pegar('resumo-titulo').textContent =
+    RESUMO_SEMANAL.titulo;
 
-  // Cada indicador é uma lista [valor, rótulo]; viramos em objeto para o modelo
-  const indicadores = [];
-  for (const indicador of RESUMO_SEMANAL.indicadores) {
-    indicadores.push({ valor: indicador[0], rotulo: indicador[1] });
-  }
-  listar('resumo-indicadores', 'tpl-indicador', indicadores);
+  pegar('resumo-texto').textContent =
+    RESUMO_SEMANAL.texto;
 
-  listar('lista-acoes', 'tpl-acao', ACOES_RESPONSAVEL);
+  const indicadores = RESUMO_SEMANAL.indicadores.map(
+    indicador => ({
+      valor: indicador[0],
+      rotulo: indicador[1]
+    })
+  );
+
+  listar(
+    'resumo-indicadores',
+    'tpl-indicador',
+    indicadores
+  );
+
+  listar(
+    'lista-acoes',
+    'tpl-acao',
+    ACOES_RESPONSAVEL
+  );
 }

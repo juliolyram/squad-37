@@ -1,5 +1,5 @@
-// Professor: feed da escola, turmas, relatório semanal e perfil
-import { POSTS_ESCOLA, TURMAS_PROFESSOR, RELATORIO_SEMANAL, FORMULARIO_PROFESSOR } from '../data/professor.js';
+// Professor: feed da escola, turmas e relatório semanal
+import { POSTS_ESCOLA, TURMAS_PROFESSOR, RELATORIO_SEMANAL, PARTICIPACAO_COMUNIDADES } from '../data/professor.js';
 import { irPara } from '../App.js';
 import { pegar } from '../utils/dom.js';
 import { listar } from '../componentes/modelos.js';
@@ -42,14 +42,58 @@ export function montarRelatorios() {
     });
   }
   listar('grafico-disciplinas', 'tpl-barra-grafico', barras);
+
+  montarParticipacaoComunidades();
+  montarDuvidas();
 }
 
-// Tela "Meu Perfil": preenche os campos do formulário
-export function montarPerfilProfessor() {
-  for (const nomeDoCampo in FORMULARIO_PROFESSOR) {
-    const campo = document.querySelector('#aba-perfil [name="' + nomeDoCampo + '"]');
-    campo.value = FORMULARIO_PROFESSOR[nomeDoCampo];
+// Gráfico "Participação nas comunidades": publicações da semana em cada comunidade
+function montarParticipacaoComunidades() {
+  let total = 0;
+  for (const comunidade of PARTICIPACAO_COMUNIDADES) {
+    total = total + comunidade.publicacoes;
   }
+
+  const barras = [];
+  for (const comunidade of PARTICIPACAO_COMUNIDADES) {
+    const percentual = Math.round(comunidade.publicacoes / total * 100);
+    barras.push({
+      rotulo: comunidade.nome,
+      valorTexto: comunidade.publicacoes + ' publicações · ' + percentual + '%',
+      largura: 'width:' + percentual + '%',
+      cor: comunidade.cor
+    });
+  }
+  listar('grafico-comunidades', 'tpl-barra-grafico', barras);
+  pegar('comunidades-total').textContent = total + ' publicações nesta semana';
+}
+
+// Card "Dúvidas nas suas turmas": as dúvidas abertas de cada turma (vêm dos dados das turmas)
+function montarDuvidas() {
+  const duvidas = [];
+  const porTurma = [];
+  for (let i = 0; i < TURMAS_PROFESSOR.length; i++) {
+    const turma = TURMAS_PROFESSOR[i];
+    porTurma.push(turma.nome + ': ' + turma.duvidas.length);
+    for (const duvida of turma.duvidas) {
+      duvidas.push({
+        indice: i,
+        titulo: turma.nome + ' · ' + duvida.autor,
+        detalhe: duvida.texto + ' (' + duvida.detalhe + ')'
+      });
+    }
+  }
+  listar('lista-duvidas', 'tpl-duvida-turma', duvidas);
+
+  let resumo = 'Nenhuma dúvida aberta nas suas turmas.';
+  if (duvidas.length > 0) {
+    let quantidade = duvidas.length + ' dúvidas abertas';
+    if (duvidas.length === 1) {
+      quantidade = '1 dúvida aberta';
+    }
+    resumo = quantidade + ' · ' + porTurma.join(' · ');
+  }
+  pegar('resumo-duvidas').textContent = resumo;
 }
 
 export const acoesProfessor = {
@@ -62,7 +106,7 @@ export const acoesProfessor = {
 
     const alunos = [];
     for (const aluno of turma.alunos) {
-      alunos.push({ icone: '👤', titulo: aluno.nome, detalhe: aluno.detalhe });
+      alunos.push({ titulo: aluno.nome, detalhe: aluno.detalhe });
     }
     listar('turma-alunos', 'tpl-mini', alunos);
     listar('turma-duvidas', 'tpl-publicacao', turma.duvidas);
