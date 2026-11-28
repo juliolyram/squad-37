@@ -15,7 +15,7 @@
       ],
       "curtidas": 12,
       "texto": "Pessoal, a prova de funções do 2º grau ficou para sexta (26/09). Deixei a lista de revisão aqui e na comunidade da turma.",
-      "anexo": "📄 lista-revisao-funcoes.pdf"
+      "anexo": "lista-revisao-funcoes.pdf"
     },
     {
       "id": "post-inicial-2",
@@ -95,7 +95,6 @@
     "notificacoes": {
       "publicacoes": true,
       "prazos": true,
-      "professores": true,
       "novidades": false
     }
   },
@@ -150,38 +149,24 @@
       "conversas": [
         {
           "iniciais": "ES",
-          "nome": "Secretaria e Professores",
-          "titulo": "Canal Direto - Secretaria e Professores",
+          "nome": "Secretaria",
+          "titulo": "Canal Direto - Secretaria",
           "mensagens": [
             {
               "tipo": "recebida",
-              "texto": "Olá, Sra. Renata! O Lucas demonstrou um ótimo desempenho no trabalho de História."
+              "texto": "Olá, Sra. Renata! A declaração de matrícula do Lucas já está disponível na secretaria."
             },
             {
               "tipo": "enviada",
-              "texto": "Que excelente notícia, Professor! Muito obrigada pelo acompanhamento."
+              "texto": "Que ótima notícia! Obrigada, passo aí amanhã."
             }
           ]
         }
       ]
     },
     "aluno": {
-      "resposta": "Recebido! 👍 Qualquer coisa, estou por aqui.",
+      "resposta": "Recebido! Qualquer coisa, estou por aqui.",
       "conversas": [
-        {
-          "iniciais": "MA",
-          "nome": "Profª Marina Alves",
-          "mensagens": [
-            {
-              "tipo": "recebida",
-              "texto": "Lucas, vi sua dúvida sobre a questão 7. O vértice é x = −b/2a. Quer que eu retome isso na aula de sexta?"
-            },
-            {
-              "tipo": "enviada",
-              "texto": "Pode ser, professora! Obrigado."
-            }
-          ]
-        },
         {
           "iniciais": "LM",
           "nome": "Laura Mendonça",

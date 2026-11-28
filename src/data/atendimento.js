@@ -1,4 +1,4 @@
-// Atendimento: conversas, pedidos da secretaria, ocorrências, moderação e formulários de perfil
+// Atendimento: conversas, pedidos da secretaria, ocorrências e moderação
 
 // parte de victor com o json
 
@@ -28,20 +28,16 @@ export const CHATS = {
   responsavel: {
     resposta: 'Mensagem recebida pela coordenação. Responderemos em breve!',
     conversas: [{
-      iniciais: 'ES', nome: 'Secretaria e Professores', titulo: 'Canal Direto - Secretaria e Professores',
+      iniciais: 'ES', nome: 'Secretaria', titulo: 'Canal Direto - Secretaria',
       mensagens: [
-        { tipo: 'recebida', texto: 'Olá, Sra. Renata! O Lucas demonstrou um ótimo desempenho no trabalho de História.' },
-        { tipo: 'enviada', texto: 'Que excelente notícia, Professor! Muito obrigada pelo acompanhamento.' }
+        { tipo: 'recebida', texto: 'Olá, Sra. Renata! A declaração de matrícula do Lucas já está disponível na secretaria.' },
+        { tipo: 'enviada', texto: 'Que ótima notícia! Obrigada, passo aí amanhã.' }
       ]
     }]
   },
   aluno: {
-    resposta: 'Recebido! 👍 Qualquer coisa, estou por aqui.',
+    resposta: 'Recebido! Qualquer coisa, estou por aqui.',
     conversas: [
-      { iniciais: 'MA', nome: 'Profª Marina Alves', mensagens: [
-        { tipo: 'recebida', texto: 'Lucas, vi sua dúvida sobre a questão 7. O vértice é x = −b/2a. Quer que eu retome isso na aula de sexta?' },
-        { tipo: 'enviada', texto: 'Pode ser, professora! Obrigado.' }
-      ] },
       { iniciais: 'LM', nome: 'Laura Mendonça', mensagens: [
         { tipo: 'recebida', texto: 'Você vai no English Day?' },
         { tipo: 'enviada', texto: 'Vou! Bora junto então.' }
@@ -121,17 +117,12 @@ export const RESUMO_SEMANA_MODERACAO = [['14', 'sinalizações'], ['9', 'mantida
 
 // Resumo e ações do responsável
 export const RESUMO_SEMANAL = {
-  titulo: '✨ Resumo Semanal da IA · 22 a 26 de Setembro',
+  titulo: 'Resumo Semanal da IA · 22 a 26 de Setembro',
   texto: 'O aluno Lucas entregou todas as tarefas da semana. Ele participou das atividades em grupo e mantém excelente presença nas aulas.',
   indicadores: [['96%', 'frequência no mês'], ['4/4', 'atividades entregues'], ['8,2', 'média parcial']]
 };
 
 export const ACOES_RESPONSAVEL = [
-  { icone: '📅', titulo: 'Reunião de Pais e Mestres', detalhe: 'Quarta-feira, 01/10 às 19:00 - Auditório', botao: 'Confirmar Presença', sucesso: 'Presença Confirmada' },
-  { icone: '🏛️', titulo: 'Visita Técnica ao Museu', detalhe: 'Autorização pendente para o evento do dia 05/10', botao: 'Assinar Autorização', sucesso: 'Autorização Assinada' }
+  { titulo: 'Reunião de Pais e Mestres', detalhe: 'Quarta-feira, 01/10 às 19:00 - Auditório', botao: 'Confirmar Presença', sucesso: 'Presença Confirmada' },
+  { titulo: 'Visita Técnica ao Museu', detalhe: 'Autorização pendente para o evento do dia 05/10', botao: 'Assinar Autorização', sucesso: 'Autorização Assinada' }
 ];
-
-// Valores iniciais dos formulários de dados pessoais (campos identificados por name no HTML)
-export const FORMULARIOS_PERFIL = {
-  responsavel: { nome: 'Renata Mendes', email: 'renata.mendes@email.com', telefone: '(79) 99999-8888' }
-};

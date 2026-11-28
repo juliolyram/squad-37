@@ -75,7 +75,6 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
   outline: none;
 }
 
-.etiqueta-modulo { color: var(--verde-escuro); font-size: 14px; font-weight: bold; }
 
 .botao-menu-mobile {
   display: none;
@@ -217,18 +216,6 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
   gap: 14px;
   padding: 14px 0;
   border-bottom: 1px solid var(--borda);
-}
-
-.icone-aviso {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--azul-claro);
-  font-size: 19px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 
 .item-aviso .texto { flex: 1; }
@@ -449,15 +436,12 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 
 .dia { font-size: 16px; font-weight: bold; }
 .mes { font-size: 10px; text-transform: uppercase; }
-.linha-info { padding: 8px 0; border-bottom: 1px solid var(--borda); font-size: 13px; }
-.linha-info b { display: block; font-size: 12px; color: var(--cinza); }
 
 /* o último item de cada lista fica sem linha embaixo */
 .item-aviso:last-child,
 .ocorrencia:last-child,
 .cartao-moderacao:last-child,
 .evento:last-child,
-.linha-info:last-child,
 .comunicado:last-child,
 .item-mini:last-child,
 .tarefa:last-child { border-bottom: none; }
@@ -467,7 +451,6 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 .meta { color: var(--cinza); font-size: 13px; }
 .subtitulo { font-size: 17px; margin-bottom: 6px; }
 .concluido { color: var(--verde); font-weight: bold; font-size: 0.8rem; }
-.botao.bloco { width: 100%; }
 .botao.voltar { border: none; background: none; color: var(--verde); padding: 0; margin-bottom: 12px; font-size: 14px; }
 
 /* colunas laterais empilhadas */
@@ -576,7 +559,6 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 .perfil-capa .estatisticas { justify-content: center; margin: 10px 0 0; }
 .subtitulo-perfil { color: var(--cinza); font-size: 13px; }
 .bio { margin: 8px 0; color: var(--cinza); font-size: 14px; }
-.titulo-secao { margin: 20px 0 12px; font-size: 16px; }
 
 /* Agenda, tarefas e calendário */
 .tarefa { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
@@ -767,17 +749,12 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 
 /* ---------- I4: rótulos diferentes para cada tipo ---------- */
 .tag { border: 1px solid transparent; }
-.tag::before { margin-right: 4px; }
 .tag-aviso { background: #FFF3D1; color: #6B4700; border-color: #E5C35F; }
-.tag-aviso::before { content: "📢"; }
-.tag-fixado::before { content: "📌"; }
 .tag-duvida { background: var(--azul-claro); color: #1F3680; border-color: #B7C3E8; }
-.tag-duvida::before { content: "❓"; }
 .tag-disciplina { background: #fff; color: #33403A; border-color: #B9C4BC; }
 .tag-comunidade { background: var(--verde-claro); color: var(--verde-escuro); }
 /* Marca da IA: contorno tracejado e cor própria, para nunca parecer rótulo humano */
 .tag-ia { background: #F2EAFB; color: #4A2A7C; border: 1px dashed #8C62C9; }
-.tag-ia::before { content: "✨"; }
 
 /* ---------- I5: feed ---------- */
 .post-fixado { border-left: 4px solid #E5C35F; background: #FFFCF2; }
@@ -989,5 +966,133 @@ button, input, select, textarea { font-family: Arial, sans-serif; }
 
 /* Contraste (Fase 5) */
 .celula-disciplina { color: #1F2A24 !important; }
-.botao.contorno-verde, .botao-voltar, .link-widget { color: var(--verde-escuro); }
+.botao.contorno-verde, .link-widget { color: var(--verde-escuro); }
 .conteudo-aba > .botao:first-child, .botao.voltar, button[data-acao="voltar"] { color: var(--verde-escuro); }
+
+/* Salvar publicação, abas do perfil, respostas aos comentários e histórico da moderação */
+.acoes-post > .botao.salvo { border-color: var(--verde); background: var(--verde-claro); color: var(--verde-escuro); }
+
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.aba { padding: 6px 14px; border: 1px solid var(--borda); border-radius: 50px; background: white; font-size: 13px; font-weight: bold; cursor: pointer; }
+.aba:hover { background: var(--fundo); }
+.aba.ativo { background: #17231B; color: white; }
+.painel-aba > .meta { margin-bottom: 16px; }
+.item-mini > .etiqueta { margin-left: auto; }
+.campo-privacidade { margin: 10px 0; }
+.nota-card { margin-bottom: 12px; }
+.grade-2 + .painel { margin-top: 20px; }
+
+.comentario { flex-direction: column; align-items: stretch; }
+.linha-comentario { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.linha-comentario .texto-comentario { min-width: 0; overflow-wrap: anywhere; }
+.comentario .etiqueta { margin-left: 4px; }
+.comentario small { display: block; margin-top: 2px; font-size: 12px; }
+.botao-link { padding: 2px 0; border: none; background: none; color: var(--verde-escuro); font-size: 12px; font-weight: bold; cursor: pointer; }
+.respostas { margin: 6px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--borda); }
+.respostas:empty { display: none; }
+.comentario.resposta { background: white; border: 1px solid var(--borda); }
+.entrada-resposta { display: flex; gap: 8px; margin: 6px 0; }
+.entrada-resposta input { flex: 1; min-width: 0; padding: 6px 12px; border: 1px solid var(--borda); border-radius: 20px; }
+.entrada-resposta input:focus-visible { outline: 2px solid var(--verde-escuro); outline-offset: 2px; }
+.aba:focus-visible, .botao-link:focus-visible { outline: 2px solid var(--verde-escuro); outline-offset: 2px; }
+
+/* =====================================================================
+   Responsividade — tablet (769 px a 1100 px), tabelas e celulares pequenos
+   ===================================================================== */
+
+/* Tabelas: rolagem lateral com indício visual de que há mais colunas (todas as larguras) */
+.tabela-rolavel {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .16), rgba(0, 0, 0, 0)) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .16), rgba(0, 0, 0, 0)) right center / 10px 100% no-repeat scroll;
+}
+.tabela-rolavel:focus-visible { outline: 2px solid var(--verde-escuro); outline-offset: 2px; }
+
+/* Tablet: duas colunas (menu + conteúdo); a coluna da direita desce e vira uma grade de cartões */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .estrutura { grid-template-columns: 210px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .estrutura.duas-colunas { grid-template-columns: 210px minmax(0, 1fr); }
+  .estrutura > .lateral-direita {
+    grid-column: 1 / -1; position: static;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start;
+  }
+  .grade-feed, .grade-calendario { grid-template-columns: minmax(0, 1fr); }
+  .grade-2 { gap: 16px; }
+  .estrutura-conversas { grid-template-columns: 200px minmax(0, 1fr); }
+  .grade-cartoes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .indicadores { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .caixa-busca { max-width: 420px; }
+  .painel-suspenso { max-width: calc(100vw - 32px); }
+}
+
+/* Caixa de publicar: os botões quebram de linha em vez de sair da tela */
+.acoes-publicar { flex-wrap: wrap; }
+.acoes-publicar .botao { white-space: nowrap; }
+.acoes-post { flex-wrap: wrap; }
+.acoes-post .acoes-proprietario { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.painel, .post, .texto-post, .tag { overflow-wrap: anywhere; }
+img, video { max-width: 100%; height: auto; }
+
+/* Celulares */
+@media (max-width: 768px) {
+  /* Tabelas mais compactas, com a primeira coluna fixa ao rolar */
+  .tabela { font-size: 13px; }
+  .tabela th, .tabela td { padding: 8px 9px; }
+  .tabela th { font-size: 11px; white-space: nowrap; }
+  .tabela td { white-space: nowrap; }
+  .tabela th:first-child, .tabela td:first-child {
+    position: sticky; left: 0; z-index: 1; background: #fff;
+    box-shadow: 1px 0 0 var(--borda);
+  }
+  .tabela th:first-child { background: var(--fundo); }
+
+  /* Abas do perfil rolam na horizontal em vez de ocupar várias linhas */
+  .abas { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; max-width: 100%; }
+  .aba { flex: 0 0 auto; white-space: nowrap; }
+
+  .entrada-resposta, .entrada-comentario { flex-wrap: wrap; }
+  .entrada-resposta input, .entrada-comentario input { flex: 1 1 100%; }
+  .respostas { margin-left: 8px; padding-left: 8px; }
+  .cabecalho-pagina p { font-size: 14px; }
+  .cartao-moderacao .acoes { flex-wrap: wrap; }
+  .cartao-moderacao .acoes .botao { flex: 1 1 auto; }
+  .filtros { flex-wrap: wrap; }
+  .linha-comentario { align-items: flex-start; }
+}
+
+/* Celulares pequenos (até 400 px) */
+@media (max-width: 400px) {
+  .estrutura, .estrutura.duas-colunas { padding: 8px; gap: 10px; }
+  .painel { padding: 12px; border-radius: 10px; }
+  .grade-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .indicadores { gap: 8px; }
+  .acoes-post .botao { flex: 1 1 auto; }
+  .calendario, .dias-semana { gap: 2px; }
+  .botao-menu-mobile { width: 40px; height: 40px; }
+  .caixa-busca input { font-size: 14px; }
+  .painel-suspenso { left: 4px; right: 4px; }
+}
+
+/* Celular deitado: barra inferior mais baixa para sobrar espaço de leitura */
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  body { padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px)); }
+  #menu-lateral .link-menu[data-mobile] { min-height: 46px; padding: 4px 2px; flex-direction: row; gap: 6px; }
+  #menu-lateral .link-menu[data-mobile] .icone-menu { font-size: 16px; }
+  .area-toasts { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Telas de toque: alvos de toque maiores */
+@media (pointer: coarse) {
+  .botao.pequeno, .acoes-comentario button, .aba { min-height: 40px; }
+  .botao-link { min-height: 36px; padding: 6px 4px; }
+}
+
+/* Ícones SVG (mensagens e notificações) */
+.icone-svg { display: block; width: 20px; height: 20px; }
+.icone-topo .icone-svg { width: 22px; height: 22px; }
+.icone-grande { font-weight: bold; color: var(--verde-escuro); }

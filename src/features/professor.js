@@ -1,5 +1,5 @@
-// Professor: feed da escola, turmas, relatório semanal e perfil
-import { POSTS_ESCOLA, TURMAS_PROFESSOR, RELATORIO_SEMANAL, FORMULARIO_PROFESSOR, PARTICIPACAO_COMUNIDADES } from '../data/professor.js';
+// Professor: feed da escola, turmas e relatório semanal
+import { POSTS_ESCOLA, TURMAS_PROFESSOR, RELATORIO_SEMANAL, PARTICIPACAO_COMUNIDADES } from '../data/professor.js';
 import { irPara } from '../App.js';
 import { pegar } from '../utils/dom.js';
 import { listar } from '../componentes/modelos.js';
@@ -96,16 +96,6 @@ function montarDuvidas() {
   pegar('resumo-duvidas').textContent = resumo;
 }
 
-// Tela "Meu Perfil": preenche os campos do formulário
-export function montarPerfilProfessor() {
-  for (const nomeDoCampo in FORMULARIO_PROFESSOR) {
-    const campo = document.querySelector('#aba-perfil [name="' + nomeDoCampo + '"]');
-    if (campo) {
-      campo.value = FORMULARIO_PROFESSOR[nomeDoCampo];
-    }
-  }
-}
-
 export const acoesProfessor = {
   // "Ver Alunos e Dúvidas": preenche a tela da turma e abre ela
   'ver-turma-professor': function (botao) {
@@ -116,7 +106,7 @@ export const acoesProfessor = {
 
     const alunos = [];
     for (const aluno of turma.alunos) {
-      alunos.push({ icone: '👤', titulo: aluno.nome, detalhe: aluno.detalhe });
+      alunos.push({ titulo: aluno.nome, detalhe: aluno.detalhe });
     }
     listar('turma-alunos', 'tpl-mini', alunos);
     listar('turma-duvidas', 'tpl-publicacao', turma.duvidas);

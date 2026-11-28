@@ -1,9 +1,10 @@
 // src/features/perfil.js
-// Dados do perfil e publicações do aluno.
+// Tela de perfil de todos os perfis: capa, privacidade e notificações.
+// Publicações, conquistas, salvos e turmas aparecem só para o aluno.
 
-import { PERFIS } from '../data/perfis.js';
+import { PERFIS, INFO_PERFIL, PREFERENCIAS_PADRAO } from '../data/perfis.js';
 
-import { FORMULARIOS_PERFIL } from '../data/atendimento.js';
+import { TURMAS_PROFESSOR } from '../data/professor.js';
 
 import { NOTAS_BIMESTRAIS } from '../data/escola.js';
 
@@ -30,8 +31,20 @@ import { erro } from '../utils/feedback.js';
 
 import { lerSalvos, postsSalvos, postsDaColecao } from './salvos.js';
 
+import { ehMembro, ehRestrita, quantidadeDeMembros } from '../services/comunidades.js';
+
+// Cada perfil guarda as próprias preferências (a do aluno mantém o nome antigo)
+const COLECAO_PREFERENCIAS = {
+  aluno: 'preferenciasAluno',
+  responsavel: 'preferenciasResponsavel',
+  administracao: 'preferenciasAdministracao',
+  professor: 'preferenciasProfessor'
+};
+
+let perfilAtual = 'aluno';
+
 // Sem banco, as preferências ficam só na memória durante a sessão
-let preferenciasEmMemoria = null;
+const preferenciasEmMemoria = {};
 
 // ---------- Números do aluno (vêm dos dados e do que ele fez) ----------
 
@@ -102,16 +115,15 @@ function montarConquistas() {
   const notaMaximaEmEdFisica = Boolean(edFisica) && edFisica.notas.every(nota => nota === 10);
 
   const conquistas = [
-    { icone: '✍️', titulo: 'Primeira publicação', detalhe: 'Publique algo na comunidade', feita: publicacoes.length >= 1 },
-    { icone: '💬', titulo: 'Boa conversa', detalhe: 'Escreva um comentário ou uma resposta', feita: contarMeusComentarios() >= 1 },
-    { icone: '🔖', titulo: 'Leitor atento', detalhe: 'Salve uma publicação', feita: lerSalvos().length >= 1 },
-    { icone: '❤️', titulo: 'Querido da turma', detalhe: 'Receba 5 curtidas em uma publicação', feita: maiorCurtida >= 5 },
-    { icone: '🏅', titulo: 'Nota máxima em Educação Física', detalhe: 'Tire 10 em todos os bimestres', feita: notaMaximaEmEdFisica },
-    { icone: '🤖', titulo: 'Membro da Robótica', detalhe: 'Participe da comunidade de Robótica', feita: PERFIL_ALUNO.turmas.includes('Robótica') }
+    { titulo: 'Primeira publicação', detalhe: 'Publique algo na comunidade', feita: publicacoes.length >= 1 },
+    { titulo: 'Boa conversa', detalhe: 'Escreva um comentário ou uma resposta', feita: contarMeusComentarios() >= 1 },
+    { titulo: 'Leitor atento', detalhe: 'Salve uma publicação', feita: lerSalvos().length >= 1 },
+    { titulo: 'Querido da turma', detalhe: 'Receba 5 curtidas em uma publicação', feita: maiorCurtida >= 5 },
+    { titulo: 'Nota máxima em Educação Física', detalhe: 'Tire 10 em todos os bimestres', feita: notaMaximaEmEdFisica },
+    { titulo: 'Membro da Robótica', detalhe: 'Participe da comunidade de Robótica', feita: ehMembro('R') }
   ];
 
   const itens = conquistas.map(conquista => ({
-    icone: conquista.icone,
     titulo: conquista.titulo,
     detalhe: conquista.detalhe,
     situacao: conquista.feita ? 'Conquistada' : 'Em andamento',
@@ -134,20 +146,28 @@ function atualizarSalvos() {
 function atualizarAtividade() {
   montarParticipacao();
   montarConquistas();
+  montarTurmasDoPerfil();
 }
 
 // ---------- Turmas ----------
 
+// Comunidades em que o aluno participa agora (muda quando ele entra ou sai de uma)
 function montarTurmasDoPerfil() {
   const cartoes = [];
 
   TURMAS.forEach((turma, indice) => {
-    if (PERFIL_ALUNO.turmas.includes(turma.nome)) {
+    if (ehMembro(turma.sigla)) {
       cartoes.push({
         indice,
         icone: turma.icone,
         nome: turma.nome,
-        membros: turma.membros + ' membros'
+        membros: quantidadeDeMembros(turma) + ' membros',
+        classeCartao: ehRestrita(turma) ? 'comunidade-restrita' : 'comunidade-participando',
+        classeTipo: ehRestrita(turma) ? 'tipo-restrita' : 'tipo-participando',
+        tipoTexto: ehRestrita(turma) ? 'Sua turma' : '✓ Você participa',
+        botoes: [
+          { rotulo: 'Abrir', acao: 'abrir-turma', indice, rotuloAcessivel: 'Abrir ' + turma.nome }
+        ]
       });
     }
   });
@@ -159,11 +179,12 @@ function montarTurmasDoPerfil() {
 
 // Preferências atuais: o que está guardado por cima dos valores iniciais
 function preferenciasAtuais() {
-  const atuais = JSON.parse(JSON.stringify(PREFERENCIAS_ALUNO));
+  const iniciais = perfilAtual === 'aluno' ? PREFERENCIAS_ALUNO : PREFERENCIAS_PADRAO;
+  const atuais = JSON.parse(JSON.stringify(iniciais));
 
   const salvas = bancoConectado()
-    ? lerColecao('preferenciasAluno')
-    : preferenciasEmMemoria;
+    ? lerColecao(COLECAO_PREFERENCIAS[perfilAtual])
+    : preferenciasEmMemoria[perfilAtual];
 
   if (salvas && typeof salvas === 'object' && !Array.isArray(salvas)) {
     Object.assign(atuais.privacidade, salvas.privacidade);
@@ -175,9 +196,9 @@ function preferenciasAtuais() {
 
 async function guardarPreferencias(preferencias) {
   if (bancoConectado()) {
-    await substituirColecao('preferenciasAluno', preferencias);
+    await substituirColecao(COLECAO_PREFERENCIAS[perfilAtual], preferencias);
   } else {
-    preferenciasEmMemoria = preferencias;
+    preferenciasEmMemoria[perfilAtual] = preferencias;
   }
 }
 
@@ -205,42 +226,45 @@ function mostrarPreferencias() {
   }
 }
 
+// Números mostrados na capa de quem não é aluno
+function estatisticasDoPerfil(perfil) {
+  if (perfil === 'professor') {
+    const alunos = TURMAS_PROFESSOR.reduce((total, turma) => total + turma.quantidade, 0);
+
+    return [
+      { valor: String(TURMAS_PROFESSOR.length), rotulo: 'turmas' },
+      { valor: String(alunos), rotulo: 'alunos' }
+    ];
+  }
+
+  return INFO_PERFIL[perfil].estatisticas;
+}
+
 export function montarPerfil(perfil) {
+  perfilAtual = perfil;
+
+  const usuario = PERFIS[perfil].usuario;
+
+  pegar('perfil-iniciais').textContent = usuario.iniciais;
+  pegar('perfil-nome').textContent = usuario.nome;
+  pegar('perfil-subtitulo').textContent = usuario.subtitulo;
+
   if (perfil !== 'aluno') {
-    const valores = FORMULARIOS_PERFIL[perfil] || {};
+    const info = INFO_PERFIL[perfil];
 
-    for (const nomeDoCampo in valores) {
-      const campo = document.querySelector(
-        '#aba-perfil [name="' + nomeDoCampo + '"]'
-      );
+    pegar('perfil-bio').textContent = info.bio;
+    pegar('perfil-contatos').textContent = info.contatos
+      .map(([rotulo, valor]) => rotulo + ': ' + valor)
+      .join(' · ');
 
-      if (campo) {
-        campo.value = valores[nomeDoCampo];
-      }
-    }
-
+    listar('perfil-estatisticas', 'tpl-estatistica', estatisticasDoPerfil(perfil));
+    mostrarPreferencias();
     return;
   }
 
-  const usuario = PERFIS.aluno.usuario;
+  pegar('perfil-bio').textContent = PERFIL_ALUNO.bio;
 
-  pegar('perfil-iniciais').textContent =
-    usuario.iniciais;
-
-  pegar('perfil-nome').textContent =
-    usuario.nome;
-
-  pegar('perfil-subtitulo').textContent =
-    usuario.subtitulo;
-
-  pegar('perfil-bio').textContent =
-    PERFIL_ALUNO.bio;
-
-  listar(
-    'perfil-estatisticas',
-    'tpl-estatistica',
-    usuario.estatisticas
-  );
+  listar('perfil-estatisticas', 'tpl-estatistica', usuario.estatisticas);
 
   const publicacoes = bancoConectado()
     ? lerColecao('publicacoes')

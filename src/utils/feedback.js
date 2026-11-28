@@ -20,7 +20,7 @@ export function mostrarToast(mensagem, tipo = 'informacao', duracao = 3500) {
 
   const icone = document.createElement('span');
   icone.className = 'toast-icone';
-  icone.textContent = ({ sucesso: '✓', erro: '!', atencao: '⚠', informacao: 'i' })[tipo] || 'i';
+  icone.textContent = ({ sucesso: '✓', erro: '!', atencao: '!', informacao: 'i' })[tipo] || 'i';
 
   const texto = document.createElement('span');
   texto.className = 'toast-mensagem';
@@ -174,15 +174,4 @@ export function editarTexto(opcoes = {}) {
     placeholder: opcoes.placeholder || 'Digite o texto...',
     multiline: true
   });
-}
-
-export async function executarComFeedback(funcao, mensagemSucesso) {
-  try {
-    const resultado = await funcao();
-    if (mensagemSucesso) sucesso(mensagemSucesso);
-    return resultado;
-  } catch (erroOriginal) {
-    erro(erroOriginal.message || 'Não foi possível concluir a operação.');
-    throw erroOriginal;
-  }
 }

@@ -1,15 +1,9 @@
-// Dados da escola compartilhados entre os perfis: agenda, contato, notas, horários e calendário
+// Dados da escola compartilhados entre os perfis: agenda, notas, horários e calendário
 
 export const EVENTOS = [
   { dia: '26', mes: 'set', titulo: 'Avaliação de Matemática', detalhe: 'Sala 12 · 07:30' },
   { dia: '30', mes: 'set', titulo: 'English Day', detalhe: 'Pátio Principal · Todo o dia' },
   { dia: '01', mes: 'out', titulo: 'Reunião de Pais', detalhe: 'Auditório · 19:00' }
-];
-
-export const CONTATO_SECRETARIA = [
-  ['Endereço', 'Rua Ministro Nelson Hungria, 323, Luzia, Aracaju - SE'],
-  ['Telefone', '(79) 3217-6617 / 99930-8564'],
-  ['E-mail', 'secretaria@cepiexpansao.com.br']
 ];
 
 // Boletim do aluno (visão do aluno)

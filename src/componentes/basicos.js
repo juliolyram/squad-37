@@ -1,10 +1,7 @@
 // src/componentes/basicos.js
 // Ações compartilhadas por diferentes funcionalidades.
 
-import {
-  sucesso,
-  atencao
-} from '../utils/feedback.js';
+import { sucesso } from '../utils/feedback.js';
 
 // Substitui um botão por uma confirmação visual.
 export function concluirAcao(alvo, texto = 'Concluído') {

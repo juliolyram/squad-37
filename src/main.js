@@ -76,7 +76,6 @@ import {
   montarFeedEscola,
   montarMinhasTurmas,
   montarRelatorios,
-  montarPerfilProfessor,
   acoesProfessor
 } from './features/professor.js';
 
@@ -127,10 +126,9 @@ const montadores = {
     montarTopo,
     montarFeedEscola,
     montarMinhasTurmas,
-    montarMensagens,
     montarModeracao,
     montarRelatorios,
-    montarPerfilProfessor,
+    montarPerfil,
     montarLateral
   ]
 };

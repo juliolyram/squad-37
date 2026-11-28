@@ -92,10 +92,14 @@ function lerImagemComoDataURL(arquivo) {
   });
 }
 
-function renderizarColecao(colecao) {
-  const posts = lerColecao(colecao);
-  listarPosts(colecao === 'mural' ? 'posts-mural' : 'posts-feed', posts);
-  avisarAtividade(true);
+// Posts que aparecem no feed: os gerais da escola e os das comunidades
+// de que o aluno participa. Entrar numa comunidade traz os posts dela na hora.
+function postsDoFeed() {
+  const minhas = minhasComunidades();
+  return lerColecao('publicacoes').filter(post =>
+    !Array.isArray(post.turmaIds) || post.turmaIds.length === 0 ||
+    post.turmaIds.some(sigla => minhas.includes(sigla))
+  );
 }
 
 function explicarFeedVazio() {
@@ -156,6 +160,7 @@ export function atualizarTelasDePosts() {
   renderizarFeed();
   if (turmaAtualId) renderizarMuralDaTurma(turmaAtualId);
   renderizarMinhasPublicacoes();
+  avisarAtividade(true);
 }
 
 export function montarFeed() {
@@ -168,12 +173,12 @@ export function montarFeed() {
   listar('widget-entregar', 'tpl-mini', tarefas);
 
   const eventos = lerColecao('eventos').map(evento => ({
-    icone: '', titulo: evento.titulo,
+    titulo: evento.titulo,
     detalhe: `${evento.dia || ''} ${evento.mes || ''}`.trim()
   }));
   listar('widget-eventos', 'tpl-mini', eventos);
   listar('widget-aniversariantes', 'tpl-mini', ANIVERSARIANTES.map(pessoa => ({
-    icone: '', titulo: pessoa.titulo, detalhe: pessoa.detalhe
+    titulo: pessoa.titulo, detalhe: pessoa.detalhe
   })));
 }
 

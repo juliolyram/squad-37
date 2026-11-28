@@ -1,9 +1,9 @@
 // Renderização das publicações e dos comentários.
 import { listar } from './modelos.js';
 import { lerColecao } from '../services/banco.js';
+import { jaDenunciou } from '../services/denuncias.js';
 import { comentariosVisiveis } from '../features/comentarios.js';
 import { estaSalvo } from '../features/salvos.js';
-import { jaDenunciou } from '../services/denuncias.js';
 
 const ID_USUARIO_ATUAL = 'aluno-lucas-mendes';
 const NOME_USUARIO_ATUAL = 'Lucas Mendes';
@@ -103,7 +103,6 @@ function iniciarAtualizadorDeTempo() {
   });
 }
 
-export function obterCurtidas(post) {
 // ---------- Rótulos (I4) ----------
 // Cada tipo de rótulo tem uma classe própria (cor e ícone no CSS):
 // aviso, dúvida, disciplina, comunidade e "classificado pela IA".
@@ -138,13 +137,7 @@ export function classificarRotulo(rotulo) {
 
 // ---------- Dados do post ----------
 
-function obterComentarios(postId) {
-  const comentarios = lerColecao('comentarios');
-  if (!Array.isArray(comentarios)) return [];
-  return comentarios.filter(item => String(item.postId) === String(postId));
-}
-
-function obterCurtidas(post) {
+export function obterCurtidas(post) {
   const curtidas = lerColecao('curtidas');
   const votos = Array.isArray(curtidas?.[post.id]) ? curtidas[post.id] : [];
   return (Number(post.curtidas) || 0) + votos.filter(voto => voto.valor === 1).length;
@@ -152,7 +145,6 @@ function obterCurtidas(post) {
 
 export function dadosPost(post) {
   const autor = post.autor || {};
-  const comentarios = obterComentarios(post.id);
   const ehMeu = post.autorId === ID_USUARIO_ATUAL || autor.nome === NOME_USUARIO_ATUAL;
   return {
     id: post.id,
@@ -163,36 +155,57 @@ export function dadosPost(post) {
     anexo: post.anexo || '',
     curtidas: obterCurtidas(post),
     quantidadeComentarios: comentariosVisiveis(post.id).total,
-    tags: (Array.isArray(post.tags) ? post.tags : []).map(tag => ({ texto: tag })),
-    podeEditar: post.autorId === ID_USUARIO_ATUAL || autor.nome === NOME_USUARIO_ATUAL
+    tags: (Array.isArray(post.tags) ? post.tags : []).map(classificarRotulo),
+    classePost: postFixado(post) ? 'post-fixado' : '',
+    podeEditar: ehMeu,
+    podeDenunciar: !ehMeu
   };
 }
 
+// ---------- Salvar ----------
+
 // Botão Salvar com a cara de salvo (salvo = true) ou de não salvo
 export function mostrarBotaoSalvar(botao, salvo) {
-  botao.textContent = salvo ? '🔖 Salvo' : '🔖 Salvar';
+  botao.textContent = salvo ? 'Salvo' : 'Salvar';
   botao.classList.toggle('salvo', salvo);
   botao.setAttribute('aria-pressed', String(salvo));
 }
 
-// Botões Editar e Excluir dos comentários do próprio usuário
-function criarAcoesComentario() {
+// ---------- Comentários ----------
+
+export function marcarComoDenunciado(botao) {
+  botao.disabled = true;
+  botao.textContent = 'Denunciado';
+  botao.setAttribute('aria-disabled', 'true');
+}
+
+function criarBotaoDeComentario(rotulo, acao, classes) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = classes;
+  botao.dataset.acao = acao;
+  botao.textContent = rotulo;
+  return botao;
+}
+
+// Editar e Excluir nos comentários do próprio usuário; Denunciar nos dos outros
+function criarAcoesComentario(comentario) {
   const acoes = document.createElement('span');
   acoes.className = 'acoes-comentario';
 
-  const editar = document.createElement('button');
-  editar.type = 'button';
-  editar.className = 'botao pequeno';
-  editar.dataset.acao = 'editar-comentario';
-  editar.textContent = 'Editar';
+  if (comentario.autorId === ID_USUARIO_ATUAL || comentario.autor === NOME_USUARIO_ATUAL) {
+    acoes.append(
+      criarBotaoDeComentario('Editar', 'editar-comentario', 'botao pequeno'),
+      criarBotaoDeComentario('Excluir', 'excluir-comentario', 'botao pequeno contorno-vermelho')
+    );
+  } else {
+    const denunciar = criarBotaoDeComentario('Denunciar', 'denunciar', 'botao pequeno');
+    denunciar.dataset.tipo = 'comentario';
+    denunciar.setAttribute('aria-label', 'Denunciar comentário de ' + (comentario.autor || 'usuário'));
+    if (jaDenunciou(ID_USUARIO_ATUAL, 'comentario', comentario.id)) marcarComoDenunciado(denunciar);
+    acoes.appendChild(denunciar);
+  }
 
-  const excluir = document.createElement('button');
-  excluir.type = 'button';
-  excluir.className = 'botao pequeno contorno-vermelho';
-  excluir.dataset.acao = 'excluir-comentario';
-  excluir.textContent = 'Excluir';
-
-  acoes.append(editar, excluir);
   return acoes;
 }
 
@@ -220,17 +233,10 @@ function criarComentario(comentario, podeResponder) {
     linha.appendChild(selo);
   }
 
-  if (comentario.autorId === ID_USUARIO_ATUAL || comentario.autor === NOME_USUARIO_ATUAL) {
-    linha.appendChild(criarAcoesComentario());
-  }
+  linha.appendChild(criarAcoesComentario(comentario));
 
   if (podeResponder) {
-    const responder = document.createElement('button');
-    responder.type = 'button';
-    responder.className = 'botao-link';
-    responder.dataset.acao = 'responder';
-    responder.textContent = 'Responder';
-    linha.appendChild(responder);
+    linha.appendChild(criarBotaoDeComentario('Responder', 'responder', 'botao-link'));
   }
 
   item.appendChild(linha);
@@ -257,12 +263,9 @@ function criarCampoResposta() {
   const entrada = document.createElement('input');
   entrada.type = 'text';
   entrada.placeholder = 'Escreva uma resposta...';
+  entrada.setAttribute('aria-label', 'Escreva uma resposta');
 
-  const enviar = document.createElement('button');
-  enviar.type = 'button';
-  enviar.className = 'botao principal pequeno';
-  enviar.dataset.acao = 'enviar-resposta';
-  enviar.textContent = 'Enviar';
+  const enviar = criarBotaoDeComentario('Enviar', 'enviar-resposta', 'botao principal pequeno');
 
   campo.append(entrada, enviar);
   return campo;
@@ -277,23 +280,6 @@ function criarListaRespostas(respostas) {
   }
 
   return lista;
-    quantidadeComentarios: comentarios.length,
-    tags: (Array.isArray(post.tags) ? post.tags : []).map(classificarRotulo),
-    classePost: postFixado(post) ? 'post-fixado' : '',
-    podeEditar: ehMeu,
-    podeDenunciar: !ehMeu
-  };
-}
-
-// ---------- Comentários ----------
-
-function criarBotaoDeComentario(rotulo, acao, classes) {
-  const botao = document.createElement('button');
-  botao.type = 'button';
-  botao.className = classes;
-  botao.dataset.acao = acao;
-  botao.textContent = rotulo;
-  return botao;
 }
 
 function renderizarComentarios(elementoPost, postId) {
@@ -307,12 +293,6 @@ function renderizarComentarios(elementoPost, postId) {
     lista.appendChild(criarComentario(comentario, true));
   }
   if (contador) contador.textContent = String(total);
-}
-
-export function marcarComoDenunciado(botao) {
-  botao.disabled = true;
-  botao.textContent = 'Denunciado';
-  botao.setAttribute('aria-disabled', 'true');
 }
 
 // ---------- Lista de posts ----------
@@ -365,6 +345,13 @@ export function listarPosts(destino, posts, opcoes = {}) {
     const botaoSalvar = elemento.querySelector('[data-acao="salvar-post"]');
     if (botaoSalvar) mostrarBotaoSalvar(botaoSalvar, estaSalvo(post.id));
 
+    // Só o botão do próprio post (os dos comentários já vêm prontos de renderizarComentarios)
+    const denunciar = elemento.querySelector('.acoes-post > [data-acao="denunciar"]');
+    if (denunciar) {
+      denunciar.dataset.tipo = 'post';
+      if (jaDenunciou(ID_USUARIO_ATUAL, 'post', post.id)) marcarComoDenunciado(denunciar);
+    }
+
     const tempo = elemento.querySelector('.topo-post small');
     if (tempo && post.criadoEm) {
       tempo.dataset.tempoCriacao = post.criadoEm;
@@ -388,12 +375,11 @@ export function listarPosts(destino, posts, opcoes = {}) {
   iniciarAtualizadorDeTempo();
 }
 
-// Atualiza os comentários do post em todas as cópias dele que estão na página
-// (por exemplo no feed e na aba Salvos do perfil)
 export function atualizarComentariosPost(elementoPost) {
   const postId = elementoPost?.dataset.postId;
   if (!postId) return;
 
+  // Atualiza todas as cópias do post na página (por exemplo no feed e na aba Salvos do perfil)
   document.querySelectorAll('.post').forEach(copia => {
     if (copia.dataset.postId === postId) renderizarComentarios(copia, postId);
   });

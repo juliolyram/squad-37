@@ -72,11 +72,11 @@ function dadosIniciais() {
     })),
 
     comentarios: clonar(COMENTARIOS_INICIAIS),
-    curtidas: {},
 
     // Publicações salvas e preferências do aluno (perfil)
     salvos: [],
     preferenciasAluno: clonar(PREFERENCIAS_ALUNO),
+    curtidas: {},
 
     mensagens: clonar(CHATS),
     comunicados: clonar(COMUNICADOS),
@@ -100,7 +100,7 @@ function dadosIniciais() {
   };
 }
 
-const VERSAO_ATUAL = 2;
+const VERSAO_ATUAL = 3;
 
 function notificacoesIniciais() {
   const agora = Date.now();
@@ -145,6 +145,15 @@ function migrar(dados) {
       ...(dados.publicacoes || []),
       ...postsDeComunidades().filter(item => !existentes.has(item.id))
     ];
+  }
+  if ((dados.versao || 1) < 3 && dados.mensagens) {
+    // Conversas com professores deixaram de existir.
+    delete dados.mensagens.professor;
+    if (dados.mensagens.aluno?.conversas) {
+      dados.mensagens.aluno.conversas = dados.mensagens.aluno.conversas.filter(
+        conversa => conversa.nome !== 'Profª Marina Alves'
+      );
+    }
   }
   dados.versao = VERSAO_ATUAL;
   return dados;
@@ -510,18 +519,6 @@ export function bancoConectado() {
   return banco !== null;
 }
 
-export function arquivoConectado() {
-  return arquivoHandle !== null;
-}
-
-export function lerBanco() {
-  if (!banco) {
-    throw new Error('Inicialize o banco antes de consultar os dados.');
-  }
-
-  return clonar(banco);
-}
-
 export function lerColecao(nome) {
   if (!banco) {
     throw new Error('Inicialize o banco antes de consultar os dados.');
@@ -532,18 +529,6 @@ export function lerColecao(nome) {
   }
 
   return clonar(banco[nome]);
-}
-
-export function buscarPorId(nome, id) {
-  const registros = lerColecao(nome);
-
-  if (!Array.isArray(registros)) {
-    return null;
-  }
-
-  return registros.find(
-    registro => String(registro.id) === String(id)
-  ) ?? null;
 }
 
 export function filtrar(nome, criterio) {
@@ -655,57 +640,4 @@ export async function excluir(nome, id) {
   await substituirColecao(nome, restantes);
 
   return true;
-}
-
-// --------------------------------------------------
-// EXPORTAÇÃO E IMPORTAÇÃO
-// --------------------------------------------------
-
-export function exportarJSON() {
-  if (!banco) {
-    throw new Error('Inicialize o banco antes de exportar.');
-  }
-
-  const conteudo = JSON.stringify(banco, null, 2);
-  const arquivo = new Blob(
-    [conteudo],
-    { type: 'application/json' }
-  );
-
-  const url = URL.createObjectURL(arquivo);
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = NOME_ARQUIVO;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export async function importarJSON(arquivo) {
-  if (!arquivo) {
-    throw new Error('Nenhum arquivo foi informado.');
-  }
-
-  const texto = await arquivo.text();
-
-  let dados;
-
-  try {
-    dados = JSON.parse(texto);
-  } catch {
-    throw new Error('O arquivo selecionado não contém um JSON válido.');
-  }
-
-  if (!validarBanco(dados)) {
-    throw new Error('A estrutura do arquivo JSON é inválida.');
-  }
-
-  banco = completarEstrutura(dados);
-
-  await salvarBanco();
-
-  return clonar(banco);
 }

@@ -1,8 +1,8 @@
-// Professor: turmas, publicações, conversas, fila de moderação e relatório da Profª Marina Alves
+// Professor: turmas, publicações, fila de moderação e relatório da Profª Marina Alves
 
 export const POSTS_ESCOLA = [
   {
-    autor: 'Lucas Mendes · Turma B', etiqueta: '✨ IA: Matemática', variante: 'atencao',
+    autor: 'Lucas Mendes · Turma B', etiqueta: 'IA: Matemática', variante: 'atencao',
     texto: 'Alguém consegue explicar a questão 7 da lista? Não entendi como achar o vértice da parábola.',
     detalhe: 'Enviado há 2 horas · 3 comentários'
   },
@@ -15,7 +15,7 @@ export const POSTS_ESCOLA = [
 
 export const TURMAS_PROFESSOR = [
   {
-    icone: '🟩', nome: 'Turma B', serie: '2º ano · Ensino Médio', quantidade: 38, disciplina: 'Matemática',
+    icone: 'TB', nome: 'Turma B', serie: '2º ano · Ensino Médio', quantidade: 38, disciplina: 'Matemática',
     alunos: [
       { nome: 'Lucas Mendes', detalhe: '1 dúvida aberta' },
       { nome: 'Ana Beatriz', detalhe: 'sem pendências' },
@@ -32,7 +32,7 @@ export const TURMAS_PROFESSOR = [
     ]
   },
   {
-    icone: '🟪', nome: 'Turma C', serie: '2º ano · Ensino Médio', quantidade: 35, disciplina: 'Matemática',
+    icone: 'TC', nome: 'Turma C', serie: '2º ano · Ensino Médio', quantidade: 35, disciplina: 'Matemática',
     alunos: [
       { nome: 'Beatriz Lima', detalhe: 'sem pendências' },
       { nome: 'Caio Ferreira', detalhe: '1 dúvida aberta' },
@@ -48,28 +48,6 @@ export const TURMAS_PROFESSOR = [
     ]
   }
 ];
-
-// O professor conversa apenas com a coordenação e com os responsáveis (não com alunos).
-export const CHAT_PROFESSOR = {
-  resposta: 'Obrigado, professora! 👍',
-  conversas: [
-    {
-      iniciais: 'CO', nome: 'Coordenação', titulo: 'Coordenação · Coordenação Pedagógica',
-      previa: 'Você: Bom dia! Tudo certo, lanço as notas...',
-      mensagens: [
-        { tipo: 'recebida', texto: 'Bom dia, professora! Lembrete: o fechamento das notas do bimestre é na próxima sexta.' },
-        { tipo: 'enviada', texto: 'Bom dia! Tudo certo, lanço as notas até quinta.' }
-      ]
-    },
-    {
-      iniciais: 'RM', nome: 'Renata Mendes', titulo: 'Renata Mendes · Responsável pelo Lucas',
-      previa: 'Boa tarde, professora! Como o Lucas...', naoLidas: 1,
-      mensagens: [
-        { tipo: 'recebida', texto: 'Boa tarde, professora! Como o Lucas está indo em Matemática?' }
-      ]
-    }
-  ]
-};
 
 // Itens retidos pela IA. Os "tipo" combinam com os botões de filtro da tela de moderação
 export const FILA_MODERACAO_PROFESSOR = [
@@ -117,10 +95,3 @@ export const PARTICIPACAO_COMUNIDADES = [
   { nome: 'Inglês', publicacoes: 4, cor: '' },
   { nome: 'Olimpíada de Matemática', publicacoes: 3, cor: 'azul' }
 ];
-
-// Valores iniciais do formulário de perfil (campos identificados por name no HTML)
-export const FORMULARIO_PROFESSOR = {
-  nome: 'Profª Marina Alves',
-  email: 'marina.alves@cepi.edu.br',
-  disciplina: 'Matemática · Turmas B e C · Colégio CEPI'
-};

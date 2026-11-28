@@ -47,7 +47,7 @@
       <div class="topo-acoes">
         <button type="button" class="icone-topo" data-perfis="aluno" data-acao="ir-para" data-aba="mensagens"
           aria-label="Mensagens" title="Mensagens">
-          <span aria-hidden="true">💬</span>
+          <svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
 
         <!-- Sino: painel de notificações (I6) -->
@@ -55,7 +55,7 @@
           <button type="button" class="icone-topo" id="botao-notificacoes" data-acao="alternar-notificacoes"
             aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-notificacoes"
             aria-label="Notificações" title="Notificações">
-            <span aria-hidden="true">🔔</span><span class="selo" id="selo-notificacoes" aria-hidden="true" hidden></span>
+            <svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="selo" id="selo-notificacoes" aria-hidden="true" hidden></span>
           </button>
           <div class="painel-suspenso painel-notificacoes" id="painel-notificacoes" role="dialog"
             aria-labelledby="titulo-notificacoes" hidden>
@@ -104,13 +104,15 @@
           <nav class="menu-navegacao" aria-label="Menu principal" data-perfis="aluno">
             <span class="grupo-menu">Comunidade</span>
             <button class="link-menu" data-acao="ir-para" data-aba="feed" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🏠</span><span class="rotulo-longo">Feed</span><span class="rotulo-curto" aria-hidden="true">Feed</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+              <span class="rotulo-longo">Feed</span><span class="rotulo-curto" aria-hidden="true">Feed</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="turmas" data-mobile>
-              <span class="icone-menu" aria-hidden="true">👥</span><span class="rotulo-longo">Turmas</span><span class="rotulo-curto" aria-hidden="true">Turmas</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <span class="rotulo-longo">Turmas</span><span class="rotulo-curto" aria-hidden="true">Turmas</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="mensagens" data-mobile>
-              <span class="icone-menu" aria-hidden="true">💬</span><span class="rotulo-longo">Mensagens</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="rotulo-longo">Mensagens</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="fotos">
               Fotos
@@ -120,10 +122,12 @@
             </button>
             <span class="grupo-menu">Escola</span>
             <button class="link-menu" data-acao="ir-para" data-aba="agenda" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📅</span><span class="rotulo-longo">Agenda</span><span class="rotulo-curto" aria-hidden="true">Agenda</span> <span class="selo" id="selo-pendencias"></span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span class="rotulo-longo">Agenda</span><span class="rotulo-curto" aria-hidden="true">Agenda</span> <span class="selo" id="selo-pendencias"></span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="notas" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📝</span><span class="rotulo-longo">Notas</span><span class="rotulo-curto" aria-hidden="true">Notas</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
+              <span class="rotulo-longo">Notas</span><span class="rotulo-curto" aria-hidden="true">Notas</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="horarios">
               Horários
@@ -150,23 +154,24 @@
           <nav class="menu-navegacao" aria-label="Menu principal" data-perfis="professor">
             <span class="grupo-menu">Comunidade</span>
             <button class="link-menu" data-acao="ir-para" data-aba="feed-escola" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🏠</span><span class="rotulo-longo">Feed da Escola</span><span class="rotulo-curto" aria-hidden="true">Feed</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+              <span class="rotulo-longo">Feed da Escola</span><span class="rotulo-curto" aria-hidden="true">Feed</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="minhas-turmas" data-mobile>
-              <span class="icone-menu" aria-hidden="true">👥</span><span class="rotulo-longo">Minhas Turmas</span><span class="rotulo-curto" aria-hidden="true">Turmas</span>
-            </button>
-            <button class="link-menu" data-acao="ir-para" data-aba="mensagens" data-mobile>
-              <span class="icone-menu" aria-hidden="true">💬</span><span class="rotulo-longo">Mensagens</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <span class="rotulo-longo">Minhas Turmas</span><span class="rotulo-curto" aria-hidden="true">Turmas</span>
             </button>
             <span class="grupo-menu">Escola</span>
             <button class="link-menu" data-acao="ir-para" data-aba="aviso">
               Publicar Aviso
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="moderacao" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🛡️</span><span class="rotulo-longo">Moderação</span><span class="rotulo-curto" aria-hidden="true">Moderação</span> <span class="selo" id="selo-moderacao"></span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="rotulo-longo">Moderação</span><span class="rotulo-curto" aria-hidden="true">Moderação</span> <span class="selo" id="selo-moderacao"></span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="relatorios" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📊</span><span class="rotulo-longo">Relatórios</span><span class="rotulo-curto" aria-hidden="true">Relatórios</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+              <span class="rotulo-longo">Relatórios</span><span class="rotulo-curto" aria-hidden="true">Relatórios</span>
             </button>
             <span class="grupo-menu">Conta</span>
             <button class="link-menu" data-acao="ir-para" data-aba="perfil">
@@ -177,19 +182,23 @@
 
           <nav class="menu-navegacao" aria-label="Menu principal" data-perfis="responsavel">
             <button class="link-menu" data-acao="ir-para" data-aba="inicio" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🏠</span><span class="rotulo-longo">Início (Resumo)</span><span class="rotulo-curto" aria-hidden="true">Início</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+              <span class="rotulo-longo">Início (Resumo)</span><span class="rotulo-curto" aria-hidden="true">Início</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="comunicados" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📢</span><span class="rotulo-longo">Comunicados</span><span class="rotulo-curto" aria-hidden="true">Avisos</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span>
+              <span class="rotulo-longo">Comunicados</span><span class="rotulo-curto" aria-hidden="true">Avisos</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="mensagens" data-mobile>
-              <span class="icone-menu" aria-hidden="true">💬</span><span class="rotulo-longo">Mensagens com a Escola</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="rotulo-longo">Mensagens com a Escola</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="notas" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📝</span><span class="rotulo-longo">Notas e Frequência</span><span class="rotulo-curto" aria-hidden="true">Notas</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
+              <span class="rotulo-longo">Notas e Frequência</span><span class="rotulo-curto" aria-hidden="true">Notas</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="perfil" data-mobile>
-              <span class="icone-menu" aria-hidden="true">👤</span><span class="rotulo-longo">Meu Perfil</span><span class="rotulo-curto" aria-hidden="true">Perfil</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="rotulo-longo">Meu Perfil</span><span class="rotulo-curto" aria-hidden="true">Perfil</span>
             </button>
             <button class="link-menu" data-acao="sair">Sair</button>
           </nav>
@@ -197,23 +206,27 @@
           <nav class="menu-navegacao" aria-label="Menu principal" data-perfis="administracao">
             <span class="grupo-menu">Atendimento</span>
             <button class="link-menu" data-acao="ir-para" data-aba="painel" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🏠</span><span class="rotulo-longo">Painel</span><span class="rotulo-curto" aria-hidden="true">Painel</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+              <span class="rotulo-longo">Painel</span><span class="rotulo-curto" aria-hidden="true">Painel</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="mensagens" data-mobile>
-              <span class="icone-menu" aria-hidden="true">💬</span><span class="rotulo-longo">Mensagens dos Pais</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="rotulo-longo">Mensagens dos Pais</span><span class="rotulo-curto" aria-hidden="true">Mensagens</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="solicitacoes" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📄</span><span class="rotulo-longo">Pedidos da Secretaria</span><span class="rotulo-curto" aria-hidden="true">Pedidos</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg></span>
+              <span class="rotulo-longo">Pedidos da Secretaria</span><span class="rotulo-curto" aria-hidden="true">Pedidos</span>
             </button>
             <span class="grupo-menu">Escola</span>
             <button class="link-menu" data-acao="ir-para" data-aba="aviso">
               Publicar Comunicado
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="ocorrencias" data-mobile>
-              <span class="icone-menu" aria-hidden="true">📋</span><span class="rotulo-longo">Ocorrências</span><span class="rotulo-curto" aria-hidden="true">Ocorrências</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="rotulo-longo">Ocorrências</span><span class="rotulo-curto" aria-hidden="true">Ocorrências</span>
             </button>
             <button class="link-menu" data-acao="ir-para" data-aba="moderacao" data-mobile>
-              <span class="icone-menu" aria-hidden="true">🛡️</span><span class="rotulo-longo">Moderação</span><span class="rotulo-curto" aria-hidden="true">Moderação</span>
+              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="rotulo-longo">Moderação</span><span class="rotulo-curto" aria-hidden="true">Moderação</span>
             </button>
             <span class="grupo-menu">Conta</span>
             <button class="link-menu" data-acao="ir-para" data-aba="perfil">
@@ -228,7 +241,7 @@
         <!-- ===== ADMINISTRAÇÃO ===== -->
         <section id="aba-painel" class="conteudo-aba" data-perfis="administracao">
           <div class="resumo">
-            <h2>📋 Painel da Administração · Visão Geral</h2>
+            <h2>Painel da Administração · Visão Geral</h2>
             <p>
               Atendimento às famílias, secretaria e moderação. Clique em um
               indicador para abrir a tela correspondente.
@@ -354,6 +367,7 @@
               </ul>
             </div>
           </div>
+
           <div class="painel" data-perfis="administracao">
             <h3 class="titulo-lateral">Histórico de decisões</h3>
             <p class="meta" id="historico-vazio">Nenhuma decisão registrada.</p>
@@ -430,7 +444,6 @@
           </div>
           <div class="painel">
             <div class="item-aviso">
-              <div class="icone-aviso">🛡️</div>
               <div class="texto">
                 <b>Moderação</b><small id="relatorio-pendentes-moderacao"></small>
               </div>
@@ -461,18 +474,14 @@
           </div>
         </section>
 
-        <!-- ===== MENSAGENS (os três perfis) ===== -->
-        <section id="aba-mensagens" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
+        <!-- ===== MENSAGENS (aluno, responsável e administração) ===== -->
+        <section id="aba-mensagens" class="conteudo-aba" data-perfis="aluno responsavel administracao">
           <div class="cabecalho-pagina" data-perfis="administracao">
             <h1>Mensagens dos Pais</h1>
             <p>Atendimento às famílias pelo chat da escola</p>
           </div>
-          <div class="cabecalho-pagina" data-perfis="professor">
-            <h1>Mensagens</h1>
-            <p>Conversas com os responsáveis e com a coordenação</p>
-          </div>
           <div class="estrutura-conversas" id="estrutura-conversas">
-            <div class="painel" id="painel-conversas" data-perfis="aluno administracao professor">
+            <div class="painel" id="painel-conversas" data-perfis="aluno administracao">
               <h3 class="titulo-lateral">Conversas</h3>
               <div class="lista-conversas" id="lista-conversas"></div>
             </div>
@@ -603,16 +612,17 @@
 
         <!-- ===== PERFIL (os três perfis) ===== -->
         <section id="aba-perfil" class="conteudo-aba" data-perfis="aluno responsavel administracao professor">
-          <div data-perfis="aluno">
-            <div class="painel perfil-capa">
-              <div class="capa"></div>
-              <span class="avatar-usuario grande" id="perfil-iniciais"></span>
-              <h2 id="perfil-nome"></h2>
-              <div class="subtitulo-perfil" id="perfil-subtitulo"></div>
-              <p class="bio" id="perfil-bio"></p>
-              <div class="estatisticas" id="perfil-estatisticas"></div>
-            </div>
+          <div class="painel perfil-capa">
+            <div class="capa"></div>
+            <span class="avatar-usuario grande" id="perfil-iniciais"></span>
+            <h2 id="perfil-nome"></h2>
+            <div class="subtitulo-perfil" id="perfil-subtitulo"></div>
+            <p class="bio" id="perfil-bio"></p>
+            <p class="bio" id="perfil-contatos" data-perfis="responsavel administracao professor"></p>
+            <div class="estatisticas" id="perfil-estatisticas"></div>
+          </div>
 
+          <div data-perfis="aluno">
             <div class="painel">
               <h3 class="titulo-lateral">Minha participação</h3>
               <div id="grafico-participacao"></div>
@@ -639,10 +649,12 @@
             <div class="painel-aba oculto" id="painel-perfil-turmas">
               <div class="grade-cartoes" id="turmas-do-perfil"></div>
             </div>
+          </div>
 
-            <div class="grade-2">
-              <div class="painel">
-                <h3 class="titulo-lateral">Privacidade</h3>
+          <div class="grade-2">
+            <div class="painel">
+              <h3 class="titulo-lateral">Privacidade</h3>
+              <div data-perfis="aluno">
                 <p class="meta">O que o meu responsável pode ver:</p>
                 <label class="linha-checkbox"><input type="checkbox" name="responsavelNotas" data-grupo="privacidade"
                     data-mudanca="salvar-preferencia" /> Notas e frequência</label>
@@ -656,85 +668,33 @@
                     data-mudanca="salvar-preferencia">
                     <option value="todos">Qualquer pessoa da escola</option>
                     <option value="colegas">Só colegas das minhas turmas</option>
-                    <option value="professores">Só professores e coordenação</option>
                   </select>
                 </div>
-                <label class="linha-checkbox"><input type="checkbox" name="sugestoesIA" data-grupo="privacidade"
-                    data-mudanca="salvar-preferencia" /> Sugestões de IA: <b id="ia-status"></b></label>
               </div>
-              <div class="painel">
-                <h3 class="titulo-lateral">Notificações</h3>
-                <label class="linha-checkbox"><input type="checkbox" name="publicacoes" data-grupo="notificacoes"
-                    data-mudanca="salvar-preferencia" /> Notificar novas publicações das turmas</label>
-                <label class="linha-checkbox"><input type="checkbox" name="prazos" data-grupo="notificacoes"
-                    data-mudanca="salvar-preferencia" /> Notificar prazos de entrega</label>
-                <label class="linha-checkbox"><input type="checkbox" name="professores" data-grupo="notificacoes"
-                    data-mudanca="salvar-preferencia" /> Notificar mensagens de professores</label>
-                <label class="linha-checkbox"><input type="checkbox" name="novidades" data-grupo="notificacoes"
-                    data-mudanca="salvar-preferencia" /> Receber novidades da escola</label>
+              <div class="grupo-formulario campo-privacidade" data-perfis="responsavel administracao">
+                <label for="privacidade-mensagens-equipe">Quem pode me mandar mensagem:</label>
+                <select id="privacidade-mensagens-equipe" name="mensagens" data-grupo="privacidade"
+                  data-mudanca="salvar-preferencia">
+                  <option value="todos">Qualquer pessoa da escola</option>
+                  <option value="equipe">Só a equipe da escola</option>
+                </select>
               </div>
+              <label class="linha-checkbox"><input type="checkbox" name="sugestoesIA" data-grupo="privacidade"
+                  data-mudanca="salvar-preferencia" /> Sugestões de IA: <b id="ia-status"></b></label>
             </div>
-          </div>
-
-          <div class="painel" data-perfis="responsavel">
-            <h3 class="titulo-lateral">Dados do Responsável</h3>
-            <form class="formulario-perfil" data-envio="confirmar-formulario"
-              data-mensagem="Dados do perfil atualizados com sucesso!">
-              <div class="grupo-formulario">
-                <label>Nome Completo:</label><input type="text" name="nome" />
-              </div>
-              <div class="grupo-formulario">
-                <label>E-mail de Contato:</label><input type="email" name="email" />
-              </div>
-              <div class="grupo-formulario">
-                <label>Telefone:</label><input type="text" name="telefone" />
-              </div>
-              <button type="submit" class="botao principal botao-alinhado-inicio">
-                Salvar Alterações
-              </button>
-            </form>
-          </div>
-
-          <div class="painel" data-perfis="administracao">
-            <h3 class="titulo-lateral">Dados da Administração</h3>
-            <form class="formulario-perfil" data-envio="confirmar-formulario"
-              data-mensagem="Dados do perfil atualizados com sucesso!">
-              <div class="grupo-formulario">
-                <label>Nome:</label><input type="text" name="nome" />
-              </div>
-              <div class="grupo-formulario">
-                <label>E-mail de Contato:</label><input type="email" name="email" />
-              </div>
-              <div class="grupo-formulario">
-                <label>Setor:</label><input type="text" name="setor" />
-              </div>
-              <button type="submit" class="botao principal botao-alinhado-inicio">
-                Salvar Alterações
-              </button>
-            </form>
-          </div>
-
-          <div class="painel" data-perfis="professor">
-            <h3 class="titulo-lateral">Perfil do Docente</h3>
-            <p class="meta">
-              Suas permissões de moderação estão ativas para o ano letivo
-              corrente.
-            </p>
-            <form class="formulario-perfil" data-envio="confirmar-formulario"
-              data-mensagem="Dados do perfil atualizados com sucesso!">
-              <div class="grupo-formulario">
-                <label>Nome:</label><input type="text" name="nome" />
-              </div>
-              <div class="grupo-formulario">
-                <label>E-mail de Contato:</label><input type="email" name="email" />
-              </div>
-              <div class="grupo-formulario">
-                <label>Disciplina e turmas:</label><input type="text" name="disciplina" />
-              </div>
-              <button type="submit" class="botao principal botao-alinhado-inicio">
-                Salvar Alterações
-              </button>
-            </form>
+            <div class="painel">
+              <h3 class="titulo-lateral">Notificações</h3>
+              <label class="linha-checkbox"><input type="checkbox" name="publicacoes" data-grupo="notificacoes"
+                  data-mudanca="salvar-preferencia" />
+                <span data-perfis="aluno">Notificar novas publicações das turmas</span>
+                <span data-perfis="responsavel administracao professor">Notificar novos comunicados e publicações</span></label>
+              <label class="linha-checkbox"><input type="checkbox" name="prazos" data-grupo="notificacoes"
+                  data-mudanca="salvar-preferencia" />
+                <span data-perfis="aluno">Notificar prazos de entrega</span>
+                <span data-perfis="responsavel administracao professor">Notificar prazos e pendências</span></label>
+              <label class="linha-checkbox"><input type="checkbox" name="novidades" data-grupo="notificacoes"
+                  data-mudanca="salvar-preferencia" /> Receber novidades da escola</label>
+            </div>
           </div>
         </section>
 
@@ -965,11 +925,6 @@
       </div>
     </div>
   </template>
-  <template id="tpl-linha-info">
-    <div class="linha-info">
-      <b data-txt="rotulo"></b><span data-txt="valor"></span>
-    </div>
-  </template>
 
   <!-- chat -->
   <template id="tpl-conversa"><button type="button" class="botao-conversa" data-cls="ativo" data-acao="abrir-conversa"
@@ -984,7 +939,6 @@
   <!-- administração -->
   <template id="tpl-resumo-mensagem">
     <div class="item-aviso">
-      <div class="icone-aviso" aria-hidden="true">💬</div>
       <div class="texto">
         <b data-txt="nome"></b><small data-txt="previa"></small>
       </div>
@@ -995,7 +949,6 @@
   </template>
   <template id="tpl-resumo-pedido">
     <div class="item-aviso">
-      <div class="icone-aviso" aria-hidden="true">📄</div>
       <div class="texto">
         <b data-txt="titulo"></b><small data-txt="detalhe"></small>
       </div>
@@ -1004,7 +957,6 @@
   </template>
   <template id="tpl-pedido-analise">
     <div class="item-aviso">
-      <div class="icone-aviso" aria-hidden="true">📄</div>
       <div class="texto">
         <b data-txt="titulo"></b><small data-txt="detalhe"></small>
       </div>
@@ -1016,7 +968,6 @@
   </template>
   <template id="tpl-pedido-pronto">
     <div class="item-aviso">
-      <div class="icone-aviso" aria-hidden="true">✅</div>
       <div class="texto">
         <b data-txt="titulo"></b><small data-txt="detalhe"></small>
       </div>
@@ -1051,15 +1002,6 @@
   <template id="tpl-moderacao-botao"><button type="button" class="botao pequeno" data-cls="estilo"
       data-acao="decidir-moderacao" data-atr="data-decisao:decisao" data-txt="rotulo"></button></template>
 
-  <template id="tpl-historico">
-    <div class="item-aviso">
-      <div class="texto">
-        <b data-txt="citacao"></b><small data-txt="origem"></small><small data-txt="quem"></small>
-      </div>
-      <span class="etiqueta" data-cls="variante" data-txt="decisao"></span>
-    </div>
-  </template>
-
   <!-- professor -->
   <template id="tpl-publicacao">
     <div class="publicacao item-cartao">
@@ -1068,17 +1010,6 @@
       </div>
       <p class="texto-post" data-txt="texto"></p>
       <small class="meta" data-txt="detalhe"></small>
-    </div>
-  </template>
-  <template id="tpl-duvida-turma">
-    <div class="item-aviso">
-      <div class="icone-aviso">❓</div>
-      <div class="texto">
-        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
-      </div>
-      <button type="button" class="botao pequeno" data-acao="ver-turma-professor" data-atr="data-indice:indice">
-        Ver turma
-      </button>
     </div>
   </template>
   <template id="tpl-turma-professor">
@@ -1104,7 +1035,6 @@
   <!-- responsável -->
   <template id="tpl-acao">
     <div class="item-aviso">
-      <div class="icone-aviso" aria-hidden="true" data-txt="icone"></div>
       <div class="texto">
         <b data-txt="titulo"></b><small data-txt="detalhe"></small>
       </div>
@@ -1148,13 +1078,13 @@
         <button type="button" class="botao pequeno" data-acao="comentar">
           Comentar (<span class="contador-comentarios">0</span>)
         </button>
-        <button type="button" class="botao pequeno" data-acao="salvar-post" aria-pressed="false">🔖 Salvar</button>
+        <button type="button" class="botao pequeno" data-acao="salvar-post" aria-pressed="false">Salvar</button>
         <span class="acoes-proprietario" data-if="podeEditar">
-          <button type="button" class="botao pequeno" data-acao="editar-post">✏️ Editar</button>
-          <button type="button" class="botao pequeno contorno-vermelho" data-acao="excluir-post">🗑️ Excluir</button>
+          <button type="button" class="botao pequeno" data-acao="editar-post">Editar</button>
+          <button type="button" class="botao pequeno contorno-vermelho" data-acao="excluir-post">Excluir</button>
         </span>
         <button type="button" class="botao pequeno botao-denunciar" data-if="podeDenunciar" data-acao="denunciar">
-          🚩 Denunciar
+           Denunciar
         </button>
       </div>
       <div class="caixa-comentarios oculto">
@@ -1168,21 +1098,34 @@
       </div>
     </div>
   </template>
+  <template id="tpl-historico">
+    <div class="item-aviso">
+      <div class="texto">
+        <b data-txt="citacao"></b><small data-txt="origem"></small><small data-txt="quem"></small>
+      </div>
+      <span class="etiqueta" data-cls="variante" data-txt="decisao"></span>
+    </div>
+  </template>
+
+  <template id="tpl-duvida-turma">
+    <div class="item-aviso">
+      <div class="texto">
+        <b data-txt="titulo"></b><small data-txt="detalhe"></small>
+      </div>
+      <button type="button" class="botao pequeno" data-acao="ver-turma-professor" data-atr="data-indice:indice">
+        Ver turma
+      </button>
+    </div>
+  </template>
   <template id="tpl-conquista">
     <div class="item-mini">
-      <span data-txt="icone"></span>
       <div>
         <b data-txt="titulo"></b><span data-txt="detalhe"></span>
       </div>
       <span class="etiqueta" data-cls="variante" data-txt="situacao"></span>
     </div>
   </template>
-  <template id="tpl-tag"><span class="tag" data-txt="texto"></span></template>
-  <template id="tpl-comentario">
-    <div class="comentario">
-      <b data-txt="autor"></b> <span data-txt="texto"></span>
-    </div>
-  </template>
+  <template id="tpl-tag"><span class="tag" data-cls="classe" data-atr="title:titulo" data-txt="texto"></span></template>
   <template id="tpl-atalho-turma">
     <div class="atalho-item" role="button" tabindex="0" data-acao="abrir-turma" data-atr="title:nome,data-indice:indice">
       <div class="atalho" data-cls="azul" data-txt="sigla"></div>
@@ -1262,11 +1205,6 @@
       </td>
     </tr>
   </template>
-  <template id="tpl-dia-calendario">
-    <div class="dia-calendario" data-cls="evento">
-      <span data-txt="dia"></span><i data-if="evento">•</i>
-    </div>
-  </template>
   <template id="tpl-ocorrencia-aluno">
     <div class="ocorrencia-aluno item-cartao" data-cls="variante">
       <b data-txt="tipo"></b><small data-txt="data"></small>
@@ -1275,7 +1213,6 @@
   </template>
   <template id="tpl-documento">
     <div class="painel cartao-coluna item-cartao">
-      <div class="icone-grande">📄</div>
       <b data-txt="nome"></b><button type="button" class="botao" data-acao="concluir"
         data-texto="Solicitado — em análise">
         Solicitar

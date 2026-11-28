@@ -33,7 +33,7 @@ function dadosDoCartao(turma, indice) {
       ...base,
       classeCartao: 'comunidade-restrita',
       classeTipo: 'tipo-restrita',
-      tipoTexto: dela ? '🔒 Sua turma' : '🔒 Restrita à turma',
+      tipoTexto: dela ? 'Sua turma' : 'Restrita à turma',
       botoes: dela
         ? [{ rotulo: 'Abrir turma', acao: 'abrir-turma', indice, rotuloAcessivel: 'Abrir ' + turma.nome }]
         : [{ rotulo: 'Acesso restrito', desativado: '', classe: 'botao-restrito',

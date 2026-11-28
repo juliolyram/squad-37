@@ -10,8 +10,6 @@ import {
 
 import { listar } from '../componentes/modelos.js';
 
-import { CHAT_PROFESSOR } from '../data/professor.js';
-
 import {
   sucesso,
   erro,
@@ -145,35 +143,6 @@ async function adicionarMensagem(conversa, tipo, texto) {
   return mensagem;
 }
 
-// O professor só conversa com responsáveis e com a coordenação.
-// Também limpa conversas de alunos que já estavam salvas no banco.
-function conversaPermitidaAoProfessor(conversa) {
-  const titulo = conversa.titulo || '';
-
-  return titulo.includes('Responsável') || titulo.includes('Coordenação');
-}
-
-function ajustarChatDoProfessor(chat) {
-  const conversasPermitidas = (chat.conversas || []).filter(
-    conversaPermitidaAoProfessor
-  );
-
-  for (const padrao of CHAT_PROFESSOR.conversas) {
-    const jaExiste = conversasPermitidas.some(
-      conversa => conversa.nome === padrao.nome
-    );
-
-    if (!jaExiste) {
-      conversasPermitidas.push(clonar(padrao));
-    }
-  }
-
-  return {
-    ...chat,
-    conversas: conversasPermitidas
-  };
-}
-
 // --------------------------------------------------
 // MONTAGEM DA TELA
 // --------------------------------------------------
@@ -182,21 +151,10 @@ export function montarMensagens(perfil) {
   perfilAtual = perfil;
 
   const origem = lerColecao('mensagens');
-  // O professor ainda não tem conversas salvas no banco: usa as iniciais.
-  let chat = origem[perfil];
-
-  if (!chat && perfil === 'professor') {
-    chat = CHAT_PROFESSOR;
-  }
-
-  chat = chat || {
+  const chat = origem[perfil] || {
     conversas: [],
     resposta: ''
   };
-
-  if (perfil === 'professor') {
-    chat = ajustarChatDoProfessor(chat);
-  }
 
   conversas = clonar(chat.conversas || []);
   respostaAutomatica = chat.resposta || '';

@@ -1,11 +1,10 @@
 // src/features/agenda.js
-// Agenda, tarefas, horários, calendário e contatos.
+// Agenda, tarefas, horários, calendário.
 
 import { TAREFAS as TAREFAS_INICIAIS } from '../data/comunidade.js';
 
 import {
   EVENTOS as EVENTOS_INICIAIS,
-  CONTATO_SECRETARIA,
   HORARIOS,
   CORES_DISCIPLINA,
   GRADE_HORARIOS,
@@ -212,19 +211,6 @@ export function montarLateral() {
     'tpl-evento',
     obterEventos()
   );
-
-  const contatos = CONTATO_SECRETARIA.map(contato => ({
-    rotulo: contato[0],
-    valor: contato[1]
-  }));
-
-  if (document.getElementById('lista-contato')) {
-    listar(
-      'lista-contato',
-      'tpl-linha-info',
-      contatos
-    );
-  }
 }
 
 // --------------------------------------------------
