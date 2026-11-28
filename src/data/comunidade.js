@@ -1,14 +1,20 @@
 // Conteúdo da comunidade (área do aluno) e comunicados da escola
 
+// tipo "turma": comunidade restrita (só entra quem é da turma).
+// tipo "aberta": clubes, esportes e olimpíadas, qualquer aluno pode entrar e sair.
 export const TURMAS = [
-  { sigla: 'TA', nome: 'Turma A', icone: '🟦', membros: 32 },
-  { sigla: 'TB', nome: 'Turma B', icone: '🟩', membros: 30 },
-  { sigla: 'TC', nome: 'Turma C', icone: '🟪', membros: 28 },
-  { sigla: 'R', nome: 'Robótica', icone: '🤖', membros: 16 },
-  { sigla: 'I', nome: 'Inglês', icone: '🇬🇧', membros: 24 },
-  { sigla: 'E', nome: 'Esportes', icone: '⚽', membros: 21 },
-  { sigla: 'OM', nome: 'Olimpíada de Matemática', icone: '🧮', membros: 18 }
+  { sigla: 'TA', nome: 'Turma A', icone: '🟦', membros: 32, tipo: 'turma' },
+  { sigla: 'TB', nome: 'Turma B', icone: '🟩', membros: 30, tipo: 'turma' },
+  { sigla: 'TC', nome: 'Turma C', icone: '🟪', membros: 28, tipo: 'turma' },
+  { sigla: 'R', nome: 'Robótica', icone: '🤖', membros: 16, tipo: 'aberta' },
+  { sigla: 'I', nome: 'Inglês', icone: '🇬🇧', membros: 24, tipo: 'aberta' },
+  { sigla: 'E', nome: 'Esportes', icone: '⚽', membros: 21, tipo: 'aberta' },
+  { sigla: 'OM', nome: 'Olimpíada de Matemática', icone: '🧮', membros: 18, tipo: 'aberta' }
 ];
+
+// Comunidades em que o Lucas já está no começo (a Turma B é a dele).
+export const MEMBROS_INICIAIS = ['TB', 'R'];
+export const TURMA_DO_ALUNO = 'TB';
 
 const PROFESSORA = { nome: 'Profª Marina Alves', iniciais: 'MA' };
 const LUCAS = { nome: 'Lucas Mendes', iniciais: 'LM' };
@@ -63,7 +69,7 @@ export const TAREFAS = [
   { titulo: 'Leitura: capítulo 5 de História', disciplina: 'História', entrega: '03/10' }
 ];
 
-export const SUGESTAO = { titulo: 'Olimpíada de Matemática', detalhe: 'inscrições abertas' };
+export const SUGESTAO = { sigla: 'OM', titulo: 'Olimpíada de Matemática', detalhe: 'inscrições abertas' };
 
 export const ANIVERSARIANTES = [
   { titulo: 'Laura Mendonça', detalhe: 'hoje' },
