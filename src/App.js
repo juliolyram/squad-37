@@ -9,8 +9,24 @@ let montadores = {};        // para cada perfil, as funções que preenchem as t
 
 // ---------- Navegação ----------
 
-// Mostra uma tela (aba) e destaca o botão do menu que leva a ela
-export function irPara(aba) {
+// Abre ou fecha o menu lateral no celular (botão ☰).
+// Fechado, o menu vira a barra inferior; aberto, mostra todas as telas.
+export function definirMenuAberto(aberto) {
+  const menu = pegar('menu-lateral');
+  const botao = document.querySelector('.botao-menu-mobile');
+  menu.classList.toggle('aberto', aberto);
+  document.body.classList.toggle('menu-aberto', aberto);
+  if (botao) {
+    botao.setAttribute('aria-expanded', String(aberto));
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    const icone = botao.querySelector('span');
+    if (icone) icone.textContent = aberto ? '✕' : '☰';
+  }
+}
+
+// Mostra uma tela (aba) e destaca o botão do menu que leva a ela.
+// opcoes.foco = false: não move o foco (usado ao abrir o app).
+export function irPara(aba, opcoes = {}) {
   // Mostra só a seção "aba-xxx" e esconde as outras
   const secoes = pegarTodos('.conteudo-aba');
   for (const secao of secoes) {
@@ -21,19 +37,34 @@ export function irPara(aba) {
     }
   }
 
+  let rotuloAtivo = '';
   const botoes = pegarTodos('.link-menu');
   for (const botao of botoes) {
     if (botao.dataset.aba === aba) {
       botao.classList.add('ativo');
+      botao.setAttribute('aria-current', 'page');
+      rotuloAtivo = (botao.querySelector('.rotulo-longo') || botao).textContent.trim();
     } else {
       botao.classList.remove('ativo');
+      botao.removeAttribute('aria-current');
     }
   }
 
   // No celular, fecha o menu e volta para o topo da página
-  // terminar de adicionar a responsividade
-  pegar('menu-lateral').classList.remove('aberto');
+  definirMenuAberto(false);
   window.scrollTo(0, 0);
+
+  // Acessibilidade: o título da página acompanha a tela e o foco vai para o
+  // título dela, para leitores de tela anunciarem a mudança.
+  const secaoAtiva = pegar('aba-' + aba);
+  const titulo = secaoAtiva?.querySelector('h1, h2');
+  const nomeDaTela = (titulo?.textContent || rotuloAtivo || '').trim();
+  document.title = (nomeDaTela ? nomeDaTela + ' · ' : '') + 'CEPI Expansão';
+  if (opcoes.foco !== false) {
+    const alvo = titulo || pegar('conteudo');
+    if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+    alvo.focus({ preventScroll: true });
+  }
 }
 
 // ---------- Montagem da interface ----------
@@ -49,6 +80,22 @@ function removerElementosDeOutrosPerfis(chave) {
   }
 }
 
+// Liga cada <label> ao campo que vem junto dele, para leitores de tela
+// anunciarem o nome do campo e o clique no texto focar o campo.
+function associarRotulos() {
+  let contador = 0;
+  for (const grupo of pegarTodos('.grupo-formulario')) {
+    const rotulo = grupo.querySelector('label');
+    const campo = grupo.querySelector('input, select, textarea');
+    if (!rotulo || !campo || rotulo.htmlFor) continue;
+    if (!campo.id) {
+      contador++;
+      campo.id = 'campo-auto-' + contador;
+    }
+    rotulo.htmlFor = campo.id;
+  }
+}
+
 // Abre a aplicação para o perfil escolhido
 function abrirApp(chave) {
   const perfil = PERFIS[chave];
@@ -60,7 +107,6 @@ function abrirApp(chave) {
     pegar('estrutura').classList.add('duas-colunas');
   }
 
-  pegar('modulo').textContent = perfil.modulo;
   pegar('busca-global').placeholder = perfil.busca;
   pegar('usuario-iniciais').textContent = perfil.usuario.iniciais;
   pegar('usuario-nome').textContent = perfil.usuario.nome;
@@ -74,9 +120,12 @@ function abrirApp(chave) {
     montar(chave);
   }
 
+  associarRotulos();
+
   pegar('login').classList.add('oculto');
   pegar('app').classList.remove('oculto');
-  irPara(perfil.inicial);
+  pegar('pular-conteudo').hidden = false;
+  irPara(perfil.inicial, { foco: false });
 }
 
 // ---------- Ações da aplicação (perfil, sessão, menu) ----------
@@ -88,7 +137,9 @@ const acoesApp = {
   },
 
   'alternar-menu': function () {
-    pegar('menu-lateral').classList.toggle('aberto');
+    const abrir = !pegar('menu-lateral').classList.contains('aberto');
+    definirMenuAberto(abrir);
+    if (abrir) document.querySelector('#menu-lateral .link-menu')?.focus();
   },
 
   'escolher-perfil': function (elemento) {
@@ -127,6 +178,22 @@ function escutarEvento(tipoEvento, atributo, acoes) {
     acao(elemento, evento);
   });
 }
+
+// Elementos que não são <button> mas fazem uma ação (role="button") também
+// funcionam com Enter e Espaço.
+document.addEventListener('keydown', function (evento) {
+  if (evento.key === 'Escape' && pegar('menu-lateral')?.classList.contains('aberto')) {
+    definirMenuAberto(false);
+    document.querySelector('.botao-menu-mobile')?.focus();
+    return;
+  }
+  if (evento.key !== 'Enter' && evento.key !== ' ') return;
+  const elemento = evento.target;
+  if (elemento.matches?.('[role="button"][data-acao]')) {
+    evento.preventDefault();
+    elemento.click();
+  }
+});
 
 // Chamada pelo main.js para ligar tudo
 export function iniciarApp(listasDeMontadores, acoes) {

@@ -1,17 +1,20 @@
 // Feed, publicações, comentários, curtidas, turmas e mural.
 import { PERFIS } from '../data/perfis.js';
-import { TURMAS, SUGESTAO, ANIVERSARIANTES } from '../data/comunidade.js';
-import { irPara } from '../App.js';
+import { TURMAS, ANIVERSARIANTES } from '../data/comunidade.js';
 import { pegar, pegarTodos } from '../utils/dom.js';
 import { listar } from '../componentes/modelos.js';
 import { listarPosts, atualizarComentariosPost } from '../componentes/post.js';
 import { lerColecao, inserir, substituirColecao, atualizar, excluir } from '../services/banco.js';
+import { minhasComunidades, buscarComunidade } from '../services/comunidades.js';
+import { jaDenunciou, registrarDenuncia } from '../services/denuncias.js';
+import { marcarComoDenunciado } from '../componentes/post.js';
 import { sucesso, erro, atencao, confirmar, editarTexto } from '../utils/feedback.js';
 
 const usuario = PERFIS.aluno.usuario;
 const ID_USUARIO_ATUAL = 'aluno-lucas-mendes';
 const TAMANHO_MAXIMO_IMAGEM = 1.5 * 1024 * 1024;
 let turmaAtualId = null;
+let publicando = false;
 
 function formatarDataAtual() { return new Date().toISOString(); }
 
@@ -39,14 +42,17 @@ function atualizarContadorCurtidas(botao, post) {
 function montarSeletorTurmas() {
   const destino = pegar('seletor-turmas-post');
   if (!destino) return;
+  const marcadas = new Set(turmasSelecionadas());
   destino.replaceChildren();
-  TURMAS.forEach(turma => {
+  const minhas = minhasComunidades();
+  TURMAS.filter(turma => minhas.includes(turma.sigla)).forEach(turma => {
     const label = document.createElement('label');
     label.className = 'opcao-turma-post';
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.name = 'turmas-post';
     input.value = turma.sigla;
+    input.checked = marcadas.has(turma.sigla);
     const texto = document.createElement('span');
     texto.textContent = turma.nome;
     label.append(input, texto);
@@ -58,13 +64,14 @@ function turmasSelecionadas() {
   return Array.from(pegarTodos('input[name="turmas-post"]:checked'), input => input.value);
 }
 
-function limparFormularioPost() {
-  const campo = pegar('novo-post-texto');
-  const arquivo = pegar('novo-post-imagem');
+function limparFormularioPost(contexto) {
+  const mural = contexto === 'mural';
+  const campo = pegar(mural ? 'mural-post-texto' : 'novo-post-texto');
+  const arquivo = pegar(mural ? 'mural-post-imagem' : 'novo-post-imagem');
   if (campo) campo.value = '';
   if (arquivo) arquivo.value = '';
-  pegarTodos('input[name="turmas-post"]').forEach(input => { input.checked = false; });
-  const nome = pegar('nome-imagem-selecionada');
+  if (!mural) pegarTodos('input[name="turmas-post"]').forEach(input => { input.checked = false; });
+  const nome = pegar(mural ? 'mural-nome-imagem' : 'nome-imagem-selecionada');
   if (nome) nome.textContent = '';
 }
 
@@ -77,31 +84,79 @@ function lerImagemComoDataURL(arquivo) {
   });
 }
 
-function renderizarColecao(colecao) {
-  const posts = lerColecao(colecao);
-  listarPosts(colecao === 'mural' ? 'posts-mural' : 'posts-feed', posts);
+// Posts que aparecem no feed: os gerais da escola e os das comunidades
+// de que o aluno participa. Entrar numa comunidade traz os posts dela na hora.
+function postsDoFeed() {
+  const minhas = minhasComunidades();
+  return lerColecao('publicacoes').filter(post =>
+    !Array.isArray(post.turmaIds) || post.turmaIds.length === 0 ||
+    post.turmaIds.some(sigla => minhas.includes(sigla))
+  );
 }
 
-function renderizarMuralDaTurma(turmaId) {
+function explicarFeedVazio() {
+  const total = lerColecao('publicacoes').length;
+  if (total === 0) {
+    return {
+      titulo: 'Ainda não há publicações',
+      texto: 'Ninguém publicou nada por enquanto. Escreva algo na caixa acima para começar a conversa.'
+    };
+  }
+  return {
+    titulo: 'Nada novo nas suas comunidades',
+    texto: 'O feed mostra as publicações da escola e das comunidades de que você participa, e elas ainda não têm publicações. Entre em outras comunidades para ver mais conteúdo.',
+    acao: { rotulo: 'Ver comunidades', dados: { acao: 'ir-para', aba: 'turmas' } }
+  };
+}
+
+function renderizarFeed() {
+  listarPosts('posts-feed', postsDoFeed(), { vazio: explicarFeedVazio() });
+}
+
+export function renderizarMuralDaTurma(turmaId) {
   turmaAtualId = turmaId;
-  const postsGerais = lerColecao('mural').filter(post =>
-    !Array.isArray(post.turmaIds) || post.turmaIds.length === 0 || post.turmaIds.includes(turmaId)
-  ).map(post => ({ ...post, _colecaoOrigem: 'mural' }));
+  const comunidade = buscarComunidade(turmaId);
+  const mural = comunidade?.tipo === 'turma'
+    ? lerColecao('mural').filter(post =>
+        !Array.isArray(post.turmaIds) || post.turmaIds.length === 0 || post.turmaIds.includes(turmaId)
+      ).map(post => ({ ...post, _colecaoOrigem: 'mural' }))
+    : [];
   const publicacoesDaTurma = lerColecao('publicacoes').filter(post =>
     Array.isArray(post.turmaIds) && post.turmaIds.includes(turmaId)
   ).map(post => ({ ...post, _colecaoOrigem: 'publicacoes' }));
-  const todos = [...publicacoesDaTurma, ...postsGerais];
-  todos.sort((a, b) => (Date.parse(b.criadoEm || '') || 0) - (Date.parse(a.criadoEm || '') || 0));
-  listarPosts('posts-mural', todos);
+
+  const marcada = pegar('mural-turma-marcada');
+  if (marcada) marcada.textContent = 'Publicando em: ' + (comunidade?.nome || turmaId);
+
+  listarPosts('posts-mural', [...publicacoesDaTurma, ...mural], {
+    vazio: {
+      titulo: 'Este mural ainda está vazio',
+      texto: 'Ninguém publicou aqui por enquanto. Use a caixa acima para ser a primeira pessoa.'
+    }
+  });
+}
+
+function renderizarMinhasPublicacoes() {
+  if (!pegar('minhas-publicacoes')) return;
+  const meus = lerColecao('publicacoes').filter(post =>
+    post.autorId === ID_USUARIO_ATUAL || post.autor?.nome === usuario.nome
+  );
+  listarPosts('minhas-publicacoes', meus, {
+    vazio: { titulo: 'Você ainda não publicou', texto: 'Suas publicações aparecem aqui.' }
+  });
+}
+
+// Redesenha todas as telas que mostram publicações.
+export function atualizarTelasDePosts() {
+  montarSeletorTurmas();
+  renderizarFeed();
+  if (turmaAtualId) renderizarMuralDaTurma(turmaAtualId);
+  renderizarMinhasPublicacoes();
 }
 
 export function montarFeed() {
   montarSeletorTurmas();
-  const atalhos = TURMAS.map((turma, indice) => ({
-    indice, azul: indice % 2 === 0 ? 'azul' : '', sigla: turma.sigla, nome: turma.nome
-  }));
-  listar('lista-atalhos', 'tpl-atalho-turma', atalhos);
-  listarPosts('posts-feed', lerColecao('publicacoes'));
+  renderizarFeed();
 
   const tarefas = lerColecao('tarefas').slice(0, 2).map(tarefa => ({
     titulo: tarefa.titulo, detalhe: 'entrega ' + (tarefa.entrega || '')
@@ -113,28 +168,21 @@ export function montarFeed() {
     detalhe: `${evento.dia || ''} ${evento.mes || ''}`.trim()
   }));
   listar('widget-eventos', 'tpl-mini', eventos);
-  listar('widget-sugestao', 'tpl-mini', [SUGESTAO]);
   listar('widget-aniversariantes', 'tpl-mini', ANIVERSARIANTES.map(pessoa => ({
     icone: '', titulo: pessoa.titulo, detalhe: pessoa.detalhe
-  })));
-}
-
-export function montarTurmas() {
-  listar('lista-turmas', 'tpl-cartao-turma', TURMAS.map((turma, indice) => ({
-    indice, icone: turma.icone, nome: turma.nome, membros: turma.membros + ' membros'
   })));
 }
 
 export function montarMural() { listarPosts('posts-mural', lerColecao('mural')); }
 
 export const acoesFeed = {
-  escolherFoto() {
-    pegar('novo-post-imagem')?.click();
+  escolherFoto(botao) {
+    pegar(botao.dataset.alvo || 'novo-post-imagem')?.click();
   },
 
   selecionarFoto(input) {
     const arquivo = input.files?.[0];
-    const nome = pegar('nome-imagem-selecionada');
+    const nome = pegar(input.dataset.nome || 'nome-imagem-selecionada');
     if (!arquivo) return;
     if (!arquivo.type.startsWith('image/')) {
       atencao('Selecione um arquivo de imagem.');
@@ -149,21 +197,36 @@ export const acoesFeed = {
     if (nome) nome.textContent = arquivo.name;
   },
 
-  async publicar() {
-    const campo = pegar('novo-post-texto');
+  // Serve para o feed e para a caixa do mural da turma (data-contexto).
+  // O botão fica desativado durante o envio, então não dá para publicar duas vezes.
+  async publicar(botao) {
+    if (publicando) return;
+    const contexto = botao.dataset.contexto === 'mural' ? 'mural' : 'feed';
+    const campo = pegar(contexto === 'mural' ? 'mural-post-texto' : 'novo-post-texto');
     const texto = campo?.value.trim() || '';
-    const arquivo = pegar('novo-post-imagem')?.files?.[0] || null;
-    const turmaIds = turmasSelecionadas();
+    const arquivo = pegar(contexto === 'mural' ? 'mural-post-imagem' : 'novo-post-imagem')?.files?.[0] || null;
+    const turmaIds = contexto === 'mural' ? [turmaAtualId].filter(Boolean) : turmasSelecionadas();
+
     if (!texto && !arquivo) {
       campo?.focus();
       atencao('Escreva uma mensagem ou selecione uma imagem antes de publicar.');
       return;
     }
+    if (contexto === 'mural' && turmaIds.length === 0) {
+      atencao('Abra uma turma para publicar no mural dela.');
+      return;
+    }
+
+    publicando = true;
+    const rotuloOriginal = botao.textContent;
+    botao.disabled = true;
+    botao.setAttribute('aria-busy', 'true');
+    botao.textContent = 'Publicando...';
 
     try {
       const anexo = arquivo ? await lerImagemComoDataURL(arquivo) : '';
-      const nomesTurmas = turmaIds.map(sigla => TURMAS.find(turma => turma.sigla === sigla)?.nome).filter(Boolean);
-      const registro = {
+      const nomesTurmas = turmaIds.map(sigla => buscarComunidade(sigla)?.nome).filter(Boolean);
+      await inserir('publicacoes', {
         autorId: ID_USUARIO_ATUAL,
         autor: { nome: usuario.nome, iniciais: usuario.iniciais },
         criadoEm: formatarDataAtual(),
@@ -174,13 +237,17 @@ export const acoesFeed = {
         anexo,
         anexoNome: arquivo?.name || '',
         curtidas: 0
-      };
-      await inserir('publicacoes', registro);
-      limparFormularioPost();
-      renderizarColecao('publicacoes');
+      });
+      limparFormularioPost(contexto);
+      atualizarTelasDePosts();
       sucesso('Publicação salva. Ela continuará no feed após atualizar a página.');
     } catch (erroOriginal) {
       erro('Não foi possível salvar a publicação: ' + erroOriginal.message);
+    } finally {
+      publicando = false;
+      botao.disabled = false;
+      botao.textContent = rotuloOriginal;
+      botao.removeAttribute('aria-busy');
     }
   },
 
@@ -295,7 +362,7 @@ export const acoesFeed = {
       await atualizar(contexto.colecao, contexto.postId, {
         texto: novoTexto.trim(), editadoEm: formatarDataAtual()
       });
-      renderizarColecao(contexto.colecao);
+      atualizarTelasDePosts();
       sucesso('Publicação atualizada.');
     } catch (erroOriginal) {
       erro('Não foi possível editar: ' + erroOriginal.message);
@@ -324,20 +391,66 @@ export const acoesFeed = {
       const curtidas = lerColecao('curtidas');
       delete curtidas[contexto.postId];
       await substituirColecao('curtidas', curtidas);
-      renderizarColecao(contexto.colecao);
+      atualizarTelasDePosts();
       sucesso('Publicação excluída.');
     } catch (erroOriginal) {
       erro('Não foi possível excluir: ' + erroOriginal.message);
     }
   },
 
-  'abrir-turma'(elemento) {
-    const turma = TURMAS[Number(elemento.dataset.indice)];
-    if (!turma) return;
-    pegar('mural-icone').textContent = turma.icone;
-    pegar('mural-nome').textContent = turma.nome;
-    pegar('mural-meta').textContent = turma.membros + ' membros · mural da turma';
-    renderizarMuralDaTurma(turma.sigla);
-    irPara('mural');
+  // Denunciar publicação ou comentário (US 6.1): cai na fila de moderação.
+  async denunciar(botao) {
+    const tipo = botao.dataset.tipo === 'comentario' ? 'comentario' : 'post';
+    const postElemento = botao.closest('.post');
+    let conteudoId;
+    let texto;
+    let postId;
+
+    if (tipo === 'comentario') {
+      conteudoId = botao.closest('.comentario')?.dataset.commentId;
+      const comentario = lerColecao('comentarios').find(item => String(item.id) === String(conteudoId));
+      texto = comentario?.texto || '';
+      postId = postElemento?.dataset.postId;
+      if (!comentario) { atencao('Não foi possível identificar este comentário.'); return; }
+    } else {
+      const contexto = obterColecaoDoPost(botao);
+      if (!contexto) { atencao('Não foi possível identificar esta publicação.'); return; }
+      conteudoId = contexto.postId;
+      postId = contexto.postId;
+      texto = contexto.post.texto || contexto.post.anexoNome || '';
+      if (contexto.post.autorId === ID_USUARIO_ATUAL || contexto.post.autor?.nome === usuario.nome) {
+        atencao('Você não pode denunciar o seu próprio conteúdo.');
+        return;
+      }
+    }
+
+    if (jaDenunciou(ID_USUARIO_ATUAL, tipo, conteudoId)) {
+      marcarComoDenunciado(botao);
+      atencao('Você já denunciou este conteúdo. A moderação vai analisar.');
+      return;
+    }
+
+    const rotulo = tipo === 'post' ? 'publicação' : 'comentário';
+    const confirmado = await confirmar({
+      titulo: 'Denunciar ' + rotulo,
+      mensagem: 'A denúncia será enviada para a moderação, que decide o que fazer. Você não pode denunciar o mesmo conteúdo duas vezes.',
+      textoConfirmar: 'Denunciar',
+      perigosa: true
+    });
+    if (!confirmado) { botao.focus(); return; }
+
+    botao.disabled = true;
+    try {
+      const tags = Array.from(postElemento?.querySelectorAll('.tags .tag') || [], tag => tag.textContent);
+      await registrarDenuncia({
+        usuarioId: ID_USUARIO_ATUAL, tipo, conteudoId, texto, postId,
+        local: tags.find(tag => TURMAS.some(turma => turma.nome === tag)) || 'Feed'
+      });
+      marcarComoDenunciado(botao);
+      sucesso('Denúncia enviada à moderação. Obrigado por ajudar a cuidar da comunidade.');
+    } catch (erroOriginal) {
+      botao.disabled = false;
+      erro(erroOriginal.message || 'Não foi possível enviar a denúncia.');
+    }
   }
 };

@@ -1,11 +1,14 @@
 // Renderização das publicações e dos comentários.
 import { listar } from './modelos.js';
 import { lerColecao } from '../services/banco.js';
+import { jaDenunciou } from '../services/denuncias.js';
 
 const ID_USUARIO_ATUAL = 'aluno-lucas-mendes';
 const NOME_USUARIO_ATUAL = 'Lucas Mendes';
 
-function formatarTempoRelativo(data) {
+// ---------- Datas ----------
+
+export function formatarTempoRelativo(data) {
   const instante = Date.parse(data || '');
   if (!Number.isFinite(instante)) return null;
 
@@ -40,6 +43,43 @@ function formatarDataCompleta(data) {
   }).format(new Date(instante));
 }
 
+// Posts antigos só têm o texto "há 2 dias". Converte esse texto em uma data
+// aproximada para que a ordem cronológica funcione com eles também.
+const SEGUNDOS_POR_UNIDADE = {
+  minuto: 60, hora: 3600, dia: 86400, semana: 604800, mes: 2592000, ano: 31536000
+};
+
+function instanteAproximado(tempo) {
+  const texto = String(tempo || '').toLowerCase();
+  if (texto.includes('agora')) return Date.now();
+  const achado = texto.match(/há\s+(\d+)\s+(minuto|hora|dia|semana|m[eê]s|meses|ano)/);
+  if (!achado) return 0;
+  const unidade = achado[2].startsWith('m') && achado[2] !== 'minuto' ? 'mes' : achado[2];
+  return Date.now() - Number(achado[1]) * (SEGUNDOS_POR_UNIDADE[unidade] || 0) * 1000;
+}
+
+export function instanteDoPost(post) {
+  const real = Date.parse(post.criadoEm || '');
+  return Number.isFinite(real) ? real : instanteAproximado(post.tempo);
+}
+
+export function postFixado(post) {
+  if (post.fixado === true) return true;
+  return (Array.isArray(post.tags) ? post.tags : []).some(
+    tag => String(tag).toLowerCase().includes('fixado')
+  );
+}
+
+// Avisos fixados primeiro; dentro de cada grupo, os mais novos no topo.
+export function ordenarPosts(posts) {
+  return [...posts].sort((a, b) => {
+    const fixadoA = postFixado(a) ? 1 : 0;
+    const fixadoB = postFixado(b) ? 1 : 0;
+    if (fixadoA !== fixadoB) return fixadoB - fixadoA;
+    return instanteDoPost(b) - instanteDoPost(a);
+  });
+}
+
 function atualizarTemposRelativos(raiz = document) {
   raiz.querySelectorAll('[data-tempo-criacao]').forEach(elemento => {
     const data = elemento.dataset.tempoCriacao;
@@ -61,6 +101,40 @@ function iniciarAtualizadorDeTempo() {
   });
 }
 
+// ---------- Rótulos (I4) ----------
+// Cada tipo de rótulo tem uma classe própria (cor e ícone no CSS):
+// aviso, dúvida, disciplina, comunidade e "classificado pela IA".
+
+const DISCIPLINAS = [
+  'matemática', 'física', 'química', 'biologia', 'português', 'história',
+  'geografia', 'inglês', 'artes', 'sociologia', 'filosofia', 'educação física'
+];
+
+export function classificarRotulo(rotulo) {
+  const texto = String(rotulo || '').trim();
+  const chave = texto.toLowerCase();
+
+  if (chave.includes('classificado pela ia')) {
+    return {
+      texto: 'Classificado pela IA',
+      classe: 'tag-ia',
+      titulo: 'Este rótulo foi atribuído automaticamente pela IA, não por uma pessoa.'
+    };
+  }
+  if (chave.startsWith('aviso')) {
+    return { texto, classe: chave.includes('fixado') ? 'tag-aviso tag-fixado' : 'tag-aviso', titulo: 'Aviso oficial' };
+  }
+  if (chave === 'dúvida' || chave === 'duvida') {
+    return { texto, classe: 'tag-duvida', titulo: 'Dúvida de aluno' };
+  }
+  if (DISCIPLINAS.includes(chave)) {
+    return { texto, classe: 'tag-disciplina', titulo: 'Disciplina' };
+  }
+  return { texto, classe: 'tag-comunidade', titulo: '' };
+}
+
+// ---------- Dados do post ----------
+
 function obterComentarios(postId) {
   const comentarios = lerColecao('comentarios');
   if (!Array.isArray(comentarios)) return [];
@@ -76,6 +150,7 @@ function obterCurtidas(post) {
 export function dadosPost(post) {
   const autor = post.autor || {};
   const comentarios = obterComentarios(post.id);
+  const ehMeu = post.autorId === ID_USUARIO_ATUAL || autor.nome === NOME_USUARIO_ATUAL;
   return {
     id: post.id,
     iniciais: autor.iniciais || 'CE',
@@ -85,9 +160,22 @@ export function dadosPost(post) {
     anexo: post.anexo || '',
     curtidas: obterCurtidas(post),
     quantidadeComentarios: comentarios.length,
-    tags: (Array.isArray(post.tags) ? post.tags : []).map(tag => ({ texto: tag })),
-    podeEditar: post.autorId === ID_USUARIO_ATUAL || autor.nome === NOME_USUARIO_ATUAL
+    tags: (Array.isArray(post.tags) ? post.tags : []).map(classificarRotulo),
+    classePost: postFixado(post) ? 'post-fixado' : '',
+    podeEditar: ehMeu,
+    podeDenunciar: !ehMeu
   };
+}
+
+// ---------- Comentários ----------
+
+function criarBotaoDeComentario(rotulo, acao, classes) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = classes;
+  botao.dataset.acao = acao;
+  botao.textContent = rotulo;
+  return botao;
 }
 
 function renderizarComentarios(elementoPost, postId) {
@@ -109,47 +197,86 @@ function renderizarComentarios(elementoPost, postId) {
     texto.textContent = comentario.texto || '';
     item.append(autor, document.createTextNode(' '), texto);
 
+    const acoes = document.createElement('span');
+    acoes.className = 'acoes-comentario';
+
     if (comentario.autorId === ID_USUARIO_ATUAL || comentario.autor === NOME_USUARIO_ATUAL) {
-      const acoes = document.createElement('span');
-      acoes.className = 'acoes-comentario';
-
-      const editar = document.createElement('button');
-      editar.type = 'button';
-      editar.className = 'botao pequeno';
-      editar.dataset.acao = 'editar-comentario';
-      editar.textContent = 'Editar';
-
-      const excluir = document.createElement('button');
-      excluir.type = 'button';
-      excluir.className = 'botao pequeno contorno-vermelho';
-      excluir.dataset.acao = 'excluir-comentario';
-      excluir.textContent = 'Excluir';
-
-      acoes.append(editar, excluir);
-      item.appendChild(acoes);
+      acoes.append(
+        criarBotaoDeComentario('Editar', 'editar-comentario', 'botao pequeno'),
+        criarBotaoDeComentario('Excluir', 'excluir-comentario', 'botao pequeno contorno-vermelho')
+      );
+    } else {
+      const denunciar = criarBotaoDeComentario('Denunciar', 'denunciar', 'botao pequeno');
+      denunciar.dataset.tipo = 'comentario';
+      denunciar.setAttribute('aria-label', 'Denunciar comentário de ' + (comentario.autor || 'usuário'));
+      if (jaDenunciou(ID_USUARIO_ATUAL, 'comentario', comentario.id)) marcarComoDenunciado(denunciar);
+      acoes.appendChild(denunciar);
     }
 
+    item.appendChild(acoes);
     lista.appendChild(item);
   }
   if (contador) contador.textContent = String(comentarios.length);
 }
 
-export function listarPosts(destino, posts) {
-  const lista = (Array.isArray(posts) ? [...posts] : []).sort((a, b) => {
-    const dataA = Date.parse(a.criadoEm || '') || 0;
-    const dataB = Date.parse(b.criadoEm || '') || 0;
-    return dataB - dataA;
-  });
-  listar(destino, 'tpl-post', lista.map(dadosPost));
+export function marcarComoDenunciado(botao) {
+  botao.disabled = true;
+  botao.textContent = 'Denunciado';
+  botao.setAttribute('aria-disabled', 'true');
+}
+
+// ---------- Lista de posts ----------
+
+function mostrarEstadoVazio(elementoDestino, vazio) {
+  const aviso = document.createElement('div');
+  aviso.className = 'painel estado-vazio';
+  aviso.setAttribute('role', 'status');
+
+  const titulo = document.createElement('b');
+  titulo.textContent = vazio?.titulo || 'Nada por aqui ainda';
+  const texto = document.createElement('p');
+  texto.textContent = vazio?.texto || 'Ainda não há publicações para mostrar.';
+  aviso.append(titulo, texto);
+
+  if (vazio?.acao) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'botao principal pequeno';
+    botao.textContent = vazio.acao.rotulo;
+    for (const [chave, valor] of Object.entries(vazio.acao.dados)) botao.dataset[chave] = valor;
+    aviso.appendChild(botao);
+  }
+  elementoDestino.replaceChildren(aviso);
+}
+
+// opcoes.vazio: { titulo, texto, acao: { rotulo, dados: { acao: 'ir-para', aba: 'turmas' } } }
+export function listarPosts(destino, posts, opcoes = {}) {
+  const lista = ordenarPosts(Array.isArray(posts) ? posts : []);
   const elementoDestino = typeof destino === 'string' ? document.getElementById(destino) : destino;
   if (!elementoDestino) return;
+
+  if (lista.length === 0) {
+    mostrarEstadoVazio(elementoDestino, opcoes.vazio);
+    return;
+  }
+
+  listar(destino, 'tpl-post', lista.map(dadosPost));
 
   elementoDestino.querySelectorAll('.post').forEach((elemento, indice) => {
     const post = lista[indice];
     if (!post) return;
     elemento.dataset.postId = post.id;
     elemento.dataset.colecao = post._colecaoOrigem || (elementoDestino.id === 'posts-mural' ? 'mural' : 'publicacoes');
+    elemento.setAttribute('role', 'article');
+    elemento.setAttribute('aria-label', 'Publicação de ' + (post.autor?.nome || 'usuário'));
+    elemento.tabIndex = -1;
     renderizarComentarios(elemento, post.id);
+
+    const denunciar = elemento.querySelector('[data-acao="denunciar"]');
+    if (denunciar) {
+      denunciar.dataset.tipo = 'post';
+      if (jaDenunciou(ID_USUARIO_ATUAL, 'post', post.id)) marcarComoDenunciado(denunciar);
+    }
 
     const tempo = elemento.querySelector('.topo-post small');
     if (tempo && post.criadoEm) {

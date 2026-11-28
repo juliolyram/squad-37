@@ -54,11 +54,14 @@ function criarDialogo({ titulo, mensagem, textoConfirmar, textoCancelar, perigos
     caixa.className = 'dialogo-caixa';
     caixa.setAttribute('role', 'dialog');
     caixa.setAttribute('aria-modal', 'true');
+    const focoAnterior = document.activeElement;
 
     const cabecalho = document.createElement('div');
     cabecalho.className = 'dialogo-cabecalho';
     const tituloElemento = document.createElement('h2');
     tituloElemento.textContent = titulo || 'Confirmar ação';
+    tituloElemento.id = 'dialogo-titulo-' + Date.now();
+    caixa.setAttribute('aria-labelledby', tituloElemento.id);
     const fechar = document.createElement('button');
     fechar.type = 'button';
     fechar.className = 'dialogo-fechar';
@@ -112,10 +115,20 @@ function criarDialogo({ titulo, mensagem, textoConfirmar, textoCancelar, perigos
       finalizado = true;
       document.removeEventListener('keydown', teclaEsc);
       fundo.remove();
+      if (focoAnterior && document.contains(focoAnterior)) focoAnterior.focus();
       resolve(resultado);
     };
     const teclaEsc = evento => {
       if (evento.key === 'Escape') finalizar(null);
+      // Mantém o foco dentro do diálogo enquanto ele está aberto.
+      if (evento.key === 'Tab') {
+        const itens = Array.from(caixa.querySelectorAll('button, input, textarea, select')).filter(el => !el.disabled);
+        const primeiro = itens[0];
+        const ultimo = itens[itens.length - 1];
+        if (evento.shiftKey && document.activeElement === primeiro) { evento.preventDefault(); ultimo.focus(); }
+        else if (!evento.shiftKey && document.activeElement === ultimo) { evento.preventDefault(); primeiro.focus(); }
+        else if (!caixa.contains(document.activeElement)) { evento.preventDefault(); primeiro.focus(); }
+      }
       if (evento.key === 'Enter' && !multiline && campo && document.activeElement === campo) {
         evento.preventDefault();
         confirmarBotao.click();
