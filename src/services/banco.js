@@ -8,7 +8,9 @@ import {
   COMUNICADOS,
   NOTICIAS,
   TAREFAS,
-  ALBUNS
+  ALBUNS,
+  COMENTARIOS_INICIAIS,
+  PREFERENCIAS_ALUNO
 } from '../data/comunidade.js';
 
 import {
@@ -69,8 +71,12 @@ function dadosIniciais() {
       id: item.id ?? `mural-inicial-${indice + 1}`
     })),
 
-    comentarios: [],
+    comentarios: clonar(COMENTARIOS_INICIAIS),
     curtidas: {},
+
+    // Publicações salvas e preferências do aluno (perfil)
+    salvos: [],
+    preferenciasAluno: clonar(PREFERENCIAS_ALUNO),
 
     mensagens: clonar(CHATS),
     comunicados: clonar(COMUNICADOS),

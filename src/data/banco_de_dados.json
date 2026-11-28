@@ -61,8 +61,44 @@
       "texto": "Galera, quem terminou os exercícios pode compartilhar as respostas aqui pra conferirmos juntos."
     }
   ],
-  "comentarios": [],
+  "comentarios": [
+    {
+      "id": "comentario-inicial-1",
+      "postId": "post-inicial-2",
+      "paiId": null,
+      "autorId": "aluno-laura-mendonca",
+      "autor": "Laura Mendonça",
+      "texto": "Também fiquei com dúvida nessa, alguém sabe?",
+      "criadoEm": "2026-09-24T10:00:00.000Z"
+    },
+    {
+      "id": "comentario-inicial-2",
+      "postId": "post-inicial-2",
+      "paiId": "comentario-inicial-1",
+      "autorId": "aluno-pedro-santos",
+      "autor": "Pedro Santos",
+      "texto": "cala a boca, ninguém perguntou tua opinião",
+      "criadoEm": "2026-09-24T10:05:00.000Z",
+      "moderacaoId": "mod-adm-1"
+    }
+  ],
   "curtidas": {},
+  "salvos": [],
+  "preferenciasAluno": {
+    "privacidade": {
+      "responsavelNotas": true,
+      "responsavelOcorrencias": true,
+      "responsavelPublicacoes": false,
+      "mensagens": "colegas",
+      "sugestoesIA": true
+    },
+    "notificacoes": {
+      "publicacoes": true,
+      "prazos": true,
+      "professores": true,
+      "novidades": false
+    }
+  },
   "mensagens": {
     "administracao": {
       "conversas": [
@@ -388,6 +424,7 @@
   ],
   "filaModeracao": [
     {
+      "id": "mod-adm-1",
       "tipo": "comentario",
       "etiqueta": "Sinalizado pela IA · linguagem ofensiva",
       "variante": "perigo",

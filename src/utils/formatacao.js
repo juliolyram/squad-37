@@ -33,3 +33,21 @@ export function gradeMes(ano, mes) {
   const ultimoDia = new Date(ano, mes + 1, 0);
   return { vazios: primeiroDia.getDay(), dias: ultimoDia.getDate() };
 }
+
+// Coloca um zero na frente de números de um dígito. Exemplo: doisDigitos(5) devolve "05"
+function doisDigitos(numero) {
+  if (numero < 10) {
+    return '0' + numero;
+  }
+  return String(numero);
+}
+
+// Transforma uma data guardada (texto ISO) em "26/11/2026 às 14:32"
+export function formatarDataHora(texto) {
+  const data = new Date(texto);
+  if (Number.isNaN(data.getTime())) {
+    return 'data não registrada';
+  }
+  return doisDigitos(data.getDate()) + '/' + doisDigitos(data.getMonth() + 1) + '/' + data.getFullYear() +
+    ' às ' + doisDigitos(data.getHours()) + ':' + doisDigitos(data.getMinutes());
+}

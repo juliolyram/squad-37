@@ -92,6 +92,7 @@ const BOTOES_MANTER_REMOVER = [
 // Fila de moderação
 export const FILA_MODERACAO = [
   {
+    id: 'mod-adm-1',
     tipo: 'comentario', etiqueta: 'Sinalizado pela IA · linguagem ofensiva', variante: 'perigo',
     origem: 'comentário · Turma B · há 8 min', certeza: 84,
     citacao: 'cala a boca, ninguém perguntou tua opinião',
@@ -110,6 +111,11 @@ export const FILA_MODERACAO = [
     acoes: BOTOES_MANTER_REMOVER
   }
 ];
+
+// Decisões que liberam ou removem um item. As outras (ex.: Encaminhado à coordenação)
+// deixam o item ainda em revisão
+export const DECISOES_APROVADAS = ['Mantido', 'Aprovado e publicado'];
+export const DECISOES_REMOVIDAS = ['Removido', 'Não aprovado'];
 
 export const RESUMO_SEMANA_MODERACAO = [['14', 'sinalizações'], ['9', 'mantidas'], ['3', 'removidas']];
 

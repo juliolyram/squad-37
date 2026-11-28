@@ -3,7 +3,9 @@ import { PERFIS } from '../data/perfis.js';
 import { TURMAS, ANIVERSARIANTES } from '../data/comunidade.js';
 import { pegar, pegarTodos } from '../utils/dom.js';
 import { listar } from '../componentes/modelos.js';
-import { listarPosts, atualizarComentariosPost } from '../componentes/post.js';
+import { listarPosts, atualizarComentariosPost, mostrarBotaoSalvar } from '../componentes/post.js';
+import { alternarSalvo } from './salvos.js';
+import { registrarComentario, sinalizarEdicao, excluirComentario } from './comentarios.js';
 import { lerColecao, inserir, substituirColecao, atualizar, excluir } from '../services/banco.js';
 import { minhasComunidades, buscarComunidade } from '../services/comunidades.js';
 import { jaDenunciou, registrarDenuncia } from '../services/denuncias.js';
@@ -17,6 +19,12 @@ let turmaAtualId = null;
 let publicando = false;
 
 function formatarDataAtual() { return new Date().toISOString(); }
+
+// Avisa o perfil do aluno para atualizar o gráfico "Minha participação".
+// Com salvos = true, a lista da aba Salvos também é refeita (salvou, editou ou excluiu um post)
+function avisarAtividade(salvos = false) {
+  document.dispatchEvent(new CustomEvent('cepi:atividade', { detail: { salvos } }));
+}
 
 function obterColecaoDoPost(elemento) {
   const postElemento = elemento.closest('.post');
@@ -84,14 +92,10 @@ function lerImagemComoDataURL(arquivo) {
   });
 }
 
-// Posts que aparecem no feed: os gerais da escola e os das comunidades
-// de que o aluno participa. Entrar numa comunidade traz os posts dela na hora.
-function postsDoFeed() {
-  const minhas = minhasComunidades();
-  return lerColecao('publicacoes').filter(post =>
-    !Array.isArray(post.turmaIds) || post.turmaIds.length === 0 ||
-    post.turmaIds.some(sigla => minhas.includes(sigla))
-  );
+function renderizarColecao(colecao) {
+  const posts = lerColecao(colecao);
+  listarPosts(colecao === 'mural' ? 'posts-mural' : 'posts-feed', posts);
+  avisarAtividade(true);
 }
 
 function explicarFeedVazio() {
@@ -174,6 +178,26 @@ export function montarFeed() {
 }
 
 export function montarMural() { listarPosts('posts-mural', lerColecao('mural')); }
+
+// Guarda um comentário (ou uma resposta, quando vem o id do comentário respondido)
+async function enviarComentario(postElemento, campo, paiId) {
+  const postId = postElemento?.dataset.postId;
+  const texto = campo?.value.trim() || '';
+  if (!postId || !texto) return;
+  try {
+    const emRevisao = await registrarComentario(postId, texto, paiId);
+    atualizarComentariosPost(postElemento);
+    campo.value = '';
+    if (emRevisao) {
+      atencao('Seu comentário foi enviado para a moderação. Só você o vê até ela decidir.');
+    } else {
+      sucesso(paiId ? 'Resposta publicada.' : 'Comentário publicado.');
+    }
+    avisarAtividade();
+  } catch (erroOriginal) {
+    erro('Não foi possível salvar o comentário: ' + erroOriginal.message);
+  }
+}
 
 export const acoesFeed = {
   escolherFoto(botao) {
@@ -263,6 +287,7 @@ export const acoesFeed = {
       curtidas[contexto.postId] = votos;
       await substituirColecao('curtidas', curtidas);
       atualizarContadorCurtidas(botao, contexto.post);
+      avisarAtividade();
     } catch (erroOriginal) {
       erro('Não foi possível registrar a curtida: ' + erroOriginal.message);
     }
@@ -274,20 +299,40 @@ export const acoesFeed = {
 
   async 'enviar-comentario'(botao) {
     const postElemento = botao.closest('.post');
-    const postId = postElemento?.dataset.postId;
     const campo = postElemento?.querySelector('.entrada-comentario input');
-    const texto = campo?.value.trim() || '';
-    if (!postId || !texto) return;
+    await enviarComentario(postElemento, campo, null);
+  },
+
+  // Botão "Responder": abre (ou fecha) o campo de resposta daquele comentário
+  responder(botao) {
+    const campo = botao.closest('.comentario')?.querySelector(':scope > .entrada-resposta');
+    if (!campo) return;
+    campo.classList.toggle('oculto');
+    campo.querySelector('input')?.focus();
+  },
+
+  // Botão "Enviar" do campo de resposta: a resposta fica abaixo do comentário
+  async 'enviar-resposta'(botao) {
+    const comentario = botao.closest('.comentario');
+    const campo = comentario?.querySelector(':scope > .entrada-resposta input');
+    await enviarComentario(botao.closest('.post'), campo, comentario?.dataset.commentId);
+  },
+
+  // Botão "Salvar" de uma publicação (feed, mural, perfil e aba Salvos)
+  async 'salvar-post'(botao) {
+    const contexto = obterColecaoDoPost(botao);
+    if (!contexto) { atencao('Não foi possível identificar esta publicação.'); return; }
     try {
-      await inserir('comentarios', {
-        postId, autorId: ID_USUARIO_ATUAL, autor: usuario.nome,
-        texto, criadoEm: formatarDataAtual()
+      const salvo = await alternarSalvo(contexto.postId, contexto.colecao);
+      // Todas as cópias do mesmo post na página mudam juntas
+      pegarTodos('.post').forEach(copia => {
+        const botaoCopia = copia.querySelector('[data-acao="salvar-post"]');
+        if (botaoCopia && copia.dataset.postId === String(contexto.postId)) mostrarBotaoSalvar(botaoCopia, salvo);
       });
-      atualizarComentariosPost(postElemento);
-      campo.value = '';
-      sucesso('Comentário publicado.');
+      avisarAtividade(true);
+      sucesso(salvo ? 'Publicação salva.' : 'Publicação removida dos salvos.');
     } catch (erroOriginal) {
-      erro('Não foi possível salvar o comentário: ' + erroOriginal.message);
+      erro('Não foi possível salvar a publicação: ' + erroOriginal.message);
     }
   },
 
@@ -310,8 +355,13 @@ export const acoesFeed = {
     if (novoTexto === null) return;
     try {
       await atualizar('comentarios', comentarioId, { texto: novoTexto.trim(), editadoEm: formatarDataAtual() });
+      const emRevisao = await sinalizarEdicao(comentarioId, novoTexto.trim());
       atualizarComentariosPost(postElemento);
-      sucesso('Comentário atualizado.');
+      if (emRevisao) {
+        atencao('Seu comentário foi enviado para a moderação. Só você o vê até ela decidir.');
+      } else {
+        sucesso('Comentário atualizado.');
+      }
     } catch (erroOriginal) {
       erro('Não foi possível editar o comentário: ' + erroOriginal.message);
     }
@@ -334,9 +384,10 @@ export const acoesFeed = {
       perigosa: true
     }))) return;
     try {
-      await excluir('comentarios', comentarioId);
+      await excluirComentario(comentarioId);
       atualizarComentariosPost(postElemento);
       sucesso('Comentário excluído.');
+      avisarAtividade();
     } catch (erroOriginal) {
       erro('Não foi possível excluir o comentário: ' + erroOriginal.message);
     }
