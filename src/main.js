@@ -43,10 +43,19 @@ import { montarNotas } from './features/notas.js';
 
 import {
   montarFeed,
-  montarTurmas,
   montarMural,
   acoesFeed
 } from './features/feed.js';
+
+import {
+  montarTurmas,
+  acoesComunidades
+} from './features/comunidades.js';
+
+import {
+  montarTopo,
+  acoesTopo
+} from './features/topo.js';
 
 import {
   montarFotos,
@@ -77,6 +86,7 @@ import {
 
 const montadores = {
   aluno: [
+    montarTopo,
     montarFeed,
     montarTurmas,
     montarMural,
@@ -93,6 +103,7 @@ const montadores = {
   ],
 
   responsavel: [
+    montarTopo,
     montarInicio,
     montarComunicados,
     montarMensagens,
@@ -102,6 +113,7 @@ const montadores = {
   ],
 
   administracao: [
+    montarTopo,
     montarPainel,
     montarMensagens,
     montarSolicitacoes,
@@ -112,6 +124,7 @@ const montadores = {
   ],
 
   professor: [
+    montarTopo,
     montarFeedEscola,
     montarMinhasTurmas,
     montarMensagens,
@@ -136,6 +149,8 @@ Object.assign(
   acoesModeracao,
   acoesFeed,
   acoesPerfil,
+  acoesComunidades,
+  acoesTopo,
   acoesFotos,
   acoesAgenda,
   acoesBusca,
