@@ -1,5 +1,5 @@
 // Perfis de acesso: usuário logado e tela inicial.
-// O menu, o topo e as colunas de cada perfil estão no public/index.html (atributo data-perfis).
+// O menu, o topo e as colunas de cada perfil estão no index.html (atributo data-perfis).
 
 export const PERFIS = {
   aluno: {

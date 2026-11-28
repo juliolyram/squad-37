@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CEPI Expansão</title>
   <link rel="icon" href="favicon.ico" />
-  <link rel="stylesheet" href="../src/assets/style.css" />
+  <link rel="stylesheet" href="src/assets/style.css" />
 </head>
 <body>
   <a class="pular-conteudo" id="pular-conteudo" href="#conteudo" hidden>Ir para o conteúdo</a>
@@ -454,35 +454,6 @@
           </div>
         </section>
 
-        <!-- ===== PROFESSOR ===== -->
-        <section id="aba-feed-escola" class="conteudo-aba" data-perfis="professor">
-          <div class="cabecalho-pagina"><h1>Feed da Escola</h1><p>Publicações recentes das turmas e da coordenação</p></div>
-          <div class="painel"><h3 class="titulo-lateral">Publicações Recentes</h3><div id="posts-escola"></div></div>
-        </section>
-
-        <section id="aba-minhas-turmas" class="conteudo-aba" data-perfis="professor">
-          <div class="cabecalho-pagina"><h1>Minhas Turmas</h1><p>Turmas ativas em que você leciona</p></div>
-          <div class="grade-cartoes" id="lista-minhas-turmas"></div>
-        </section>
-
-        <section id="aba-turma-detalhe" class="conteudo-aba" data-perfis="professor">
-          <button type="button" class="botao voltar" data-acao="ir-para" data-aba="minhas-turmas">← Voltar às turmas</button>
-          <div class="painel cabecalho-turma">
-            <div class="icone-grande" id="turma-icone"></div>
-            <div><h2 id="turma-nome"></h2><small class="meta" id="turma-meta"></small></div>
-          </div>
-          <div class="grade-2">
-            <div class="painel"><h3 class="titulo-lateral">Alunos</h3><div id="turma-alunos"></div></div>
-            <div class="painel"><h3 class="titulo-lateral">Dúvidas da turma</h3><div id="turma-duvidas"></div></div>
-          </div>
-        </section>
-
-        <section id="aba-relatorios" class="conteudo-aba" data-perfis="professor">
-          <div class="cabecalho-pagina"><h1>Relatório Semanal de Atividades</h1><p>Turmas B e C · Matemática</p></div>
-          <div class="resumo"><div class="indicadores" id="relatorio-indicadores"></div></div>
-          <div class="painel"><h3 class="titulo-lateral">Disciplinas mais comentadas (classificação por IA)</h3><div id="grafico-disciplinas"></div></div>
-        </section>
-
         <!-- ===== RESPONSÁVEL ===== -->
         <section id="aba-inicio" class="conteudo-aba" data-perfis="responsavel">
           <div class="resumo">
@@ -510,7 +481,7 @@
             <p>Atendimento às famílias pelo chat da escola</p>
           </div>
           <div class="estrutura-conversas" id="estrutura-conversas">
-            <div class="painel" id="painel-conversas" data-perfis="aluno administracao professor">
+            <div class="painel" id="painel-conversas" data-perfis="aluno administracao">
               <h3 class="titulo-lateral">Conversas</h3>
               <div class="lista-conversas" id="lista-conversas"></div>
             </div>
@@ -724,17 +695,6 @@
               <label class="linha-checkbox"><input type="checkbox" name="novidades" data-grupo="notificacoes"
                   data-mudanca="salvar-preferencia" /> Receber novidades da escola</label>
             </div>
-          </div>
-
-          <div class="painel" data-perfis="professor">
-            <h3 class="titulo-lateral">Perfil do Docente</h3>
-            <p class="meta">Suas permissões de moderação estão ativas para o ano letivo corrente.</p>
-            <form class="formulario-perfil" data-envio="confirmar-formulario" data-mensagem="Dados do perfil atualizados com sucesso!">
-              <div class="grupo-formulario"><label>Nome:</label><input type="text" name="nome"></div>
-              <div class="grupo-formulario"><label>E-mail de Contato:</label><input type="email" name="email"></div>
-              <div class="grupo-formulario"><label>Disciplina e turmas:</label><input type="text" name="disciplina"></div>
-              <button type="submit" class="botao principal botao-alinhado-inicio">Salvar Alterações</button>
-            </form>
           </div>
         </section>
 
@@ -1072,11 +1032,6 @@
     </div>
   </template>
 
-  <!-- professor -->
-  <template id="tpl-publicacao"><div class="publicacao item-cartao"><div class="topo-moderacao"><b data-txt="autor"></b><span class="etiqueta" data-cls="variante" data-txt="etiqueta"></span></div><p class="texto-post" data-txt="texto"></p><small class="meta" data-txt="detalhe"></small></div></template>
-  <template id="tpl-turma-professor"><div class="painel cartao-coluna item-cartao"><div class="icone-grande" data-txt="icone"></div><b data-txt="nome"></b><small class="meta" data-txt="detalhe"></small><button type="button" class="botao principal pequeno" data-acao="ver-turma-professor" data-atr="data-indice:indice">Ver Alunos e Dúvidas</button></div></template>
-  <template id="tpl-barra-grafico"><div class="item-grafico"><div class="rotulo-grafico"><span data-txt="rotulo"></span><span data-txt="valorTexto"></span></div><div class="trilho-grafico"><span data-cls="cor" data-sty="largura"></span></div></div></template>
-
   <!-- responsável -->
   <template id="tpl-acao">
     <div class="item-aviso">
@@ -1265,6 +1220,6 @@
     </div>
   </template>
 
-  <script type="module" src="../src/main.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
