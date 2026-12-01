@@ -117,8 +117,7 @@ function notificacoesIniciais() {
     n('notif-responsavel-2', 'responsavel', 'Autorização do passeio ao museu pendente', 'Assinar até 03/10', 'inicio', 60 * 26),
     n('notif-administracao-1', 'administracao', 'Itens aguardando decisão na moderação', 'Comentário sinalizado pela IA e denúncia de aluno', 'moderacao', 60 * 2),
     n('notif-administracao-2', 'administracao', 'Novo pedido da secretaria: Boletim do 2º bimestre', 'Renata Mendes · aluno Lucas Mendes', 'solicitacoes', 60 * 9),
-    n('notif-professor-1', 'professor', 'Nova dúvida do Lucas na Turma B', 'Questão 7 da lista · vértice', 'feed-escola', 60 * 3),
-    n('notif-professor-2', 'professor', 'Itens da sua fila aguardam moderação', 'Revise as sinalizações das suas turmas', 'moderacao', 60 * 8)
+    n('notif-professor-1', 'professor', 'Nova dúvida do Lucas na Turma B', 'Questão 7 da lista · vértice', 'feed-escola', 60 * 3)
   ];
 }
 

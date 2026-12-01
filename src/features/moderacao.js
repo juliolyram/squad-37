@@ -11,11 +11,6 @@ import {
 import { PERFIS } from '../data/perfis.js';
 
 import {
-  FILA_MODERACAO_PROFESSOR,
-  RESUMO_SEMANA_MODERACAO_PROFESSOR
-} from '../data/professor.js';
-
-import {
   bancoConectado,
   lerColecao,
   substituirColecao
@@ -36,73 +31,13 @@ import {
   erro
 } from '../utils/feedback.js';
 
-// O professor modera a fila das turmas dele (coleção própria);
-// a administração modera a fila geral.
-let perfilAtual = 'administracao';
-
-// Sem banco, a fila do professor (e as decisões dela) fica só na memória durante a sessão
-let filaProfessorEmMemoria = null;
-
-function nomeColecao() {
-  return perfilAtual === 'professor'
-    ? 'filaModeracaoProfessor'
-    : 'filaModeracao';
-}
+// Só a administração modera.
+const PERFIL_MODERADOR = 'administracao';
 
 function obterFila() {
-  if (perfilAtual === 'professor') {
-    if (!bancoConectado()) {
-      if (filaProfessorEmMemoria === null) {
-        filaProfessorEmMemoria = JSON.parse(JSON.stringify(FILA_MODERACAO_PROFESSOR));
-      }
-      return filaProfessorEmMemoria;
-    }
-
-    const salva = bancoConectado()
-      ? lerColecao('filaModeracaoProfessor')
-      : [];
-
-    return Array.isArray(salva) && salva.length > 0
-      ? salva
-      : JSON.parse(JSON.stringify(FILA_MODERACAO_PROFESSOR));
-  }
-
   return bancoConectado()
     ? lerColecao('filaModeracao')
     : FILA_INICIAL;
-}
-
-// O número ao lado de "Moderação" no menu (só existe no menu do professor):
-// conta os cartões que ainda têm botões de decisão.
-function atualizarSelo() {
-  atualizarAtalhoRelatorios();
-
-  const selo = pegar('selo-moderacao');
-
-  if (!selo) return;
-
-  const pendentes = pegarTodos('#fila-moderacao .acoes').length;
-
-  selo.textContent = pendentes;
-  exibir(selo, pendentes > 0);
-}
-
-// Texto do atalho da tela de Relatórios. Exemplo: "2 itens aguardando decisão"
-function textoPendentes(quantidade) {
-  if (quantidade === 0) return 'Nenhum item aguardando decisão';
-  if (quantidade === 1) return '1 item aguardando decisão';
-  return quantidade + ' itens aguardando decisão';
-}
-
-// Atalho para a moderação na tela de Relatórios do professor
-function atualizarAtalhoRelatorios() {
-  const atalho = pegar('relatorio-pendentes-moderacao');
-
-  if (atalho) {
-    atalho.textContent = textoPendentes(
-      pegarTodos('#fila-moderacao .acoes').length
-    );
-  }
 }
 
 function contarItens(tipo, fila) {
@@ -113,19 +48,14 @@ function contarItens(tipo, fila) {
 
 // ---------- Histórico de decisões (só na tela da administração) ----------
 
-// Todas as decisões já tomadas, da administração e dos professores
+// Todas as decisões já tomadas
 function todasAsDecisoes() {
-  const filas = bancoConectado()
-    ? [lerColecao('filaModeracao'), lerColecao('filaModeracaoProfessor')]
-    : [FILA_INICIAL, filaProfessorEmMemoria || []];
-
   const registros = [];
+  const fila = obterFila();
 
-  for (const fila of filas) {
-    for (const item of Array.isArray(fila) ? fila : []) {
-      for (const decisao of item.decisoes || []) {
-        registros.push({ item, ...decisao });
-      }
+  for (const item of Array.isArray(fila) ? fila : []) {
+    for (const decisao of item.decisoes || []) {
+      registros.push({ item, ...decisao });
     }
   }
 
@@ -161,9 +91,7 @@ function mostrarHistorico() {
   exibir(pegar('historico-vazio'), itens.length === 0);
 }
 
-export function montarModeracao(perfil) {
-  perfilAtual = perfil === 'professor' ? 'professor' : 'administracao';
-
+export function montarModeracao() {
   const fila = obterFila();
 
   for (const filtro of pegarTodos('.filtro')) {
@@ -213,11 +141,7 @@ export function montarModeracao(perfil) {
     }
   });
 
-  const resumo = perfilAtual === 'professor'
-    ? RESUMO_SEMANA_MODERACAO_PROFESSOR
-    : RESUMO_SEMANA_MODERACAO;
-
-  const indicadores = resumo.map(
+  const indicadores = RESUMO_SEMANA_MODERACAO.map(
     numero => ({
       valor: numero[0],
       rotulo: numero[1]
@@ -230,7 +154,6 @@ export function montarModeracao(perfil) {
     indicadores
   );
 
-  atualizarSelo();
   mostrarHistorico();
 }
 
@@ -264,14 +187,14 @@ export const acoesModeracao = {
 
     item.decisoes.push({
       decisao,
-      por: PERFIS[perfilAtual].usuario.nome,
-      perfil: perfilAtual,
+      por: PERFIS[PERFIL_MODERADOR].usuario.nome,
+      perfil: PERFIL_MODERADOR,
       criadoEm: new Date().toISOString()
     });
 
     try {
       if (bancoConectado()) {
-        await substituirColecao(nomeColecao(), fila);
+        await substituirColecao('filaModeracao', fila);
       }
 
       const grupo = botao.closest('.acoes');
@@ -280,7 +203,6 @@ export const acoesModeracao = {
         concluirAcao(grupo, decisao);
       }
 
-      atualizarSelo();
       mostrarHistorico();
 
       sucesso('Decisão de moderação registrada.');

@@ -1,9 +1,8 @@
 // src/services/denuncias.js
 // Denúncias de publicações e comentários (US 6.1).
-// Cada denúncia é guardada e cai na fila de moderação (administração e professor).
+// Cada denúncia é guardada e cai na fila de moderação (administração).
 
 import { lerColecao, substituirColecao } from './banco.js';
-import { FILA_MODERACAO_PROFESSOR } from '../data/professor.js';
 import { criarNotificacao } from './notificacoes.js';
 
 const BOTOES_DECISAO = [
@@ -36,11 +35,9 @@ function textoDoDetalhe(quantidade) {
 }
 
 // Soma a denúncia a um item pendente do mesmo conteúdo ou cria um novo item na fila.
-async function colocarNaFila(nomeColecao, padrao, chave, novoItem) {
-  let fila = lerColecao(nomeColecao);
-  if (!Array.isArray(fila) || fila.length === 0) {
-    fila = JSON.parse(JSON.stringify(padrao));
-  }
+async function colocarNaFila(chave, novoItem) {
+  let fila = lerColecao('filaModeracao');
+  if (!Array.isArray(fila)) fila = [];
 
   const existente = fila.find(item => item.chaveDenuncia === chave && !item.decisao);
   if (existente) {
@@ -49,7 +46,7 @@ async function colocarNaFila(nomeColecao, padrao, chave, novoItem) {
   } else {
     fila.push(novoItem);
   }
-  await substituirColecao(nomeColecao, fila);
+  await substituirColecao('filaModeracao', fila);
 }
 
 export async function registrarDenuncia({ usuarioId, tipo, conteudoId, texto, local, postId }) {
@@ -78,14 +75,12 @@ export async function registrarDenuncia({ usuarioId, tipo, conteudoId, texto, lo
     acoes: BOTOES_DECISAO
   });
 
-  await colocarNaFila('filaModeracao', [], chave, novoItem());
-  await colocarNaFila('filaModeracaoProfessor', FILA_MODERACAO_PROFESSOR, chave, novoItem());
+  await colocarNaFila(chave, novoItem());
 
-  const aviso = {
+  await criarNotificacao({
+    perfil: 'administracao',
     texto: 'Nova denúncia de aluno na moderação',
     detalhe: resumirTexto(texto).slice(0, 80),
     aba: 'moderacao'
-  };
-  await criarNotificacao({ perfil: 'administracao', ...aviso });
-  await criarNotificacao({ perfil: 'professor', ...aviso });
+  });
 }

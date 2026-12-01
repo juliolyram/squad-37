@@ -1,4 +1,4 @@
-// Professor: turmas, publicações, fila de moderação e relatório da Profª Marina Alves
+// Professor: turmas, publicações, relatório da Profª Marina Alves
 
 export const POSTS_ESCOLA = [
   {
@@ -49,35 +49,8 @@ export const TURMAS_PROFESSOR = [
   }
 ];
 
-// Itens retidos pela IA. Os "tipo" combinam com os botões de filtro da tela de moderação
-export const FILA_MODERACAO_PROFESSOR = [
-  {
-    tipo: 'comentario', etiqueta: 'Sinalizado pela IA · linguagem ofensiva', variante: 'perigo',
-    origem: 'comentário · Turma B · há 3 horas', certeza: 94,
-    citacao: 'O fulano é muito burro, nem sabe fazer a conta mais fácil kkkk',
-    detalhe: 'Aluno anonimizado · oculto até você decidir',
-    acoes: [
-      { rotulo: 'Manter publicado', decisao: 'Mantido', estilo: 'contorno-verde' },
-      { rotulo: 'Remover', decisao: 'Removido', estilo: 'contorno-vermelho' },
-      { rotulo: 'Encaminhar à coordenação', decisao: 'Encaminhado à coordenação', estilo: '' }
-    ]
-  },
-  {
-    tipo: 'post', etiqueta: 'Revisão pedida pelo aluno', variante: 'informacao',
-    origem: 'post · Turma B · há 1 hora',
-    citacao: 'Quem vai no English Day? Para combinar a roupa de turma.',
-    detalhe: 'Lucas Mendes · a IA marcou como "fora do tópico da aula", mas o aluno pediu revisão',
-    acoes: [
-      { rotulo: 'Aprovar e publicar', decisao: 'Aprovado e publicado', estilo: 'contorno-verde' },
-      { rotulo: 'Não aprovar', decisao: 'Não aprovado', estilo: 'contorno-vermelho' }
-    ]
-  }
-];
-
-export const RESUMO_SEMANA_MODERACAO_PROFESSOR = [['12', 'itens moderados'], ['8', 'aprovados'], ['4', 'removidos']];
-
 export const RELATORIO_SEMANAL = {
-  indicadores: [['42', 'publicações nesta semana'], ['99', 'comentários em dúvidas'], ['12', 'itens moderados']],
+  indicadores: [['42', 'publicações nesta semana'], ['99', 'comentários em dúvidas']],
   // cor: '' = verde, 'azul' ou 'ouro'
   disciplinas: [
     { rotulo: 'Matemática', valor: 44, cor: '' },

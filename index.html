@@ -165,10 +165,6 @@
             <button class="link-menu" data-acao="ir-para" data-aba="aviso">
               Publicar Aviso
             </button>
-            <button class="link-menu" data-acao="ir-para" data-aba="moderacao" data-mobile>
-              <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-              <span class="rotulo-longo">Moderação</span><span class="rotulo-curto" aria-hidden="true">Moderação</span> <span class="selo" id="selo-moderacao"></span>
-            </button>
             <button class="link-menu" data-acao="ir-para" data-aba="relatorios" data-mobile>
               <span class="icone-menu" aria-hidden="true"><svg class="icone-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
               <span class="rotulo-longo">Relatórios</span><span class="rotulo-curto" aria-hidden="true">Relatórios</span>
@@ -327,7 +323,7 @@
           </div>
         </section>
 
-        <section id="aba-moderacao" class="conteudo-aba" data-perfis="administracao professor">
+        <section id="aba-moderacao" class="conteudo-aba" data-perfis="administracao">
           <div class="cabecalho-pagina">
             <h1>Fila de Moderação</h1>
             <p>A IA só sinaliza e oculta. Quem decide é a coordenação.</p>
@@ -440,16 +436,6 @@
               <h3 class="titulo-lateral">Dúvidas nas suas turmas</h3>
               <p class="meta nota-card" id="resumo-duvidas"></p>
               <div id="lista-duvidas"></div>
-            </div>
-          </div>
-          <div class="painel">
-            <div class="item-aviso">
-              <div class="texto">
-                <b>Moderação</b><small id="relatorio-pendentes-moderacao"></small>
-              </div>
-              <button type="button" class="botao principal pequeno" data-acao="ir-para" data-aba="moderacao">
-                Abrir moderação
-              </button>
             </div>
           </div>
         </section>

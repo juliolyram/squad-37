@@ -126,7 +126,6 @@ const montadores = {
     montarTopo,
     montarFeedEscola,
     montarMinhasTurmas,
-    montarModeracao,
     montarRelatorios,
     montarPerfil,
     montarLateral
